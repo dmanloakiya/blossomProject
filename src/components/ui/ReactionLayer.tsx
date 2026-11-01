@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { registry } from "@/services";
 import type { ReactionService, ReactionType } from "@/types";
 
@@ -12,21 +12,31 @@ interface ReactionState {
 
 export default function ReactionLayer() {
   const [reaction, setReaction] = useState<ReactionState | null>(null);
+  const hideTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
     const reactionService = registry.get<ReactionService>("reaction");
     if (!reactionService) return;
 
     const unsubscribe = reactionService.onReaction((type, message) => {
-      setReaction({ type, message, id: Date.now() });
+      if (hideTimer.current) clearTimeout(hideTimer.current);
 
-      // Auto-hide after a short time
-      setTimeout(() => {
-        setReaction(null);
+      const id = Date.now();
+      setReaction({ type, message, id });
+
+      hideTimer.current = setTimeout(() => {
+        setReaction((current) => (current?.id === id ? null : current));
+        hideTimer.current = null;
       }, 1800);
     });
 
-    return unsubscribe;
+    return () => {
+      unsubscribe();
+      if (hideTimer.current) {
+        clearTimeout(hideTimer.current);
+        hideTimer.current = null;
+      }
+    };
   }, []);
 
   if (!reaction) return null;
