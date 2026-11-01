@@ -1,0 +1,77 @@
+{
+  "cat": {
+    "word": "cat",
+    "definition": "A small soft animal that says meow.",
+    "example": "The cat is sleeping."
+  },
+  "dog": {
+    "word": "dog",
+    "definition": "A friendly animal that says woof.",
+    "example": "The dog runs fast."
+  },
+  "bird": {
+    "word": "bird",
+    "definition": "An animal with wings that can fly.",
+    "example": "The bird is in the tree."
+  },
+  "fish": {
+    "word": "fish",
+    "definition": "An animal that lives in water.",
+    "example": "The fish swims."
+  },
+  "happy": {
+    "word": "happy",
+    "definition": "Feeling good and smiling.",
+    "example": "I am happy today."
+  },
+  "big": {
+    "word": "big",
+    "definition": "Large in size.",
+    "example": "The elephant is big."
+  },
+  "small": {
+    "word": "small",
+    "definition": "Little in size.",
+    "example": "The ant is small."
+  },
+  "run": {
+    "word": "run",
+    "definition": "To move very fast with your legs.",
+    "example": "I can run fast."
+  },
+  "jump": {
+    "word": "jump",
+    "definition": "To push yourself up into the air.",
+    "example": "The frog can jump."
+  },
+  "eat": {
+    "word": "eat",
+    "definition": "To put food in your mouth and swallow it.",
+    "example": "I eat an apple."
+  },
+  "water": {
+    "word": "water",
+    "definition": "The clear liquid we drink.",
+    "example": "I drink water."
+  },
+  "sun": {
+    "word": "sun",
+    "definition": "The bright star that gives us light and heat.",
+    "example": "The sun is hot."
+  },
+  "tree": {
+    "word": "tree",
+    "definition": "A tall plant with a trunk and leaves.",
+    "example": "Birds live in the tree."
+  },
+  "flower": {
+    "word": "flower",
+    "definition": "The pretty part of a plant.",
+    "example": "The flower is red."
+  },
+  "house": {
+    "word": "house",
+    "definition": "A building where people live.",
+    "example": "My house is big."
+  }
+}

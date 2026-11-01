@@ -1,0 +1,68 @@
+{
+  "id": "animals-flashcards",
+  "type": "flashcard",
+  "title": "Animals",
+  "description": "Learn simple animal words",
+  "content": {
+    "cards": [
+      {
+        "id": "cat",
+        "front": "cat",
+        "back": "A soft animal that says meow.",
+        "question": "What sound does a cat make?",
+        "answer": "meow"
+      },
+      {
+        "id": "dog",
+        "front": "dog",
+        "back": "A friendly animal that says woof.",
+        "question": "What sound does a dog make?",
+        "answer": "woof"
+      },
+      {
+        "id": "bird",
+        "front": "bird",
+        "back": "An animal with wings that can fly.",
+        "question": "Can a bird fly?",
+        "answer": "yes"
+      },
+      {
+        "id": "fish",
+        "front": "fish",
+        "back": "An animal that lives in water.",
+        "question": "Where does a fish live?",
+        "answer": "water"
+      },
+      {
+        "id": "frog",
+        "front": "frog",
+        "back": "A green animal that can jump.",
+        "question": "What can a frog do well?",
+        "answer": "jump"
+      },
+      {
+        "id": "rabbit",
+        "front": "rabbit",
+        "back": "A soft animal with long ears.",
+        "question": "What is special about a rabbit?",
+        "answer": "long ears"
+      },
+      {
+        "id": "cow",
+        "front": "cow",
+        "back": "A big farm animal that gives milk.",
+        "question": "What does a cow give us?",
+        "answer": "milk"
+      },
+      {
+        "id": "duck",
+        "front": "duck",
+        "back": "A bird that can swim and says quack.",
+        "question": "What sound does a duck make?",
+        "answer": "quack"
+      }
+    ]
+  }
+}
+
+
