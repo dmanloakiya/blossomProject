@@ -1,53 +1,120 @@
 "use client";
 
+import { useState } from "react";
 import { registry } from "@/services";
-import type { DictionaryService, SpeechService } from "@/types";
+import type {
+  DictionaryEntry,
+  DictionaryService,
+  SpeechService,
+} from "@/types";
 
 interface Props {
   text: string;
   className?: string;
 }
 
-export default function TappableText({ text, className = "" }: Props) {
-  const words = text.split(/(\s+)/); // keep the spaces
+interface SelectedWord {
+  index: number;
+  word: string;
+  entry: DictionaryEntry | null;
+}
 
-  const handleWordClick = async (word: string) => {
-    const clean = word.replace(/[.,!?;:'"]/g, "");
+export default function TappableText({ text, className = "" }: Props) {
+  const [selectedWord, setSelectedWord] = useState<SelectedWord | null>(null);
+  const words = text.split(/(\\s+)/); // Keep the spaces between words.
+
+  const handleWordClick = async (word: string, index: number) => {
+    const clean = word.replace(/^[^\\p{L}\\p{N}]+|[^\\p{L}\\p{N}]+$/gu, "");
     if (!clean.trim()) return;
 
     const dictionary = registry.get<DictionaryService>("dictionary");
     const speech = registry.get<SpeechService>("speech");
+    const entry = dictionary?.lookup(clean) ?? null;
 
-    const entry = dictionary?.lookup(clean);
+    setSelectedWord((current) =>
+      current?.index === index
+        ? null
+        : { index, word: clean, entry }
+    );
 
-    // Always speak the word
+    // Read the selected word, followed by its definition when available.
     await speech?.speak(clean);
-
-    // If we have a definition, speak it too (after a tiny pause)
     if (entry) {
-      setTimeout(() => {
-        speech?.speak(entry.definition);
-      }, 600);
+      await speech?.speak(entry.definition);
     }
   };
 
   return (
     <span className={className}>
       {words.map((word, i) => {
-        // If it's just spaces, render normally
         if (!word.trim()) {
           return <span key={i}>{word}</span>;
         }
 
+        const isSelected = selectedWord?.index === i;
+
         return (
-          <button
-            key={i}
-            onClick={() => handleWordClick(word)}
-            className="hover:bg-yellow-200 rounded px-0.5 transition-colors cursor-pointer"
-            type="button"
-          >
-            {word}
-          </button>
+          <span key={i} className="relative inline-block">
+            <button
+              type="button"
+              onClick={(event) => {
+                event.stopPropagation();
+                void handleWordClick(word, i);
+              }}
+              aria-expanded={isSelected}
+              aria-controls={isSelected ? `word-definition-${i}` : undefined}
+              className={`rounded px-0.5 transition-colors cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-600 ${isSelected ? "bg-yellow-200" : "hover:bg-yellow-200"}`}
+            >
+              {word}
+            </button>
+
+            {isSelected && selectedWord && (
+              <span
+                id={`word-definition-${i}`}
+                role="status"
+                className="absolute left-0 top-full z-50 mt-2 block w-64 max-w-[min(80vw,20rem)] rounded-xl border border-green-200 bg-white p-4 text-left text-sm text-gray-800 shadow-xl"
+              >
+                <span className="flex items-start justify-between gap-3">
+                  <strong className="text-base capitalize text-green-800">
+                    {selectedWord.entry?.word ?? selectedWord.word}
+                  </strong>
+                  <button
+                    type="button"
+                    aria-label="Close definition"
+                    onClick={(event) => {
+                      event.stopPropagation();
+                      setSelectedWord(null);
+                    }}
+                    className="rounded px-2 py-0.5 text-gray-500 hover:bg-gray-100"
+                  >
+                    ×
+                  </button>
+                </span>
+
+                {selectedWord.entry ? (
+                  <>
+                    <span className="mt-2 block leading-relaxed">
+                      {selectedWord.entry.definition}
+                    </span>
+                    {selectedWord.entry.example && (
+                      <span className="mt-3 block rounded-lg bg-green-50 p-2 leading-relaxed">
+                        <span className="block text-xs font-semibold uppercase tracking-wide text-green-700">
+                          Example
+                        </span>
+                        <span className="mt-1 block">
+                          {selectedWord.entry.example}
+                        </span>
+                      </span>
+                    )}
+                  </>
+                ) : (
+                  <span className="mt-2 block leading-relaxed text-gray-600">
+                    This word is not in the dictionary yet.
+                  </span>
+                )}
+              </span>
+            )}
+          </span>
         );
       })}
     </span>
