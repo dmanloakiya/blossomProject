@@ -13,25 +13,60 @@ const activities = [
     color: "bg-[#f4d8e2]",
   },
   {
-    title: "Grammar Games",
-    description: "Practise verbs, connecting words, adjectives, adverbs and more.",
+    title: "Verbs: To Be",
+    description: "Practise am, is, are, was and were.",
     icon: "🧩",
+    symbol: "BE",
+    color: "bg-[#f1dce5]",
+  },
+  {
+    title: "Verbs: To Do",
+    description: "Learn how to use do, does and did.",
+    icon: "⚙️",
+    symbol: "DO",
+    color: "bg-[#f5dce3]",
+  },
+  {
+    title: "Verbs: To Have",
+    description: "Practise have, has and had.",
+    icon: "🎒",
+    symbol: "HAVE",
+    color: "bg-[#f3dce2]",
+  },
+  {
+    title: "Connecting Words",
+    description: "Join ideas using and, but, so, because and more.",
+    icon: "🔗",
+    symbol: "… + …",
+    color: "bg-[#f4d8e2]",
+  },
+  {
+    title: "Adjectives & Adverbs",
+    description: "Tell the difference between describing words and how actions happen.",
+    icon: "🎨",
     symbol: "Aa",
     color: "bg-[#f1dce5]",
   },
   {
-    title: "Comparing & Distinguishing Words",
-    description: "Learn the difference between know/no, then/than and similar words.",
+    title: "Know or No?",
+    description: "Choose the right word: know or no.",
     icon: "🔤",
-    symbol: "A≠B",
+    symbol: "KNOW / NO",
     color: "bg-[#f5dce3]",
   },
   {
-    title: "Describing Stuff",
-    description: "Explore vocabulary for describing people, places, objects and topics.",
-    icon: "🎨",
-    symbol: "✦",
+    title: "Then or Than?",
+    description: "Learn when to use then and when to use than.",
+    icon: "⏳",
+    symbol: "THEN / THAN",
     color: "bg-[#f3dce2]",
+  },
+  {
+    title: "Describing Stuff",
+    description: "Build vocabulary to describe people, places, objects and topics.",
+    icon: "🖍️",
+    symbol: "✦",
+    color: "bg-[#f4d8e2]",
   },
 ];
 
@@ -70,28 +105,13 @@ export default function HomeExperience() {
           </a>
 
           <nav aria-label="Main navigation" className="flex items-center gap-2 sm:gap-3">
-            <button
-              type="button"
-              onClick={() => setPanel("courses")}
-              className="rounded-full border border-white/70 bg-[#f8e3eb]/90 px-3.5 py-2 text-sm font-bold text-[#a9005a] shadow-sm transition hover:bg-white sm:px-5"
-            >
+            <button type="button" onClick={() => setPanel("courses")} className="rounded-full border border-white/70 bg-[#f8e3eb]/90 px-3.5 py-2 text-sm font-bold text-[#a9005a] shadow-sm transition hover:bg-white sm:px-5">
               Courses <span className="ml-1 text-[10px]" aria-hidden="true">▾</span>
             </button>
-            <button
-              type="button"
-              disabled
-              title="My Account is coming soon"
-              className="rounded-full border border-white/70 bg-[#f8e3eb]/90 px-3.5 py-2 text-sm font-bold text-[#a9005a]/70 shadow-sm sm:px-5"
-            >
+            <button type="button" disabled title="My Account is coming soon" className="rounded-full border border-white/70 bg-[#f8e3eb]/90 px-3.5 py-2 text-sm font-bold text-[#a9005a]/70 shadow-sm sm:px-5">
               My Account
             </button>
-            <button
-              type="button"
-              onClick={() => setPanel("info")}
-              aria-label="About Blossom"
-              title="About Blossom"
-              className="grid h-9 w-9 place-items-center rounded-full border border-white/70 bg-[#f8e3eb]/90 text-base font-extrabold text-[#a9005a] shadow-sm transition hover:bg-white sm:h-10 sm:w-10"
-            >
+            <button type="button" onClick={() => setPanel("info")} aria-label="About Blossom" title="About Blossom" className="grid h-9 w-9 place-items-center rounded-full border border-white/70 bg-[#f8e3eb]/90 text-base font-extrabold text-[#a9005a] shadow-sm transition hover:bg-white sm:h-10 sm:w-10">
               i
             </button>
           </nav>
@@ -104,17 +124,17 @@ export default function HomeExperience() {
             </h1>
           </div>
 
-          <div className="grid w-full grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4">
+          <div className="grid w-full grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
             {activities.map((activity) => (
               <button
                 key={activity.title}
                 type="button"
                 onClick={() => openActivity(activity.title)}
-                className="group relative flex min-h-[142px] items-start gap-3 rounded-2xl border border-white/65 bg-[#f4dce5]/90 p-3.5 pt-4 text-left shadow-[0_5px_16px_rgba(90,0,45,0.10)] backdrop-blur-sm transition duration-200 hover:-translate-y-0.5 hover:bg-white/95 hover:shadow-[0_9px_22px_rgba(90,0,45,0.16)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white sm:min-h-[150px] sm:p-4"
+                className="group relative flex min-h-[126px] items-start gap-3 rounded-2xl border border-white/65 bg-[#f4dce5]/90 p-3.5 pt-4 text-left shadow-[0_5px_16px_rgba(90,0,45,0.10)] backdrop-blur-sm transition duration-200 hover:-translate-y-0.5 hover:bg-white/95 hover:shadow-[0_9px_22px_rgba(90,0,45,0.16)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white sm:min-h-[136px] sm:p-4"
               >
                 <span className={`flex h-[58px] w-[60px] shrink-0 flex-col items-center justify-center rounded-xl ${activity.color}`}>
                   <span className="text-2xl leading-none" aria-hidden="true">{activity.icon}</span>
-                  <span className="mt-1 text-[10px] font-extrabold tracking-wide text-[#a9005a]">{activity.symbol}</span>
+                  <span className="mt-1 text-[9px] font-extrabold tracking-wide text-[#a9005a]">{activity.symbol}</span>
                 </span>
                 <span className="min-w-0 flex-1 pr-1">
                   <span className="block text-[14px] font-extrabold leading-snug text-[#b60059] sm:text-[15px]">
@@ -132,18 +152,8 @@ export default function HomeExperience() {
       </div>
 
       {panel && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#52002d]/40 p-4 backdrop-blur-[2px]"
-          onMouseDown={(event) => {
-            if (event.target === event.currentTarget) setPanel(null);
-          }}
-        >
-          <section
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="panel-title"
-            className="w-full max-w-md rounded-2xl border border-white/80 bg-[#fff2f6] p-5 text-[#71334f] shadow-2xl sm:p-6"
-          >
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#52002d]/40 p-4 backdrop-blur-[2px]" onMouseDown={(event) => { if (event.target === event.currentTarget) setPanel(null); }}>
+          <section role="dialog" aria-modal="true" aria-labelledby="panel-title" className="w-full max-w-md rounded-2xl border border-white/80 bg-[#fff2f6] p-5 text-[#71334f] shadow-2xl sm:p-6">
             <div className="flex items-start justify-between gap-4">
               <div>
                 <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#c00064]">Blossom</p>
@@ -169,11 +179,7 @@ export default function HomeExperience() {
               <p className="mt-3 text-sm leading-5 text-[#855267]">This activity is being prepared and will be available here soon.</p>
             )}
 
-            <button
-              type="button"
-              onClick={() => setPanel(null)}
-              className="mt-5 w-full rounded-full bg-[#bd005e] px-4 py-2.5 text-sm font-bold text-white transition hover:bg-[#99004c]"
-            >
+            <button type="button" onClick={() => setPanel(null)} className="mt-5 w-full rounded-full bg-[#bd005e] px-4 py-2.5 text-sm font-bold text-white transition hover:bg-[#99004c]">
               Back
             </button>
           </section>
