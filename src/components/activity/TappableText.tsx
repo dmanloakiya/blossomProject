@@ -21,40 +21,45 @@ interface SelectedWord {
 
 export default function TappableText({ text, className = "" }: Props) {
   const [selectedWord, setSelectedWord] = useState<SelectedWord | null>(null);
-  const words = text.split(/(\\s+)/); // Keep the spaces between words.
+
+  // Split on whitespace while keeping spaces, so every button represents one word.
+  const words = text.split(/(\s+)/);
 
   const handleWordClick = async (word: string, index: number) => {
-    const clean = word.replace(/^[^\\p{L}\\p{N}]+|[^\\p{L}\\p{N}]+$/gu, "");
-    if (!clean.trim()) return;
+    const clean = word.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, "");
+    if (!clean) return;
 
     const dictionary = registry.get<DictionaryService>("dictionary");
     const speech = registry.get<SpeechService>("speech");
     const entry = dictionary?.lookup(clean) ?? null;
 
     setSelectedWord((current) =>
-      current?.index === index
-        ? null
-        : { index, word: clean, entry }
+      current?.index === index ? null : { index, word: clean, entry }
     );
 
-    // Read the selected word, followed by its definition when available.
-    await speech?.speak(clean);
-    if (entry) {
-      await speech?.speak(entry.definition);
+    // Speak the clicked word. Do not let a speech error break the interaction.
+    try {
+      await speech?.speak(clean);
+      if (entry) {
+        await speech?.speak(entry.definition);
+      }
+    } catch (error) {
+      console.error("[Blossom] Could not speak the selected word:", error);
     }
   };
 
   return (
     <span className={className}>
       {words.map((word, i) => {
-        if (!word.trim()) {
+        if (/^\s+$/.test(word)) {
           return <span key={i}>{word}</span>;
         }
 
         const isSelected = selectedWord?.index === i;
+        const definitionId = "word-definition-" + i;
 
         return (
-          <span key={i} className="relative inline-block">
+          <span key={i} className="relative inline">
             <button
               type="button"
               onClick={(event) => {
@@ -62,15 +67,19 @@ export default function TappableText({ text, className = "" }: Props) {
                 void handleWordClick(word, i);
               }}
               aria-expanded={isSelected}
-              aria-controls={isSelected ? `word-definition-${i}` : undefined}
-              className={`rounded px-0.5 transition-colors cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-600 ${isSelected ? "bg-yellow-200" : "hover:bg-yellow-200"}`}
+              aria-controls={isSelected ? definitionId : undefined}
+              className={[
+                "inline rounded px-0.5 align-baseline select-none cursor-pointer transition-colors",
+                "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-600",
+                isSelected ? "bg-yellow-200" : "hover:bg-yellow-200",
+              ].join(" ")}
             >
               {word}
             </button>
 
             {isSelected && selectedWord && (
               <span
-                id={`word-definition-${i}`}
+                id={definitionId}
                 role="status"
                 className="absolute left-0 top-full z-50 mt-2 block w-64 max-w-[min(80vw,20rem)] rounded-xl border border-green-200 bg-white p-4 text-left text-sm text-gray-800 shadow-xl"
               >
