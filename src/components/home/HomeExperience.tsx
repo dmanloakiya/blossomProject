@@ -318,8 +318,7 @@ export default function HomeExperience() {
               </p>
             </div>
           </aside>
-        </div>
-      )}
+      </div>
 
       {notice && (
         <div className="fixed inset-0 z-50 grid place-items-center bg-slate-950/40 p-4">
