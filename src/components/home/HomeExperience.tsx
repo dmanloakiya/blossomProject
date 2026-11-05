@@ -8,34 +8,30 @@ const activities = [
   {
     title: "Spellings",
     description: "Practise spelling words.",
-    icon: "📖",
-    mark: "ABC",
-    markStyle: "text-blue-600",
-    iconStyle: "from-sky-100 to-blue-100",
+    icon: "✏️",
+    symbol: "ABC",
+    color: "bg-[#f4d8e2]",
   },
   {
     title: "Grammar Games",
-    description: "Learn verbs, connecting words, adjectives and more.",
-    icon: "📚",
-    mark: "❔",
-    markStyle: "text-green-600",
-    iconStyle: "from-green-100 to-lime-100",
+    description: "Verbs, connecting words and more.",
+    icon: "🧩",
+    symbol: "Aa",
+    color: "bg-[#f1dce5]",
   },
   {
     title: "Word Differences",
-    description: "Compare and choose the correct word.",
-    icon: "💬",
-    mark: "know  no",
-    markStyle: "text-blue-600",
-    iconStyle: "from-blue-100 to-cyan-100",
+    description: "Know / No · Then / Than",
+    icon: "🔤",
+    symbol: "A≠B",
+    color: "bg-[#f5dce3]",
   },
   {
     title: "Describe It",
-    description: "Use the right words to describe things.",
-    icon: "✏️",
-    mark: "✦",
-    markStyle: "text-orange-500",
-    iconStyle: "from-amber-100 to-orange-100",
+    description: "Build vocabulary to describe things.",
+    icon: "🎨",
+    symbol: "✦",
+    color: "bg-[#f3dce2]",
   },
 ];
 
@@ -66,83 +62,69 @@ export default function HomeExperience() {
         <span className="smoke-cloud smoke-cloud-four" />
       </div>
 
-      <div className="relative z-10 mx-auto flex min-h-screen w-full max-w-[1500px] flex-col px-5 sm:px-8 lg:px-12">
-        <header className="flex items-center justify-between gap-4 py-5 sm:py-6">
-          <a href="/" className="flex shrink-0 items-center gap-3" aria-label="Blossom home">
-            <span className="text-4xl leading-none sm:text-6xl" aria-hidden="true">🌸</span>
-            <span className="text-3xl font-black tracking-tight text-white drop-shadow-sm sm:text-5xl">
-              Blossom
-            </span>
+      <div className="relative z-10 mx-auto flex min-h-screen w-full max-w-[1180px] flex-col px-4 sm:px-6 lg:px-8">
+        <header className="flex items-center justify-between gap-3 py-4 sm:py-5">
+          <a href="/" className="flex shrink-0 items-center gap-2" aria-label="Blossom home">
+            <span className="text-3xl leading-none sm:text-4xl" aria-hidden="true">🌸</span>
+            <span className="text-2xl font-extrabold tracking-tight text-white drop-shadow-sm sm:text-3xl">Blossom</span>
           </a>
 
-          <nav aria-label="Main navigation" className="flex items-center gap-2 sm:gap-4">
+          <nav aria-label="Main navigation" className="flex items-center gap-2 sm:gap-3">
             <button
               type="button"
               onClick={() => setPanel("courses")}
-              className="flex items-center gap-2 rounded-full border border-white/70 bg-[#ffe9f1] px-3.5 py-2.5 text-sm font-extrabold text-[#bd0060] shadow-sm transition hover:-translate-y-0.5 hover:bg-white sm:px-7 sm:py-3.5 sm:text-lg"
+              className="rounded-full border border-white/70 bg-[#f8e3eb]/90 px-3.5 py-2 text-sm font-bold text-[#a9005a] shadow-sm transition hover:bg-white sm:px-5"
             >
-              <span className="text-xl sm:text-2xl" aria-hidden="true">🎓</span>
-              Courses <span className="text-xs opacity-60" aria-hidden="true">🔒</span>
+              Courses <span className="ml-1 text-[10px]" aria-hidden="true">▾</span>
             </button>
             <button
               type="button"
               disabled
               title="My Account is coming soon"
-              className="flex cursor-not-allowed items-center gap-2 rounded-full border border-white/70 bg-[#ffe9f1] px-3.5 py-2.5 text-sm font-extrabold text-[#bd0060] opacity-90 shadow-sm sm:px-7 sm:py-3.5 sm:text-lg"
+              className="rounded-full border border-white/70 bg-[#f8e3eb]/90 px-3.5 py-2 text-sm font-bold text-[#a9005a]/70 shadow-sm sm:px-5"
             >
-              <span className="text-xl sm:text-2xl" aria-hidden="true">👤</span>
-              <span className="hidden sm:inline">My Account</span>
-              <span className="sm:hidden">Account</span>
+              My Account
             </button>
             <button
               type="button"
               onClick={() => setPanel("info")}
               aria-label="About Blossom"
               title="About Blossom"
-              className="flex items-center gap-2 rounded-full border border-white/70 bg-[#ffe9f1] px-3.5 py-2.5 text-sm font-extrabold text-[#bd0060] shadow-sm transition hover:-translate-y-0.5 hover:bg-white sm:px-6 sm:py-3.5 sm:text-lg"
+              className="grid h-9 w-9 place-items-center rounded-full border border-white/70 bg-[#f8e3eb]/90 text-base font-extrabold text-[#a9005a] shadow-sm transition hover:bg-white sm:h-10 sm:w-10"
             >
-              <span className="grid h-7 w-7 place-items-center rounded-full bg-[#bd0060] text-base font-black text-white sm:h-9 sm:w-9 sm:text-xl">i</span>
-              <span className="hidden sm:inline">Info</span>
+              i
             </button>
           </nav>
         </header>
 
-        <section className="flex flex-1 flex-col items-center pb-24 pt-7 sm:pt-8">
-          <div className="mb-9 text-center sm:mb-12">
-            <h1 className="text-[clamp(2.6rem,6.4vw,6rem)] font-black leading-[1.04] tracking-tight text-white drop-shadow-[0_3px_0_rgba(126,0,65,0.12)]">
-              Kid Literacy <span className="text-[#ffe43d]">Games</span>
+        <section className="flex flex-1 flex-col items-center pb-16 pt-5 sm:pt-7">
+          <div className="mb-6 text-center sm:mb-8">
+            <h1 className="text-3xl font-extrabold leading-tight tracking-tight text-white drop-shadow-sm sm:text-4xl">
+              Kid Literacy Games
             </h1>
-            <p className="mt-3 text-2xl font-semibold tracking-wide text-white sm:text-4xl">
-              Play <span className="text-[#ffe43d]">•</span> Learn <span className="text-[#ffe43d]">•</span> Grow
-            </p>
-            <div className="mx-auto mt-2 h-2 w-44 -rotate-2 rounded-full bg-gradient-to-r from-transparent via-[#ffe43d] to-transparent sm:w-80" />
           </div>
 
-          <div className="grid w-full max-w-[1320px] grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-7">
+          <div className="grid w-full grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4">
             {activities.map((activity) => (
               <button
                 key={activity.title}
                 type="button"
                 onClick={() => openActivity(activity.title)}
-                className="group flex min-h-[174px] items-center gap-4 rounded-[2rem] border border-white/75 bg-[#fff0f5]/90 px-5 py-5 text-left shadow-[0_12px_28px_rgba(104,0,54,0.16)] backdrop-blur-sm transition duration-200 hover:-translate-y-1 hover:bg-white hover:shadow-[0_18px_34px_rgba(104,0,54,0.22)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-yellow-200 sm:min-h-[205px] sm:gap-6 sm:px-8 sm:py-6"
+                className="group relative flex min-h-[116px] items-center gap-3 rounded-2xl border border-white/65 bg-[#f4dce5]/90 p-3.5 text-left shadow-[0_5px_16px_rgba(90,0,45,0.10)] backdrop-blur-sm transition duration-200 hover:-translate-y-0.5 hover:bg-white/95 hover:shadow-[0_9px_22px_rgba(90,0,45,0.16)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white sm:min-h-[124px] sm:p-4"
               >
-                <span className={`relative flex h-24 w-28 shrink-0 items-center justify-center rounded-[1.5rem] bg-gradient-to-br ${activity.iconStyle} sm:h-32 sm:w-44`}>
-                  <span className="text-6xl drop-shadow-sm sm:text-7xl">{activity.icon}</span>
-                  <span className={`absolute bottom-2 right-2 text-sm font-black tracking-tight sm:bottom-3 sm:right-3 sm:text-lg ${activity.markStyle}`}>
-                    {activity.mark}
-                  </span>
+                <span className={`flex h-[62px] w-[66px] shrink-0 flex-col items-center justify-center rounded-xl ${activity.color}`}>
+                  <span className="text-2xl leading-none" aria-hidden="true">{activity.icon}</span>
+                  <span className="mt-1 text-[10px] font-extrabold tracking-wide text-[#a9005a]">{activity.symbol}</span>
                 </span>
                 <span className="min-w-0 flex-1">
-                  <span className="block text-xl font-extrabold leading-tight text-[#bd005e] sm:text-3xl">
+                  <span className="block text-[15px] font-extrabold leading-snug text-[#b60059] sm:text-base">
                     {activity.title}
                   </span>
-                  <span className="mt-2 block text-sm leading-5 text-[#795267] sm:text-xl sm:leading-7">
+                  <span className="mt-1 block text-xs leading-[1.35rem] text-[#855267]">
                     {activity.description}
                   </span>
                 </span>
-                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-white text-3xl font-bold leading-none text-[#bd005e] shadow-[0_5px_14px_rgba(120,0,60,0.16)] transition group-hover:translate-x-1 sm:h-14 sm:w-14 sm:text-4xl" aria-hidden="true">
-                  ›
-                </span>
+                <span className="absolute right-2.5 top-2.5 text-lg leading-none text-[#b60059]/65 transition group-hover:translate-x-0.5" aria-hidden="true">›</span>
               </button>
             ))}
           </div>
@@ -151,7 +133,7 @@ export default function HomeExperience() {
 
       {panel && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#52002d]/45 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#52002d]/40 p-4 backdrop-blur-[2px]"
           onMouseDown={(event) => {
             if (event.target === event.currentTarget) setPanel(null);
           }}
@@ -160,39 +142,39 @@ export default function HomeExperience() {
             role="dialog"
             aria-modal="true"
             aria-labelledby="panel-title"
-            className="w-full max-w-md rounded-[2rem] border border-white/80 bg-[#fff2f6] p-6 text-[#71334f] shadow-2xl sm:p-8"
+            className="w-full max-w-md rounded-2xl border border-white/80 bg-[#fff2f6] p-5 text-[#71334f] shadow-2xl sm:p-6"
           >
             <div className="flex items-start justify-between gap-4">
               <div>
-                <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-[#c00064]">Blossom</p>
-                <h2 id="panel-title" className="mt-1 text-2xl font-black text-[#a9005a]">
+                <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#c00064]">Blossom</p>
+                <h2 id="panel-title" className="mt-1 text-xl font-extrabold text-[#a9005a]">
                   {panel === "courses" ? "Courses" : panel === "info" ? "About Blossom" : selectedActivity}
                 </h2>
               </div>
-              <button type="button" onClick={() => setPanel(null)} aria-label="Close" className="grid h-9 w-9 place-items-center rounded-full bg-white text-xl text-[#a9005a] shadow-sm">×</button>
+              <button type="button" onClick={() => setPanel(null)} aria-label="Close" className="grid h-8 w-8 place-items-center rounded-full bg-white text-lg text-[#a9005a] shadow-sm">×</button>
             </div>
 
             {panel === "courses" ? (
-              <div className="mt-5 rounded-2xl border border-dashed border-[#e8a5c3] bg-white/70 p-5">
-                <span className="text-3xl" aria-hidden="true">🌱</span>
-                <p className="mt-3 font-bold text-[#a9005a]">Topic-based courses are coming soon.</p>
-                <p className="mt-1 text-sm leading-6 text-[#855267]">Short, interesting topics pupils can complete one at a time.</p>
+              <div className="mt-4 rounded-xl border border-dashed border-[#e8a5c3] bg-white/70 p-4">
+                <p className="font-bold text-[#a9005a]">Topic-based courses are coming soon.</p>
+                <p className="mt-1 text-sm leading-5 text-[#855267]">Short, interesting topics pupils can complete one at a time — one, two or three courses a day.</p>
               </div>
             ) : panel === "info" ? (
-              <div className="mt-4 space-y-3 text-sm leading-6 text-[#855267]">
-                <p>Blossom is a playful learning space where children can build literacy skills through short, friendly activities.</p>
-                <p>Explore words, practise grammar, improve spelling, and grow vocabulary at your own pace.</p>
+              <div className="mt-3 space-y-2 text-sm leading-5 text-[#855267]">
+                <p>Blossom is a playful learning platform for children.</p>
+                <p>It helps pupils practise spelling, understand grammar, distinguish between similar words, and build useful vocabulary through simple interactive activities.</p>
+                <p>Topic-based courses will offer short, focused learning experiences beyond the activity library.</p>
               </div>
             ) : (
-              <p className="mt-4 text-sm leading-6 text-[#855267]">This activity is being prepared and will be available here soon.</p>
+              <p className="mt-3 text-sm leading-5 text-[#855267]">This activity is being prepared and will be available here soon.</p>
             )}
 
             <button
               type="button"
               onClick={() => setPanel(null)}
-              className="mt-7 w-full rounded-full bg-[#bd005e] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#99004c]"
+              className="mt-5 w-full rounded-full bg-[#bd005e] px-4 py-2.5 text-sm font-bold text-white transition hover:bg-[#99004c]"
             >
-              Back to Blossom
+              Back
             </button>
           </section>
         </div>
