@@ -7,31 +7,35 @@ type Panel = "courses" | "info" | "activity" | null;
 const activities = [
   {
     title: "Spellings",
-    description: "Practise spelling words and build confidence.",
-    icon: "🔤",
-    accent: "from-sky-100 to-blue-200",
-    symbol: "ABC",
+    description: "Practise spelling words.",
+    icon: "📖",
+    mark: "ABC",
+    markStyle: "text-blue-600",
+    iconStyle: "from-sky-100 to-blue-100",
   },
   {
     title: "Grammar Games",
-    description: "Explore verbs, connecting words, adjectives and more.",
+    description: "Learn verbs, connecting words, adjectives and more.",
     icon: "📚",
-    accent: "from-emerald-100 to-lime-200",
-    symbol: "Aa",
+    mark: "❔",
+    markStyle: "text-green-600",
+    iconStyle: "from-green-100 to-lime-100",
   },
   {
     title: "Word Differences",
-    description: "Compare words and choose the right one.",
+    description: "Compare and choose the correct word.",
     icon: "💬",
-    accent: "from-blue-100 to-indigo-200",
-    symbol: "know / no",
+    mark: "know  no",
+    markStyle: "text-blue-600",
+    iconStyle: "from-blue-100 to-cyan-100",
   },
   {
     title: "Describe It",
-    description: "Find the right words to describe people and things.",
+    description: "Use the right words to describe things.",
     icon: "✏️",
-    accent: "from-orange-100 to-rose-200",
-    symbol: "✎",
+    mark: "✦",
+    markStyle: "text-orange-500",
+    iconStyle: "from-amber-100 to-orange-100",
   },
 ];
 
@@ -55,20 +59,18 @@ export default function HomeExperience() {
 
   return (
     <main className="blossom-home relative min-h-screen overflow-hidden text-[#71334f]">
-      <div aria-hidden="true" className="blossom-smoke pointer-events-none absolute inset-x-0 bottom-0 h-[43vh] overflow-hidden">
+      <div aria-hidden="true" className="blossom-smoke pointer-events-none absolute inset-x-0 bottom-0 h-[42vh] overflow-hidden">
         <span className="smoke-cloud smoke-cloud-one" />
         <span className="smoke-cloud smoke-cloud-two" />
         <span className="smoke-cloud smoke-cloud-three" />
         <span className="smoke-cloud smoke-cloud-four" />
       </div>
 
-      <div className="relative z-10 mx-auto flex min-h-screen w-full max-w-[1320px] flex-col px-5 sm:px-8 lg:px-12">
-        <header className="flex items-center justify-between gap-4 py-5 sm:py-7">
-          <a href="/" className="flex shrink-0 items-center gap-2.5" aria-label="Blossom home">
-            <span className="grid h-11 w-11 place-items-center rounded-full bg-white/25 text-3xl shadow-inner sm:h-14 sm:w-14 sm:text-4xl">
-              🌸
-            </span>
-            <span className="text-2xl font-black tracking-tight text-white drop-shadow-sm sm:text-3xl">
+      <div className="relative z-10 mx-auto flex min-h-screen w-full max-w-[1500px] flex-col px-5 sm:px-8 lg:px-12">
+        <header className="flex items-center justify-between gap-4 py-5 sm:py-6">
+          <a href="/" className="flex shrink-0 items-center gap-3" aria-label="Blossom home">
+            <span className="text-4xl leading-none sm:text-6xl" aria-hidden="true">🌸</span>
+            <span className="text-3xl font-black tracking-tight text-white drop-shadow-sm sm:text-5xl">
               Blossom
             </span>
           </a>
@@ -77,18 +79,18 @@ export default function HomeExperience() {
             <button
               type="button"
               onClick={() => setPanel("courses")}
-              className="rounded-full border border-white/60 bg-white/85 px-3.5 py-2.5 text-sm font-bold text-[#a9005a] shadow-sm transition hover:-translate-y-0.5 hover:bg-white sm:px-6 sm:py-3 sm:text-base"
+              className="flex items-center gap-2 rounded-full border border-white/70 bg-[#ffe9f1] px-3.5 py-2.5 text-sm font-extrabold text-[#bd0060] shadow-sm transition hover:-translate-y-0.5 hover:bg-white sm:px-7 sm:py-3.5 sm:text-lg"
             >
-              <span aria-hidden="true" className="mr-1.5">🎓</span>
-              Courses <span aria-hidden="true" className="ml-1 text-xs">🔒</span>
+              <span className="text-xl sm:text-2xl" aria-hidden="true">🎓</span>
+              Courses <span className="text-xs opacity-60" aria-hidden="true">🔒</span>
             </button>
             <button
               type="button"
               disabled
               title="My Account is coming soon"
-              className="cursor-not-allowed rounded-full border border-white/60 bg-white/85 px-3.5 py-2.5 text-sm font-bold text-[#a9005a]/55 shadow-sm sm:px-6 sm:py-3 sm:text-base"
+              className="flex cursor-not-allowed items-center gap-2 rounded-full border border-white/70 bg-[#ffe9f1] px-3.5 py-2.5 text-sm font-extrabold text-[#bd0060] opacity-90 shadow-sm sm:px-7 sm:py-3.5 sm:text-lg"
             >
-              <span aria-hidden="true" className="mr-1.5">👤</span>
+              <span className="text-xl sm:text-2xl" aria-hidden="true">👤</span>
               <span className="hidden sm:inline">My Account</span>
               <span className="sm:hidden">Account</span>
             </button>
@@ -97,47 +99,48 @@ export default function HomeExperience() {
               onClick={() => setPanel("info")}
               aria-label="About Blossom"
               title="About Blossom"
-              className="grid h-10 w-10 place-items-center rounded-full border border-white/60 bg-white/85 text-lg font-black text-[#a9005a] shadow-sm transition hover:-translate-y-0.5 hover:bg-white sm:h-12 sm:w-12"
+              className="flex items-center gap-2 rounded-full border border-white/70 bg-[#ffe9f1] px-3.5 py-2.5 text-sm font-extrabold text-[#bd0060] shadow-sm transition hover:-translate-y-0.5 hover:bg-white sm:px-6 sm:py-3.5 sm:text-lg"
             >
-              i
+              <span className="grid h-7 w-7 place-items-center rounded-full bg-[#bd0060] text-base font-black text-white sm:h-9 sm:w-9 sm:text-xl">i</span>
+              <span className="hidden sm:inline">Info</span>
             </button>
           </nav>
         </header>
 
-        <section className="flex flex-1 flex-col items-center pb-24 pt-7 sm:pt-10">
-          <div className="mb-9 text-center sm:mb-11">
-            <h1 className="text-[clamp(2.35rem,6vw,5rem)] font-black leading-[1.05] tracking-tight text-white drop-shadow-[0_3px_0_rgba(126,0,65,0.12)]">
-              Kid Literacy <span className="text-[#ffe34f]">Games</span>
+        <section className="flex flex-1 flex-col items-center pb-24 pt-7 sm:pt-8">
+          <div className="mb-9 text-center sm:mb-12">
+            <h1 className="text-[clamp(2.6rem,6.4vw,6rem)] font-black leading-[1.04] tracking-tight text-white drop-shadow-[0_3px_0_rgba(126,0,65,0.12)]">
+              Kid Literacy <span className="text-[#ffe43d]">Games</span>
             </h1>
-            <p className="mt-4 text-xl font-semibold tracking-wide text-white/95 sm:text-3xl">
-              Play <span className="px-1 text-[#ffe34f]">•</span> Learn <span className="px-1 text-[#ffe34f]">•</span> Grow
+            <p className="mt-3 text-2xl font-semibold tracking-wide text-white sm:text-4xl">
+              Play <span className="text-[#ffe43d]">•</span> Learn <span className="text-[#ffe43d]">•</span> Grow
             </p>
-            <div className="mx-auto mt-3 h-1.5 w-40 -rotate-2 rounded-full bg-gradient-to-r from-transparent via-[#ffe34f] to-transparent sm:w-64" />
+            <div className="mx-auto mt-2 h-2 w-44 -rotate-2 rounded-full bg-gradient-to-r from-transparent via-[#ffe43d] to-transparent sm:w-80" />
           </div>
 
-          <div className="grid w-full max-w-[1120px] grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6">
+          <div className="grid w-full max-w-[1320px] grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-7">
             {activities.map((activity) => (
               <button
                 key={activity.title}
                 type="button"
                 onClick={() => openActivity(activity.title)}
-                className="group flex min-h-[170px] items-center gap-4 rounded-[2rem] border border-white/70 bg-[#fff1f5]/85 p-5 text-left shadow-[0_12px_30px_rgba(107,0,55,0.13)] backdrop-blur-md transition duration-200 hover:-translate-y-1 hover:bg-white/95 hover:shadow-[0_18px_36px_rgba(107,0,55,0.2)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-yellow-200 sm:min-h-[195px] sm:gap-6 sm:p-7"
+                className="group flex min-h-[174px] items-center gap-4 rounded-[2rem] border border-white/75 bg-[#fff0f5]/90 px-5 py-5 text-left shadow-[0_12px_28px_rgba(104,0,54,0.16)] backdrop-blur-sm transition duration-200 hover:-translate-y-1 hover:bg-white hover:shadow-[0_18px_34px_rgba(104,0,54,0.22)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-yellow-200 sm:min-h-[205px] sm:gap-6 sm:px-8 sm:py-6"
               >
-                <span className={`flex h-24 w-28 shrink-0 items-center justify-center rounded-[1.6rem] bg-gradient-to-br ${activity.accent} shadow-inner sm:h-32 sm:w-40`}>
-                  <span className="flex flex-col items-center justify-center text-center">
-                    <span className="text-4xl leading-none drop-shadow-sm sm:text-5xl">{activity.icon}</span>
-                    <span className="mt-2 text-sm font-black tracking-tight text-[#a9005a] sm:text-base">{activity.symbol}</span>
+                <span className={`relative flex h-24 w-28 shrink-0 items-center justify-center rounded-[1.5rem] bg-gradient-to-br ${activity.iconStyle} sm:h-32 sm:w-44`}>
+                  <span className="text-6xl drop-shadow-sm sm:text-7xl">{activity.icon}</span>
+                  <span className={`absolute bottom-2 right-2 text-sm font-black tracking-tight sm:bottom-3 sm:right-3 sm:text-lg ${activity.markStyle}`}>
+                    {activity.mark}
                   </span>
                 </span>
                 <span className="min-w-0 flex-1">
-                  <span className="block text-xl font-extrabold leading-tight text-[#bd005e] sm:text-2xl">
+                  <span className="block text-xl font-extrabold leading-tight text-[#bd005e] sm:text-3xl">
                     {activity.title}
                   </span>
-                  <span className="mt-2 block text-sm leading-5 text-[#855267] sm:text-base sm:leading-6">
+                  <span className="mt-2 block text-sm leading-5 text-[#795267] sm:text-xl sm:leading-7">
                     {activity.description}
                   </span>
                 </span>
-                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-white text-2xl font-bold text-[#bd005e] shadow-[0_5px_14px_rgba(120,0,60,0.14)] transition group-hover:translate-x-1 sm:h-12 sm:w-12 sm:text-3xl" aria-hidden="true">
+                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-white text-3xl font-bold leading-none text-[#bd005e] shadow-[0_5px_14px_rgba(120,0,60,0.16)] transition group-hover:translate-x-1 sm:h-14 sm:w-14 sm:text-4xl" aria-hidden="true">
                   ›
                 </span>
               </button>
