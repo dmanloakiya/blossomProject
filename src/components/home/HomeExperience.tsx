@@ -246,8 +246,10 @@ export default function HomeExperience() {
         </footer>
       </div>
 
-      {coursesOpen && (
-        <div className="fixed inset-0 z-40">
+      <div
+        aria-hidden={!coursesOpen}
+        className={`fixed inset-0 z-40 transition-opacity duration-300 ${coursesOpen ? "opacity-100" : "pointer-events-none opacity-0"}`}
+      >
           <button
             type="button"
             aria-label="Close course menu"
@@ -258,7 +260,7 @@ export default function HomeExperience() {
             role="dialog"
             aria-modal="true"
             aria-labelledby="course-menu-title"
-            className="absolute inset-y-0 right-0 flex w-full max-w-md flex-col bg-[#fbfdf9] p-5 shadow-2xl sm:p-7"
+            className={`absolute inset-y-0 right-0 flex w-full max-w-md flex-col bg-[#fbfdf9] p-5 shadow-2xl transition-transform duration-300 ease-out sm:p-7 ${coursesOpen ? "translate-x-0" : "translate-x-full"}`}
           >
             <div className="flex items-center justify-between">
               <div>
