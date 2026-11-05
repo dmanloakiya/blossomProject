@@ -7,28 +7,28 @@ type Panel = "courses" | "info" | "activity" | null;
 const activities = [
   {
     title: "Spellings",
-    description: "Practise spelling words.",
+    description: "Practise words, letter patterns and correct spelling.",
     icon: "✏️",
     symbol: "ABC",
     color: "bg-[#f4d8e2]",
   },
   {
     title: "Grammar Games",
-    description: "Verbs, connecting words and more.",
+    description: "Practise verbs, connecting words, adjectives, adverbs and more.",
     icon: "🧩",
     symbol: "Aa",
     color: "bg-[#f1dce5]",
   },
   {
-    title: "Word Differences",
-    description: "Know / No · Then / Than",
+    title: "Comparing & Distinguishing Words",
+    description: "Learn the difference between know/no, then/than and similar words.",
     icon: "🔤",
     symbol: "A≠B",
     color: "bg-[#f5dce3]",
   },
   {
-    title: "Describe It",
-    description: "Build vocabulary to describe things.",
+    title: "Describing Stuff",
+    description: "Explore vocabulary for describing people, places, objects and topics.",
     icon: "🎨",
     symbol: "✦",
     color: "bg-[#f3dce2]",
@@ -110,21 +110,21 @@ export default function HomeExperience() {
                 key={activity.title}
                 type="button"
                 onClick={() => openActivity(activity.title)}
-                className="group relative flex min-h-[116px] items-center gap-3 rounded-2xl border border-white/65 bg-[#f4dce5]/90 p-3.5 text-left shadow-[0_5px_16px_rgba(90,0,45,0.10)] backdrop-blur-sm transition duration-200 hover:-translate-y-0.5 hover:bg-white/95 hover:shadow-[0_9px_22px_rgba(90,0,45,0.16)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white sm:min-h-[124px] sm:p-4"
+                className="group relative flex min-h-[142px] items-start gap-3 rounded-2xl border border-white/65 bg-[#f4dce5]/90 p-3.5 pt-4 text-left shadow-[0_5px_16px_rgba(90,0,45,0.10)] backdrop-blur-sm transition duration-200 hover:-translate-y-0.5 hover:bg-white/95 hover:shadow-[0_9px_22px_rgba(90,0,45,0.16)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white sm:min-h-[150px] sm:p-4"
               >
-                <span className={`flex h-[62px] w-[66px] shrink-0 flex-col items-center justify-center rounded-xl ${activity.color}`}>
+                <span className={`flex h-[58px] w-[60px] shrink-0 flex-col items-center justify-center rounded-xl ${activity.color}`}>
                   <span className="text-2xl leading-none" aria-hidden="true">{activity.icon}</span>
                   <span className="mt-1 text-[10px] font-extrabold tracking-wide text-[#a9005a]">{activity.symbol}</span>
                 </span>
-                <span className="min-w-0 flex-1">
-                  <span className="block text-[15px] font-extrabold leading-snug text-[#b60059] sm:text-base">
+                <span className="min-w-0 flex-1 pr-1">
+                  <span className="block text-[14px] font-extrabold leading-snug text-[#b60059] sm:text-[15px]">
                     {activity.title}
                   </span>
-                  <span className="mt-1 block text-xs leading-[1.35rem] text-[#855267]">
+                  <span className="mt-1.5 block text-xs leading-[1.25rem] text-[#855267]">
                     {activity.description}
                   </span>
                 </span>
-                <span className="absolute right-2.5 top-2.5 text-lg leading-none text-[#b60059]/65 transition group-hover:translate-x-0.5" aria-hidden="true">›</span>
+                <span className="absolute right-2 top-2 text-base leading-none text-[#b60059]/65 transition group-hover:translate-x-0.5" aria-hidden="true">›</span>
               </button>
             ))}
           </div>
