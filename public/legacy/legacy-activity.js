@@ -28,8 +28,8 @@
     .top-bar { display: none !important; }
     body { display: flex !important; flex-direction: column !important; align-items: center !important; padding: 84px 16px 16px !important; justify-content: flex-start !important; }
     body > .panel, body > .container {
-      width: min(100%, 1080px) !important; max-width: 1080px !important;
-      min-height: calc(100vh - 104px); margin: 0 auto !important;
+      width: min(100%, 1440px) !important; max-width: 1440px !important;
+      min-height: calc(100dvh - 104px); margin: 0 auto !important;
     }
     .blossom-read-button {
       display: flex; align-items: center; justify-content: center; gap: 7px;
@@ -90,7 +90,7 @@
   }
   function readableText(root) {
     const copy = root.cloneNode(true);
-    copy.querySelectorAll(".blossom-read-button, .top-bar, .info-panel, .buttons, button, a, input, textarea, select, .reward-burst, .spark, .hidden, [hidden]").forEach((node) => node.remove());
+    copy.querySelectorAll(".blossom-read-button, .top-bar, .info-panel, #info, #infoPanel, #info-panel, button:not(.choice):not(.level-btn), a, input, textarea, select, .back-btn, .word-item, .reward-burst, .spark, .hidden, [hidden], [style*='display:none'], [style*='display: none']").forEach((node) => node.remove());
     return (copy.innerText || copy.textContent || "").replace(/\s+/g, " ").trim();
   }
   function addReadButtons() {
@@ -116,8 +116,27 @@
     if (lower.endsWith("ies")) candidates.push(lower.slice(0, -3) + "y");
     if (lower.endsWith("es")) candidates.push(lower.slice(0, -2));
     if (lower.endsWith("s")) candidates.push(lower.slice(0, -1));
-    if (lower.endsWith("ing")) candidates.push(lower.slice(0, -3));
-    if (lower.endsWith("ed")) candidates.push(lower.slice(0, -2));
+    if (lower.endsWith("ing")) {
+      const stem = lower.slice(0, -3);
+      candidates.push(stem);
+      if (/(.)\1$/.test(stem)) candidates.push(stem.slice(0, -1));
+    }
+    if (lower.endsWith("ed")) {
+      const stem = lower.slice(0, -2);
+      candidates.push(stem);
+      if (/(.)\1$/.test(stem)) candidates.push(stem.slice(0, -1));
+    }
+    if (lower.endsWith("er")) {
+      const stem = lower.slice(0, -2);
+      candidates.push(stem);
+      if (/(.)\1$/.test(stem)) candidates.push(stem.slice(0, -1));
+    }
+    if (lower.endsWith("est")) {
+      const stem = lower.slice(0, -3);
+      candidates.push(stem);
+      if (/(.)\1$/.test(stem)) candidates.push(stem.slice(0, -1));
+    }
+    if (lower.endsWith("ly")) candidates.push(lower.slice(0, -2));
     return candidates.find((candidate) => dictionary.has(candidate)) || null;
   }
   function wrapDictionaryWords() {
@@ -125,7 +144,7 @@
       acceptNode(node) {
         const parent = node.parentElement;
         if (!parent || !node.nodeValue?.trim()) return NodeFilter.FILTER_REJECT;
-        if (parent.closest("script, style, textarea, input, select, button, a, svg, .top-bar, .blossom-read-button, .blossom-dictionary-popup, [contenteditable='true'], [data-blossom-dictionary-word]")) return NodeFilter.FILTER_REJECT;
+        if (parent.closest("script, style, textarea, input, select, button, a, svg, .word-item, .top-bar, .blossom-read-button, .blossom-dictionary-popup, [contenteditable='true'], [data-blossom-dictionary-word]")) return NodeFilter.FILTER_REJECT;
         return NodeFilter.FILTER_ACCEPT;
       }
     });
@@ -184,7 +203,11 @@
   }
   document.addEventListener("click", (event) => {
     const target = event.target instanceof Element ? event.target.closest("[data-blossom-dictionary-word]") : null;
-    if (target) showDefinition(target.dataset.blossomDictionaryWord || target.textContent, target);
+    if (target) {
+      showDefinition(target.dataset.blossomDictionaryWord || target.textContent, target);
+      return;
+    }
+    if (popup && event.target instanceof Node && !popup.contains(event.target)) closePopup();
   });
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape") closePopup();
