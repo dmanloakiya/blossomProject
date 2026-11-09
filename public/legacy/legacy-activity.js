@@ -91,7 +91,7 @@
   function readableText(root) {
     const copy = root.cloneNode(true);
     copy.querySelectorAll(".blossom-read-button, .top-bar, .info-panel, .buttons, button, a, input, textarea, select, .reward-burst, .spark, .hidden, [hidden]").forEach((node) => node.remove());
-    return (copy.innerText || copy.textContent || "").replace(/\\s+/g, " ").trim();
+    return (copy.innerText || copy.textContent || "").replace(/\s+/g, " ").trim();
   }
   function addReadButtons() {
     let roots = Array.from(document.querySelectorAll(".panel, .container"));
