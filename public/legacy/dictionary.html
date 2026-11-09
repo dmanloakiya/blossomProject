@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Kids Dictionary</title>
+  <script id="blossom-dictionary-data" src="/legacy/legacy-dictionary.js"></script>
   <style>
     body {
       margin: 0;
@@ -79,9 +80,25 @@
       margin-bottom: 16px;
     }
 
+    .definition-pos {
+      margin: -8px 0 12px;
+      color: #8a6b7b;
+      font-size: .8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+    }
+
     .definition-text {
       font-size: 1.3rem;
       line-height: 1.6;
+    }
+
+    .definition-example {
+      margin-top: 12px;
+      color: #785b6a;
+      font-style: italic;
+      line-height: 1.5;
     }
 
     .back-btn {
@@ -112,16 +129,16 @@
 
   <div id="definitionView" class="definition-view">
     <div class="definition-word" id="defWord"></div>
+    <div class="definition-pos" id="defPos"></div>
     <div class="definition-text" id="defText"></div>
+    <div class="definition-example" id="defExample"></div>
     <div class="back-btn" id="backBtn">Back</div>
   </div>
 
 </div>
 
 <script>
-  let dictionary = [];
-
-  dictionary = [{"word": "cat", "definition": "A small soft animal that says meow.", "example": "The cat is sleeping."}, {"word": "dog", "definition": "A friendly animal that says woof.", "example": "The dog runs fast."}, {"word": "bird", "definition": "An animal with wings that can fly.", "example": "The bird is in the tree."}, {"word": "fish", "definition": "An animal that lives in water.", "example": "The fish swims."}, {"word": "happy", "definition": "Feeling good and smiling.", "example": "I am happy today."}, {"word": "big", "definition": "Large in size.", "example": "The elephant is big."}, {"word": "small", "definition": "Little in size.", "example": "The ant is small."}, {"word": "run", "definition": "To move very fast with your legs.", "example": "I can run fast."}, {"word": "jump", "definition": "To push yourself up into the air.", "example": "The frog can jump."}, {"word": "eat", "definition": "To put food in your mouth and swallow it.", "example": "I eat an apple."}, {"word": "water", "definition": "The clear liquid we drink.", "example": "I drink water."}, {"word": "sun", "definition": "The bright star that gives us light and heat.", "example": "The sun is hot."}, {"word": "tree", "definition": "A tall plant with a trunk and leaves.", "example": "Birds live in the tree."}, {"word": "flower", "definition": "The pretty part of a plant.", "example": "The flower is red."}, {"word": "house", "definition": "A building where people live.", "example": "My house is big."}];
+  const dictionary = Array.isArray(window.BLOSSOM_DICTIONARY) ? window.BLOSSOM_DICTIONARY : [];
 
   const searchInput = document.getElementById('searchInput');
   const dropdown = document.getElementById('dropdown');
@@ -129,6 +146,8 @@
   const definitionView = document.getElementById('definitionView');
   const defWord = document.getElementById('defWord');
   const defText = document.getElementById('defText');
+  const defPos = document.getElementById('defPos');
+  const defExample = document.getElementById('defExample');
   const backBtn = document.getElementById('backBtn');
 
   searchInput.addEventListener('input', () => {
@@ -154,7 +173,9 @@
     searchView.style.display = 'none';
     definitionView.style.display = 'block';
     defWord.textContent = item.word;
+    defPos.textContent = item.partOfSpeech || 'Word';
     defText.textContent = item.definition;
+    defExample.textContent = item.example ? 'Example: ' + item.example : '';
   }
 
   backBtn.onclick = () => {
