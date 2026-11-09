@@ -33,7 +33,7 @@ export default function LegacyActivityFrame({ fileName, title }: Props) {
         const infoElement = document?.querySelector<HTMLElement>(
           "#info, #infoPanel, #info-panel, .info-panel",
         );
-        const content = infoElement?.textContent?.replace(/\\s+/g, " ").trim();
+        const content = infoElement?.textContent?.replace(/\s+/g, " ").trim();
         setInfoText(content || fallbackInfo);
       } catch {
         setInfoText(fallbackInfo);

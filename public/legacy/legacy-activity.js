@@ -137,11 +137,13 @@
       if (!matches.length) return;
       const fragment = document.createDocumentFragment();
       let cursor = 0;
+      let wrappedAny = false;
       matches.forEach((match) => {
         const start = match.index; const word = match[0];
         if (start > cursor) fragment.appendChild(document.createTextNode(text.slice(cursor, start)));
         const key = dictionaryKey(word);
         if (key) {
+          wrappedAny = true;
           const span = document.createElement("span");
           span.className = "blossom-dictionary-word"; span.dataset.blossomDictionaryWord = word;
           span.textContent = word; span.tabIndex = 0; span.setAttribute("role", "button");
@@ -149,6 +151,7 @@
         } else fragment.appendChild(document.createTextNode(word));
         cursor = start + word.length;
       });
+      if (!wrappedAny) return;
       if (cursor < text.length) fragment.appendChild(document.createTextNode(text.slice(cursor)));
       node.parentNode.replaceChild(fragment, node);
     });
