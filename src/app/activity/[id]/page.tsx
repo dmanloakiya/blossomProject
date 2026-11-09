@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import Link from "next/link";
 import animalsData from "@/content/english/animals.json";
 import FlashcardActivity from "@/components/activity/FlashcardActivity";
 import LegacyActivityFrame from "@/components/activity/LegacyActivityFrame";
@@ -61,12 +62,12 @@ async function ActivityContent({ params }: Props) {
           <h1 className="text-2xl font-extrabold text-[#a9005a]">
             Activity not found
           </h1>
-          <a
+          <Link
             href="/"
             className="mt-5 inline-flex rounded-full bg-[#bd005e] px-5 py-2.5 text-sm font-bold text-white"
           >
             Back to Blossom
-          </a>
+          </Link>
         </div>
       </main>
     );
