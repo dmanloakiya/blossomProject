@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 
 type Panel = "courses" | "info" | "activity" | null;
@@ -186,10 +187,10 @@ export default function HomeExperience() {
 
       <div className="relative z-10 mx-auto flex min-h-screen w-full max-w-[1180px] flex-col px-4 sm:px-6 lg:px-8">
         <header className="flex items-center justify-between gap-3 py-4 sm:py-5">
-          <a href="/" className="flex shrink-0 items-center gap-2" aria-label="Blossom home">
+          <Link href="/" className="flex shrink-0 items-center gap-2" aria-label="Blossom home">
             <span className="text-3xl leading-none sm:text-4xl" aria-hidden="true">🌸</span>
             <span className="text-2xl font-extrabold tracking-tight text-white drop-shadow-sm sm:text-3xl">Blossom</span>
-          </a>
+          </Link>
 
           <nav aria-label="Main navigation" className="flex items-center gap-2 sm:gap-3">
             <button type="button" onClick={() => setPanel("courses")} className="rounded-full border border-white/70 bg-[#f8e3eb]/90 px-3.5 py-2 text-sm font-bold text-[#a9005a] shadow-sm transition hover:bg-white sm:px-5">
