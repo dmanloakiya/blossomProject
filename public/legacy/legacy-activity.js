@@ -26,7 +26,7 @@
   const styles = document.createElement("style");
   styles.textContent = `
     .top-bar { display: none !important; }
-    body { padding: 84px 16px 16px !important; justify-content: flex-start !important; }
+    body { display: flex !important; flex-direction: column !important; align-items: center !important; padding: 84px 16px 16px !important; justify-content: flex-start !important; }
     body > .panel, body > .container {
       width: min(100%, 1080px) !important; max-width: 1080px !important;
       min-height: calc(100vh - 104px); margin: 0 auto !important;
