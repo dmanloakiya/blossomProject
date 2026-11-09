@@ -17,13 +17,29 @@ export default function LegacyActivityFrame({ fileName, title }: Props) {
   const [infoText, setInfoText] = useState(fallbackInfo);
 
   const loadEnhancements = () => {
-    const document = iframeRef.current?.contentDocument;
-    if (!document || document.getElementById("blossom-activity-enhancements")) return;
-    const script = document.createElement("script");
-    script.id = "blossom-activity-enhancements";
-    script.src = "/legacy/legacy-activity.js";
-    script.async = true;
-    document.body.appendChild(script);
+    const activityDocument = iframeRef.current?.contentDocument;
+    if (!activityDocument || activityDocument.getElementById("blossom-activity-enhancements")) return;
+
+    const addActivityEnhancements = () => {
+      if (activityDocument.getElementById("blossom-activity-enhancements")) return;
+      const script = activityDocument.createElement("script");
+      script.id = "blossom-activity-enhancements";
+      script.src = "/legacy/legacy-activity.js";
+      script.async = true;
+      activityDocument.body.appendChild(script);
+    };
+
+    if (activityDocument.getElementById("blossom-dictionary-data")) {
+      addActivityEnhancements();
+      return;
+    }
+
+    const dictionaryScript = activityDocument.createElement("script");
+    dictionaryScript.id = "blossom-dictionary-data";
+    dictionaryScript.src = "/legacy/legacy-dictionary.js";
+    dictionaryScript.onload = addActivityEnhancements;
+    dictionaryScript.onerror = addActivityEnhancements;
+    activityDocument.head.appendChild(dictionaryScript);
   };
 
   const toggleInfo = () => {
