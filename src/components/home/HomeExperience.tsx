@@ -1,11 +1,13 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 
 type Panel = "courses" | "info" | "activity" | null;
 
 const activities = [
   {
+    id: null,
     title: "Spellings",
     description: "Practise words, letter patterns and correct spelling.",
     icon: "✏️",
@@ -13,6 +15,7 @@ const activities = [
     color: "bg-[#f4d8e2]",
   },
   {
+    id: "to-be",
     title: "Verbs: To Be",
     description: "Practise am, is, are, was and were.",
     icon: "🧩",
@@ -20,6 +23,7 @@ const activities = [
     color: "bg-[#f1dce5]",
   },
   {
+    id: "to-do",
     title: "Verbs: To Do",
     description: "Learn how to use do, does and did.",
     icon: "⚙️",
@@ -27,6 +31,7 @@ const activities = [
     color: "bg-[#f5dce3]",
   },
   {
+    id: "to-have",
     title: "Verbs: To Have",
     description: "Practise have, has and had.",
     icon: "🎒",
@@ -34,13 +39,15 @@ const activities = [
     color: "bg-[#f3dce2]",
   },
   {
+    id: "and-but",
     title: "Connecting Words",
-    description: "Join ideas using and, but, so, because and more.",
+    description: "Join ideas using and, but, so and because.",
     icon: "🔗",
     symbol: "… + …",
     color: "bg-[#f4d8e2]",
   },
   {
+    id: "adjectives-adverbs",
     title: "Adjectives & Adverbs",
     description: "Tell the difference between describing words and how actions happen.",
     icon: "🎨",
@@ -48,6 +55,7 @@ const activities = [
     color: "bg-[#f1dce5]",
   },
   {
+    id: "know-no",
     title: "Know or No?",
     description: "Choose the right word: know or no.",
     icon: "🔤",
@@ -55,6 +63,7 @@ const activities = [
     color: "bg-[#f5dce3]",
   },
   {
+    id: "then-than",
     title: "Then or Than?",
     description: "Learn when to use then and when to use than.",
     icon: "⏳",
@@ -62,15 +71,89 @@ const activities = [
     color: "bg-[#f3dce2]",
   },
   {
+    id: "describing-stuff",
     title: "Describing Stuff",
-    description: "Build vocabulary to describe people, places, objects and topics.",
+    description: "Build vocabulary to describe people, places and things.",
     icon: "🖍️",
     symbol: "✦",
     color: "bg-[#f4d8e2]",
   },
+  {
+    id: "so-because",
+    title: "So or Because?",
+    description: "Practise choosing the correct connector.",
+    icon: "🧷",
+    symbol: "SO / BECAUSE",
+    color: "bg-[#f1dce5]",
+  },
+  {
+    id: "character-traits",
+    title: "Character Traits",
+    description: "Choose words that describe people's good qualities.",
+    icon: "🌟",
+    symbol: "PEOPLE",
+    color: "bg-[#f5dce3]",
+  },
+  {
+    id: "this-that",
+    title: "This or That?",
+    description: "Practise talking about things that are near or far.",
+    icon: "👉",
+    symbol: "THIS / THAT",
+    color: "bg-[#f3dce2]",
+  },
+  {
+    id: "question-words",
+    title: "Question Words",
+    description: "Use who, what, where, when and why.",
+    icon: "❓",
+    symbol: "5 Ws",
+    color: "bg-[#f4d8e2]",
+  },
+  {
+    id: "parts-of-speech",
+    title: "Parts of Speech",
+    description: "Explore nouns, pronouns, verbs and other word groups.",
+    icon: "📚",
+    symbol: "WORDS",
+    color: "bg-[#f1dce5]",
+  },
+  {
+    id: "matter-1",
+    title: "Matter 1",
+    description: "Revise matter, materials and the states of matter.",
+    icon: "🧊",
+    symbol: "SCIENCE",
+    color: "bg-[#f5dce3]",
+  },
+  {
+    id: "matter-2",
+    title: "Matter 2",
+    description: "Explore atoms, elements, compounds and molecules.",
+    icon: "⚛️",
+    symbol: "SCIENCE",
+    color: "bg-[#f3dce2]",
+  },
+  {
+    id: "build-sentence",
+    title: "Build the Sentence",
+    description: "Put mixed-up words in the correct order.",
+    icon: "🧱",
+    symbol: "SENTENCES",
+    color: "bg-[#f4d8e2]",
+  },
+  {
+    id: "dictionary",
+    title: "Kids Dictionary",
+    description: "Look up a word and read its meaning.",
+    icon: "📖",
+    symbol: "A–Z",
+    color: "bg-[#f1dce5]",
+  },
 ];
 
 export default function HomeExperience() {
+  const router = useRouter();
   const [panel, setPanel] = useState<Panel>(null);
   const [selectedActivity, setSelectedActivity] = useState("");
 
@@ -83,7 +166,11 @@ export default function HomeExperience() {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [panel]);
 
-  const openActivity = (title: string) => {
+  const openActivity = (id: string | null, title: string) => {
+    if (id) {
+      router.push(`/activity/${id}`);
+      return;
+    }
     setSelectedActivity(title);
     setPanel("activity");
   };
@@ -129,7 +216,7 @@ export default function HomeExperience() {
               <button
                 key={activity.title}
                 type="button"
-                onClick={() => openActivity(activity.title)}
+                onClick={() => openActivity(activity.id, activity.title)}
                 className="group relative flex min-h-[126px] items-start gap-3 rounded-2xl border border-white/65 bg-[#f4dce5]/90 p-3.5 pt-4 text-left shadow-[0_5px_16px_rgba(90,0,45,0.10)] backdrop-blur-sm transition duration-200 hover:-translate-y-0.5 hover:bg-white/95 hover:shadow-[0_9px_22px_rgba(90,0,45,0.16)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white sm:min-h-[136px] sm:p-4"
               >
                 <span className={`flex h-[58px] w-[60px] shrink-0 flex-col items-center justify-center rounded-xl ${activity.color}`}>
@@ -176,7 +263,7 @@ export default function HomeExperience() {
                 <p>Topic-based courses will offer short, focused learning experiences beyond the activity library.</p>
               </div>
             ) : (
-              <p className="mt-3 text-sm leading-5 text-[#855267]">This activity is being prepared and will be available here soon.</p>
+              <p className="mt-3 text-sm leading-5 text-[#855267]">The spelling activity has not been included in the old activity archive yet.</p>
             )}
 
             <button type="button" onClick={() => setPanel(null)} className="mt-5 w-full rounded-full bg-[#bd005e] px-4 py-2.5 text-sm font-bold text-white transition hover:bg-[#99004c]">
