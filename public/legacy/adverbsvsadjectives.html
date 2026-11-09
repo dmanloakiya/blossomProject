@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Adjectives vs Adverbs</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+  --bg-1:#1e6aa8;
+  --bg-2:#d6e7f5;
+  --accent:#1e6aa8;
+  --muted:#5f6c75;
+  --card-bg:rgba(255,255,255,0.6);
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+  font-family:'Poppins',system-ui;
+  background:linear-gradient(180deg,var(--bg-1),var(--bg-2));
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:1rem;
+}
+
+.top-bar{
+  position:fixed;
+  top:0;
+  left:0;
+  right:0;
+  display:flex;
+  justify-content:flex-end;
+  gap:10px;
+  padding:10px 16px;
+}
+
+.icon-btn{
+  width:44px;
+  height:44px;
+  aspect-ratio:1/1;
+  border-radius:50%;
+  border:1px solid rgba(0,0,0,.25);
+  background:white;
+  font-weight:700;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-shrink:0;
+  font-size:18px;
+  text-decoration:none;
+  color:inherit;
+}
+
+/* PANEL */
+.panel{
+  width:100%;
+  max-width:560px;
+  background:var(--card-bg);
+  border-radius:18px;
+  padding:2rem;
+  backdrop-filter:blur(8px);
+  box-shadow:0 18px 40px rgba(0,0,0,0.08);
+  margin-top:60px;
+}
+
+h1,h2{text-align:center;color:var(--accent);}
+.label{text-align:center;color:var(--muted);}
+.hidden{display:none}
+
+.buttons{
+  display:flex;
+  justify-content:center;
+  gap:12px;
+  margin-top:1rem;
+  flex-wrap:wrap;
+}
+
+button{
+  border:none;
+  border-radius:10px;
+  padding:.7rem 1.4rem;
+  cursor:pointer;
+}
+
+.choice{background:white;min-width:120px;}
+.start{background:var(--accent);color:white;}
+
+.feedback-correct{color:green;text-align:center;margin-top:1rem;}
+.feedback-wrong{color:#bb0f55;text-align:center;margin-top:1rem;}
+
+.question-number{text-align:center;color:var(--muted);}
+#sentence{text-align:center;font-size:1.4rem;margin:1rem 0;}
+
+/* REWARD */
+.reward-burst{
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+}
+
+.reward-badge{
+  position:absolute;
+  left:50%;
+  top:10px;
+  transform:translateX(-50%) scale(.7);
+  padding:.4rem .8rem;
+  border-radius:999px;
+  background:#fff7b8;
+  font-weight:700;
+  opacity:0;
+}
+
+.reward-burst.active .reward-badge{
+  animation:pop .7s ease forwards;
+}
+
+@keyframes pop{
+  0%{opacity:0;transform:translateX(-50%) scale(.7);}
+  40%{opacity:1;transform:translateX(-50%) scale(1.1);}
+  100%{opacity:0;transform:translateX(-50%) translateY(-10px);}
+}
+
+/* REPORT */
+.report-container{
+  max-height:45vh;
+  overflow-y:auto;
+  margin-top:1rem;
+}
+
+.report-item{
+  background:white;
+  padding:.6rem;
+  border-radius:8px;
+  margin-bottom:.5rem;
+}
+
+.option-chip{
+  padding:4px 10px;
+  border-radius:20px;
+  background:#eee;
+}
+
+.option-correct{background:#c8f7d2;}
+.option-wrong{background:#ffd0d0;}
+
+.option-row{
+  margin-top:.4rem;
+  display:flex;
+  gap:6px;
+  flex-wrap:wrap;
+}
+
+.info-panel{
+  position:fixed;
+  top:60px;
+  left:0;
+  right:0;
+  background:rgba(255,255,255,.95);
+  padding:1rem;
+  text-align:center;
+  box-shadow:0 10px 20px rgba(0,0,0,.15);
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header class="top-bar">
+<a class="icon-btn" href="/" target="_top" aria-label="Home">&#127968;</a>
+<button class="icon-btn" onclick="toggleInfo()" aria-label="Information">&#9432;</button>
+</header>
+
+<div id="infoPanel" class="info-panel hidden">
+<h3>How this works</h3>
+<p>Choose the correct word in each sentence and answer 10 questions to see your score and report.</p>
+</div>
+
+<!-- START -->
+
+<div id="startPanel" class="panel">
+<h1>Adjectives vs Adverbs</h1>
+<p class="label">Choose the correct word</p>
+<div class="buttons">
+<button class="start" onclick="start()">Start</button>
+</div>
+</div>
+                                  
+                                
+                                            
+<!-- QUIZ -->                                    
+                                                    
+<div id="quizPanel" class="panel hidden" style="position:relative">
+<div class="reward-burst" id="rewardBurst">
+<div class="reward-badge">Great job!</div>
+</div>
+                                                           
+<div class="question-number" id="qNumber"></div>
+<div id="sentence"></div>
+<div class="buttons" id="choices"></div>
+<div id="feedback"></div>
+</div>
+                                                    
+<!-- REPORT -->
+                                                       
+<div id="reportPanel" class="panel hidden">
+<h1>Results</h1>
+<div id="finalScore"></div>
+<div id="reportList" class="report-container"></div>
+                                                   
+<div class="buttons">
+<button class="start" onclick="restart()">Restart</button>
+</div>
+</div>
+                                                            
+<script>
+                                                                                   
+// FULL BANK (more than 10) 
+const questionBank=[
+{sentence:"The girl sings ____.",options:["beautiful","beautifully"],answer:"beautifully"},
+{sentence:"He is a ____ runner.",options:["quick","quickly"],answer:"quick"},
+{sentence:"The dog barked ____.",options:["loud","loudly"],answer:"loudly"},
+{sentence:"She has a ____ voice.",options:["sweet","sweetly"],answer:"sweet"},
+{sentence:"They worked ____.",options:["hard","hardly"],answer:"hard"},
+{sentence:"The baby slept ____.",options:["peaceful","peacefully"],answer:"peacefully"},
+{sentence:"It was a ____ day.",options:["happy","happily"],answer:"happy"},
+{sentence:"He spoke ____.",options:["soft","softly"],answer:"softly"},
+{sentence:"She danced ____.",options:["graceful","gracefully"],answer:"gracefully"},
+{sentence:"The test was ____.",options:["easy","easily"],answer:"easy"},
+{sentence:"He drives ____.",options:["careful","carefully"],answer:"carefully"},
+{sentence:"They are ____ players.",options:["skillful","skillfully"],answer:"skillful"}
+];
+
+let quiz=[];
+let index=0;
+let score=0;
+let answers=[];
+let audioContext;
+
+function start(){
+
+quiz=[...questionBank]
+.sort(()=>Math.random()-0.5)
+.slice(0,10);
+
+index=0;
+score=0;
+answers=[];
+
+document.getElementById("startPanel").classList.add("hidden");
+document.getElementById("reportPanel").classList.add("hidden");
+document.getElementById("quizPanel").classList.remove("hidden");
+
+loadQuestion();
+}
+
+function loadQuestion(){
+
+const q=quiz[index];
+
+document.getElementById("qNumber").textContent=
+`Question ${index+1} of 10`;
+
+document.getElementById("sentence").textContent=q.sentence;
+
+const choices=document.getElementById("choices");
+choices.innerHTML="";
+
+q.options.forEach(opt=>{
+const btn=document.createElement("button");
+btn.className="choice";
+btn.textContent=opt;
+btn.onclick=()=>checkAnswer(opt);
+choices.appendChild(btn);
+});
+
+document.getElementById("feedback").innerHTML="";
+document.getElementById("rewardBurst").classList.remove("active");
+}
+
+function checkAnswer(choice){
+
+const current=quiz[index];
+const correct=current.answer;
+const isCorrect=choice===correct;
+
+// store
+answers.push({
+question:current.sentence,
+choice,
+correct,
+isCorrect,
+options:current.options
+});
+
+// disable buttons
+document.querySelectorAll(".choice").forEach(btn=>{
+btn.disabled=true;
+
+if(btn.textContent===correct){
+btn.style.background="#c8f7d2";
+}
+if(btn.textContent===choice && !isCorrect){
+btn.style.background="#ffd0d0";
+}
+});
+
+if(isCorrect){
+score++;
+document.getElementById("feedback").innerHTML='<div class="feedback-correct">Correct</div>';
+showReward();
+playRewardSound();
+}else{
+document.getElementById("feedback").innerHTML='<div class="feedback-wrong">Wrong</div>';
+playWrongSound();
+}
+
+setTimeout(()=>{
+index++;
+if(index<quiz.length){
+loadQuestion();
+}else{
+showReport();
+}
+},700);
+}
+
+function showReport(){
+document.getElementById("quizPanel").classList.add("hidden");
+document.getElementById("reportPanel").classList.remove("hidden");
+
+document.getElementById("finalScore").innerHTML=
+`<h2>Score: ${score} / 10</h2>`;
+
+const list=document.getElementById("reportList");
+list.innerHTML="";
+
+answers.forEach((item,i)=>{
+
+const div=document.createElement("div");
+div.className="report-item";
+
+const optionsHTML=item.options.map(opt=>{
+let cls="option-chip";
+if(opt===item.correct) cls+=" option-correct";
+else if(opt===item.choice && !item.isCorrect) cls+=" option-wrong";
+return `<span class="${cls}">${opt}</span>`;
+}).join("");
+
+div.innerHTML=`
+<strong>Question ${i+1}:</strong> ${item.question}
+<div class="option-row">${optionsHTML}</div>
+`;
+
+list.appendChild(div);
+});
+}
+
+function restart(){
+document.getElementById("reportPanel").classList.add("hidden");
+document.getElementById("startPanel").classList.remove("hidden");
+}
+
+function toggleInfo(){
+document.getElementById("infoPanel").classList.toggle("hidden");
+}
+
+/* SOUND */
+
+function playRewardSound(){
+if(!ensureAudioContext()) return;
+const now=audioContext.currentTime;
+[523.25,659.25,783.99].forEach((f,i)=>{
+const o=audioContext.createOscillator();
+const g=audioContext.createGain();
+o.type="sine";
+o.frequency.setValueAtTime(f,now);
+g.gain.setValueAtTime(0.0001,now);
+g.gain.linearRampToValueAtTime(0.12,now+0.03+i*0.08);
+g.gain.exponentialRampToValueAtTime(0.0001,now+0.2+i*0.08);
+o.connect(g);
+g.connect(audioContext.destination);
+o.start(now+i*0.08);
+o.stop(now+0.25+i*0.08);
+});
+}
+
+function playWrongSound(){
+if(!ensureAudioContext()) return;
+const now=audioContext.currentTime;
+[440,330].forEach((f,i)=>{
+const o=audioContext.createOscillator();
+const g=audioContext.createGain();
+o.type="square";
+o.frequency.setValueAtTime(f,now);
+g.gain.setValueAtTime(0.0001,now);
+g.gain.linearRampToValueAtTime(0.14,now+0.02+i*0.1);
+g.gain.exponentialRampToValueAtTime(0.0001,now+0.25+i*0.1);
+o.connect(g);
+g.connect(audioContext.destination);
+o.start(now+i*0.1);
+o.stop(now+0.3+i*0.1);
+});
+}
+
+function ensureAudioContext(){
+const AudioCtx=window.AudioContext||window.webkitAudioContext;
+if(!AudioCtx) return false;
+if(!audioContext) audioContext=new AudioCtx();
+if(audioContext.state==="suspended") audioContext.resume();
+return true;
+}
+
+function showReward(){
+const el=document.getElementById("rewardBurst");
+el.classList.remove("active");
+void el.offsetWidth;
+el.classList.add("active");
+}
+
+</script>
+
+</body>
+</html>

@@ -1,76 +1,106 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
 
 type Panel = "courses" | "info" | "activity" | null;
 
 const activities = [
   {
+    id: null,
     title: "Spellings",
     description: "Practise words, letter patterns and correct spelling.",
-    icon: "✏️",
-    symbol: "ABC",
-    color: "bg-[#f4d8e2]",
   },
   {
+    id: "to-be",
     title: "Verbs: To Be",
     description: "Practise am, is, are, was and were.",
-    icon: "🧩",
-    symbol: "BE",
-    color: "bg-[#f1dce5]",
   },
   {
+    id: "to-do",
     title: "Verbs: To Do",
     description: "Learn how to use do, does and did.",
-    icon: "⚙️",
-    symbol: "DO",
-    color: "bg-[#f5dce3]",
   },
   {
+    id: "to-have",
     title: "Verbs: To Have",
     description: "Practise have, has and had.",
-    icon: "🎒",
-    symbol: "HAVE",
-    color: "bg-[#f3dce2]",
   },
   {
+    id: "and-but",
     title: "Connecting Words",
-    description: "Join ideas using and, but, so, because and more.",
-    icon: "🔗",
-    symbol: "… + …",
-    color: "bg-[#f4d8e2]",
+    description: "Join ideas using and, but, so and because.",
   },
   {
+    id: "adjectives-adverbs",
     title: "Adjectives & Adverbs",
     description: "Tell the difference between describing words and how actions happen.",
-    icon: "🎨",
-    symbol: "Aa",
-    color: "bg-[#f1dce5]",
   },
   {
+    id: "know-no",
     title: "Know or No?",
     description: "Choose the right word: know or no.",
-    icon: "🔤",
-    symbol: "KNOW / NO",
-    color: "bg-[#f5dce3]",
   },
   {
+    id: "then-than",
     title: "Then or Than?",
     description: "Learn when to use then and when to use than.",
-    icon: "⏳",
-    symbol: "THEN / THAN",
-    color: "bg-[#f3dce2]",
   },
   {
+    id: "describing-stuff",
     title: "Describing Stuff",
-    description: "Build vocabulary to describe people, places, objects and topics.",
-    icon: "🖍️",
-    symbol: "✦",
-    color: "bg-[#f4d8e2]",
+    description: "Build vocabulary to describe people, places and things.",
+  },
+  {
+    id: "so-because",
+    title: "So or Because?",
+    description: "Practise choosing the correct connector.",
+  },
+  {
+    id: "character-traits",
+    title: "Character Traits",
+    description: "Choose words that describe people's good qualities.",
+  },
+  {
+    id: "this-that",
+    title: "This or That?",
+    description: "Practise talking about things that are near or far.",
+  },
+  {
+    id: "question-words",
+    title: "Question Words",
+    description: "Use who, what, where, when and why.",
+  },
+  {
+    id: "parts-of-speech",
+    title: "Parts of Speech",
+    description: "Explore nouns, pronouns, verbs and other word groups.",
+  },
+  {
+    id: "matter-1",
+    title: "Matter 1",
+    description: "Revise matter, materials and the states of matter.",
+  },
+  {
+    id: "matter-2",
+    title: "Matter 2",
+    description: "Explore atoms, elements, compounds and molecules.",
+  },
+  {
+    id: "build-sentence",
+    title: "Build the Sentence",
+    description: "Put mixed-up words in the correct order.",
+  },
+  {
+    id: "dictionary",
+    title: "Kids Dictionary",
+    description: "Look up a word and read its meaning.",
   },
 ];
 
 export default function HomeExperience() {
+  const router = useRouter();
   const [panel, setPanel] = useState<Panel>(null);
   const [selectedActivity, setSelectedActivity] = useState("");
 
@@ -83,7 +113,11 @@ export default function HomeExperience() {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [panel]);
 
-  const openActivity = (title: string) => {
+  const openActivity = (id: string | null, title: string) => {
+    if (id) {
+      router.push(`/activity/${id}`);
+      return;
+    }
     setSelectedActivity(title);
     setPanel("activity");
   };
@@ -99,10 +133,10 @@ export default function HomeExperience() {
 
       <div className="relative z-10 mx-auto flex min-h-screen w-full max-w-[1180px] flex-col px-4 sm:px-6 lg:px-8">
         <header className="flex items-center justify-between gap-3 py-4 sm:py-5">
-          <a href="/" className="flex shrink-0 items-center gap-2" aria-label="Blossom home">
+          <Link href="/" className="flex shrink-0 items-center gap-2" aria-label="Blossom home">
             <span className="text-3xl leading-none sm:text-4xl" aria-hidden="true">🌸</span>
             <span className="text-2xl font-extrabold tracking-tight text-white drop-shadow-sm sm:text-3xl">Blossom</span>
-          </a>
+          </Link>
 
           <nav aria-label="Main navigation" className="flex items-center gap-2 sm:gap-3">
             <button type="button" onClick={() => setPanel("courses")} className="rounded-full border border-white/70 bg-[#f8e3eb]/90 px-3.5 py-2 text-sm font-bold text-[#a9005a] shadow-sm transition hover:bg-white sm:px-5">
@@ -129,14 +163,10 @@ export default function HomeExperience() {
               <button
                 key={activity.title}
                 type="button"
-                onClick={() => openActivity(activity.title)}
-                className="group relative flex min-h-[126px] items-start gap-3 rounded-2xl border border-white/65 bg-[#f4dce5]/90 p-3.5 pt-4 text-left shadow-[0_5px_16px_rgba(90,0,45,0.10)] backdrop-blur-sm transition duration-200 hover:-translate-y-0.5 hover:bg-white/95 hover:shadow-[0_9px_22px_rgba(90,0,45,0.16)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white sm:min-h-[136px] sm:p-4"
+                onClick={() => openActivity(activity.id, activity.title)}
+                className="group relative flex min-h-[100px] items-center justify-between gap-4 rounded-2xl border border-white/65 bg-[#f4dce5]/90 p-4 text-left shadow-[0_5px_16px_rgba(90,0,45,0.10)] backdrop-blur-sm transition duration-200 hover:-translate-y-0.5 hover:bg-white/95 hover:shadow-[0_9px_22px_rgba(90,0,45,0.16)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
               >
-                <span className={`flex h-[58px] w-[60px] shrink-0 flex-col items-center justify-center rounded-xl ${activity.color}`}>
-                  <span className="text-2xl leading-none" aria-hidden="true">{activity.icon}</span>
-                  <span className="mt-1 text-[9px] font-extrabold tracking-wide text-[#a9005a]">{activity.symbol}</span>
-                </span>
-                <span className="min-w-0 flex-1 pr-1">
+                <span className="min-w-0 flex-1">
                   <span className="block text-[14px] font-extrabold leading-snug text-[#b60059] sm:text-[15px]">
                     {activity.title}
                   </span>
@@ -144,7 +174,7 @@ export default function HomeExperience() {
                     {activity.description}
                   </span>
                 </span>
-                <span className="absolute right-2 top-2 text-base leading-none text-[#b60059]/65 transition group-hover:translate-x-0.5" aria-hidden="true">›</span>
+                <span className="shrink-0 text-xl leading-none text-[#b60059]/65 transition group-hover:translate-x-0.5" aria-hidden="true">›</span>
               </button>
             ))}
           </div>
@@ -176,7 +206,7 @@ export default function HomeExperience() {
                 <p>Topic-based courses will offer short, focused learning experiences beyond the activity library.</p>
               </div>
             ) : (
-              <p className="mt-3 text-sm leading-5 text-[#855267]">This activity is being prepared and will be available here soon.</p>
+              <p className="mt-3 text-sm leading-5 text-[#855267]">The spelling activity has not been included in the old activity archive yet.</p>
             )}
 
             <button type="button" onClick={() => setPanel(null)} className="mt-5 w-full rounded-full bg-[#bd005e] px-4 py-2.5 text-sm font-bold text-white transition hover:bg-[#99004c]">

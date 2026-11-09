@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blossom - Build the Sentence</title>
+
+<style>
+:root{
+  --bg-1:#b3054f;
+  --bg-2:#dfd4c0;
+  --accent:#914aa7;
+  --text:#3a2c35;
+  --card-bg:rgba(255,255,255,.55);
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+  font-family:Poppins,system-ui,Arial;
+  min-height:100vh;
+  background:linear-gradient(180deg,var(--bg-1),var(--bg-2));
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:80px 12px 30px;
+  color:var(--text);
+}
+
+/* ---------- TOP NAV ---------- */
+.top-bar{
+  position:fixed;
+  top:0;
+  left:0;
+  right:0;
+  display:flex;
+  justify-content:flex-end;
+  gap:10px;
+  padding:10px 16px;
+}
+
+.icon-btn{
+  width:44px;
+  height:44px;
+  aspect-ratio:1/1;
+  border-radius:50%;
+  border:1px solid rgba(0,0,0,.25);
+  background:white;
+  font-weight:700;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-shrink:0;
+  font-size:18px;
+  text-decoration:none;
+  color:inherit;
+}
+
+/* ---------- PANEL ---------- */
+.panel{
+  width:100%;
+  max-width:560px;
+  background:var(--card-bg);
+  border-radius:18px;
+  padding:2rem 1.5rem;
+  text-align:center;
+  box-shadow:0 18px 40px rgba(0,0,0,.18);
+}
+
+h1{color:var(--accent)}
+
+.start-btn{
+  padding:.7rem 2rem;
+  border:none;
+  border-radius:12px;
+  font-size:1.05rem;
+  cursor:pointer;
+  background:linear-gradient(90deg,var(--accent),#ff5a5a);
+  color:white;
+  margin-top:1.4rem;
+}
+
+.levels{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  justify-content:center;
+  margin-top:1.2rem;
+}
+
+.level-btn{
+  padding:.5rem 1.2rem;
+  border-radius:10px;
+  border:none;
+  background:white;
+  font-weight:600;
+  cursor:pointer;
+}
+
+.level-btn.active{
+  background:var(--accent);
+  color:white;
+}
+
+/* ---------- ACTIVITY ---------- */
+
+.word-bank,.sentence-area{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  justify-content:center;
+  margin:1.1rem 0;
+}
+
+.word{
+  background:white;
+  padding:.5rem .9rem;
+  border-radius:10px;
+  cursor:pointer;
+  box-shadow:0 4px 10px rgba(0,0,0,.12);
+}
+
+.word.used{
+  opacity:.35;
+  pointer-events:none;
+}
+
+.slot{
+  min-height:50px;
+  padding:.8rem;
+  background:rgba(255,255,255,.5);
+  border-radius:12px;
+  font-weight:600;
+}
+
+.icon-btn{
+  width:42px;
+  height:42px;
+  border-radius:50%;
+  border:none;
+  cursor:pointer;
+  font-size:1.2rem;
+  background:white;
+  box-shadow:0 4px 10px rgba(0,0,0,.15);
+}
+
+.feedback{
+  margin-top:.8rem;
+  font-weight:600;
+}
+
+.correct{color:green}
+.wrong{color:#bb0f55}
+.hidden{display:none}
+.reward-host{position:relative;overflow:hidden;padding-top:3.3rem}
+.reward-burst{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.reward-badge{position:absolute;left:50%;top:.55rem;transform:translateX(-50%) scale(.7);padding:.45rem .95rem;border-radius:999px;background:#fff7b8;color:#7a5b00;font-weight:700;box-shadow:0 12px 24px rgba(122,91,0,.16);opacity:0}
+.reward-burst.active .reward-badge{animation:rewardPop .7s ease forwards}
+.spark{position:absolute;top:3rem;left:50%;font-size:1.2rem;opacity:0}
+.reward-burst.active .spark{animation:sparkFly .85s ease-out forwards}
+.spark.s1{--dx:-88px;--dy:-74px;animation-delay:.02s}.spark.s2{--dx:-34px;--dy:-102px;animation-delay:.08s}.spark.s3{--dx:32px;--dy:-94px;animation-delay:.14s}.spark.s4{--dx:84px;--dy:-66px;animation-delay:.2s}.spark.s5{--dx:-72px;--dy:16px;animation-delay:.1s}.spark.s6{--dx:74px;--dy:18px;animation-delay:.18s}
+@keyframes rewardPop{0%{opacity:0;transform:translateX(-50%) scale(.7)}30%{opacity:1;transform:translateX(-50%) scale(1.08)}100%{opacity:0;transform:translateX(-50%) translateY(-10px) scale(1)}}
+@keyframes sparkFly{0%{opacity:0;transform:translate(-50%,-50%) scale(.4) rotate(0deg)}20%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1.05) rotate(22deg)}}
+
+/* ---------- MOBILE ---------- */
+@media(max-width:520px){
+  body{padding-top:90px}
+  .panel{padding:1.6rem 1rem}
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAV -->
+<header class="top-bar">
+  <a class="icon-btn" href="/" target="_top" aria-label="Home">&#127968;</a>
+  <button class="icon-btn" onclick="toggleInfo()" aria-label="Information">&#9432;</button>
+  <button class="icon-btn" onclick="resetSelections()" aria-label="Reset">&#8635;</button>
+</header>
+
+<div class="panel">
+
+<!-- START SCREEN -->
+<div id="startScreen">
+  <h1>Build the Sentence</h1>
+
+  <div class="levels">
+    <button class="level-btn active" onclick="selectLevel(1,event)">1</button>
+    <button class="level-btn" onclick="selectLevel(2,event)">2</button>
+    <button class="level-btn" onclick="selectLevel(3,event)">3</button>
+    <button class="level-btn" onclick="selectLevel(4,event)">4</button>
+    <button class="level-btn" onclick="selectLevel(5,event)">5</button>
+    <button class="level-btn" onclick="selectLevel(6,event)">6</button>
+  </div>
+
+  <button class="start-btn" onclick="startActivity()">Start</button>
+</div>
+
+<!-- ACTIVITY SCREEN -->
+<div id="activityScreen" class="hidden reward-host">
+  <div id="rewardBurst" class="reward-burst" aria-hidden="true">
+    <div class="reward-badge">Great job!</div>
+    <div class="spark s1">&#11088;</div><div class="spark s2">&#10024;</div><div class="spark s3">&#11088;</div><div class="spark s4">&#10024;</div><div class="spark s5">&#11088;</div><div class="spark s6">&#10024;</div>
+  </div>
+
+  <div id="progressText"></div>
+
+  <div class="sentence-area slot" id="sentenceSlot"></div>
+  <div class="word-bank" id="wordBank"></div>
+
+  <button class="icon-btn" onclick="resetSelections()">&#8635;</button>
+
+  <div id="feedback" class="feedback"></div>
+</div>
+
+<!-- REPORT SCREEN -->
+<div id="reportScreen" class="hidden">
+
+  <h1>Level Complete &#127881;</h1>
+  <p id="reportLevel"></p>
+  <p id="reportScore"></p>
+
+  <button class="start-btn" onclick="backToLevels()">Choose Level</button>
+  <button class="start-btn" onclick="restartLevel()">Play Again</button>
+
+</div>
+
+</div>
+
+<script>
+
+/* ---------- DATA ---------- */
+
+const usedSentences={1:[],2:[],3:[],4:[],5:[],6:[]};
+
+const levels={
+1:["Children play outside","I eat rice","We go to school","The dog runs","Mother cooks food","They read books","You drink water","The sun shines","Father works hard","Birds fly high"],
+2:["In the morning I wake","She goes to the market","Children play in the park","We eat dinner at night","The teacher enters the class","My bag is on the table","They watch TV in the evening","My brother walks to school","The baby drinks milk","It is raining today"],
+3:["Because the bus was late I was late","Please clean your room","The children feel happy today","A small shop is on the street","You must drink enough water","The teacher explains the lesson clearly","She wakes up early every morning","Take an umbrella it is raining","Can you help me please","We finished our work early"],
+4:["Because he was very tired he slept early","If it rains we will stay home","Before you leave please lock the door","Although she arrived late she attended the meeting","After he finished work he went home","When the phone rang I was cooking","Unless you hurry you will miss the bus","While the children were playing outside mother cooked","Since the chair is broken we cannot sit","As soon as the rain started the game stopped"],
+5:["Not only did he forget his keys but his wallet","What I need right now is a break","The longer you wait the harder it becomes","No sooner had we arrived than the rain began","Little did she know the truth","No matter how hard he tries he never gives up","Not until he finished homework did he sleep","The more you practice the better you become","What makes this job difficult is the pressure","The reason I left early was tired"],
+6:["Had I known I would have acted differently","Barely had the meeting started when the lights went out","The idea sounds good on paper but fails in reality","What matters most is not what you say but what you do","Despite being warned repeatedly he continued","Sooner or later the truth will come out","Only after leaving did I understand its value","The way he spoke suggested he was lying","All it takes is one mistake to change everything","Learning never truly ends"]
+};
+
+/* ---------- STATE ---------- */
+
+let currentLevel=1;
+let currentSentence=[];
+let userSentence=[];
+
+let questionCount=0;
+let correctAnswers=0;
+const QUESTIONS_PER_LEVEL=10;
+let audioContext;
+const rewardBurst=document.getElementById("rewardBurst");
+
+/* ---------- LEVEL ---------- */
+
+function selectLevel(level,e){
+  currentLevel=level;
+  document.querySelectorAll('.level-btn').forEach(b=>b.classList.remove('active'));
+  e.target.classList.add('active');
+  usedSentences[level]=[];
+}
+
+/* ---------- START ---------- */
+
+function startActivity(){
+  questionCount=0;
+  correctAnswers=0;
+
+  startScreen.classList.add("hidden");
+  activityScreen.classList.remove("hidden");
+
+  loadSentence();
+}
+
+/* ---------- LOAD ---------- */
+
+function loadSentence(){
+
+  progressText.textContent=
+  `Question ${questionCount+1} of ${QUESTIONS_PER_LEVEL}`;
+
+  const sentences=levels[currentLevel];
+  let unused=sentences.filter(s=>!usedSentences[currentLevel].includes(s));
+
+  if(unused.length===0){
+    usedSentences[currentLevel]=[];
+    unused=[...sentences];
+  }
+
+  const chosen=unused[Math.floor(Math.random()*unused.length)];
+  usedSentences[currentLevel].push(chosen);
+
+  currentSentence=chosen.split(" ");
+  init();
+}
+
+/* ---------- BUILD ---------- */
+
+function shuffle(arr){return[...arr].sort(()=>Math.random()-0.5)}
+
+function init(){
+  userSentence=[];
+  sentenceSlot.textContent="";
+  feedback.textContent="";
+  feedback.className="feedback";
+  wordBank.innerHTML="";
+  rewardBurst.classList.remove("active");
+
+  shuffle(currentSentence).forEach(word=>{
+    const el=document.createElement("div");
+    el.className="word";
+    el.textContent=word;
+    el.onclick=()=>selectWord(el,word);
+    wordBank.appendChild(el);
+  });
+}
+
+function selectWord(el,word){
+  userSentence.push(word);
+  el.classList.add("used");
+  sentenceSlot.textContent=userSentence.join(" ");
+
+  if(userSentence.length===currentSentence.length){
+    checkAnswer();
+  }
+}
+
+/* ---------- CHECK ---------- */
+
+function checkAnswer(){
+
+  if(userSentence.join(" ")===currentSentence.join(" ")){
+    correctAnswers++;
+    questionCount++;
+
+    feedback.textContent="Correct";
+    feedback.className="feedback correct";
+    showReward();
+    playRewardSound();
+
+    setTimeout(()=>{
+      if(questionCount>=QUESTIONS_PER_LEVEL){
+        showReport();
+      }else{
+        loadSentence();
+      }
+    },900);
+
+  }else{
+    feedback.textContent="Wrong";
+    feedback.className="feedback wrong";
+    playWrongSound();
+  }
+}
+
+/* ---------- REPORT ---------- */
+
+function showReport(){
+  activityScreen.classList.add("hidden");
+  reportScreen.classList.remove("hidden");
+
+  reportLevel.textContent="Level: "+currentLevel;
+  reportScore.textContent=
+    `Score: ${correctAnswers} / ${QUESTIONS_PER_LEVEL}`;
+}
+
+function backToLevels(){
+  reportScreen.classList.add("hidden");
+  startScreen.classList.remove("hidden");
+}
+
+function restartLevel(){
+  reportScreen.classList.add("hidden");
+  startActivity();
+}
+
+/* ---------- RESET ---------- */
+
+function resetSelections(){
+  userSentence=[];
+  sentenceSlot.textContent="";
+  feedback.textContent="";
+  document.querySelectorAll(".word").forEach(w=>w.classList.remove("used"));
+}
+
+function toggleInfo(){
+  alert("Arrange the words to form a correct sentence.");
+}
+
+function showReward(){rewardBurst.classList.remove("active");void rewardBurst.offsetWidth;rewardBurst.classList.add("active")}
+function playRewardSound(){if(!ensureAudioContext()) return;const now=audioContext.currentTime;[523.25,659.25,783.99].forEach((frequency,noteIndex)=>{const oscillator=audioContext.createOscillator();const gain=audioContext.createGain();oscillator.type="sine";oscillator.frequency.setValueAtTime(frequency,now);gain.gain.setValueAtTime(0.0001,now);gain.gain.linearRampToValueAtTime(0.12,now + 0.03 + noteIndex * 0.08);gain.gain.exponentialRampToValueAtTime(0.0001,now + 0.18 + noteIndex * 0.08);oscillator.connect(gain);gain.connect(audioContext.destination);oscillator.start(now + noteIndex * 0.08);oscillator.stop(now + 0.2 + noteIndex * 0.08);})}
+function playWrongSound(){if(!ensureAudioContext()) return;const now=audioContext.currentTime;[440,329.63].forEach((frequency,noteIndex)=>{const oscillator=audioContext.createOscillator();const gain=audioContext.createGain();oscillator.type="square";oscillator.frequency.setValueAtTime(frequency,now);gain.gain.setValueAtTime(0.0001,now);gain.gain.linearRampToValueAtTime(0.14,now + 0.02 + noteIndex * 0.1);gain.gain.exponentialRampToValueAtTime(0.0001,now + 0.22 + noteIndex * 0.1);oscillator.connect(gain);gain.connect(audioContext.destination);oscillator.start(now + noteIndex * 0.1);oscillator.stop(now + 0.24 + noteIndex * 0.1);})}
+function ensureAudioContext(){const AudioCtx=window.AudioContext || window.webkitAudioContext;if(!AudioCtx) return false;if(!audioContext) audioContext=new AudioCtx();if(audioContext.state==="suspended") audioContext.resume();return true}
+
+</script>
+</body>
+</html>
