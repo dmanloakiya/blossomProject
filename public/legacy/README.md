@@ -2,6 +2,10 @@
 
 The legacy HTML activities are served from this folder by the shared Blossom activity frame.
 
-Copy the prepared HTML files from the supplied `legacy_activities_ready.zip` into this folder. Keep the original filenames unchanged. The activity route maps each activity ID to its corresponding HTML filename.
+The shared frame fills the browser viewport and places Home, the activity title, and Info in a floating control panel above the activity. The homepage activity cards are text-only.
 
-The archive's Home links have been changed to return to the Blossom homepage, and the Kids Dictionary page has been updated to use the dictionary entries already included in the project.
+The shared `legacy-activity.js` script adds a read-aloud button to each activity card. It uses browser speech synthesis, reads the question and answer choices, and provides a stop control. Words found in `legacy-dictionary.js` are underlined and can be selected to open a definition, part of speech, example, and pronunciation control.
+
+`legacy-dictionary.js` is the shared local dictionary used by the activity enhancements and the Kids Dictionary page. Add new entries there using the same fields: `word`, `partOfSpeech`, `definition`, and `example`.
+
+The original exercise logic in the archived HTML pages is preserved. The Spellings card remains a placeholder because the supplied archive did not contain a spelling activity.
