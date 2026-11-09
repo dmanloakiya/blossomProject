@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Blossom - Verb To Have</title>
+
+<style>
+
+:root{
+  --bg-1:#1e6aa8;
+  --bg-2:#d6e7f5;
+  --accent:#1e6aa8;
+  --muted:#5f6c75;
+  --card-bg:rgba(255,255,255,0.6);
+  --card-border:rgba(0,0,0,0.06);
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+  font-family:'Poppins',system-ui,-apple-system,"Segoe UI",Roboto;
+  background:linear-gradient(180deg,var(--bg-1),var(--bg-2));
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:1rem;
+}
+
+/* TOP BAR */
+
+.top-bar{
+  position:fixed;
+  top:0;
+  left:0;
+  right:0;
+  display:flex;
+  justify-content:flex-end;
+  gap:10px;
+  padding:10px 16px;
+}
+
+.icon-btn{
+  width:44px;
+  height:44px;
+  aspect-ratio:1/1;
+  border-radius:50%;
+  border:1px solid rgba(0,0,0,.25);
+  background:white;
+  font-weight:700;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-shrink:0;
+  font-size:18px;
+  text-decoration:none;
+  color:inherit;
+}
+
+/* CARD */
+
+.panel{
+  width:100%;
+  max-width:560px;
+  background:var(--card-bg);
+  border:1px solid var(--card-border);
+  border-radius:18px;
+  padding:2rem;
+  backdrop-filter:blur(8px);
+  box-shadow:0 18px 40px rgba(0,0,0,0.08);
+  margin-top:60px;
+}
+
+h1,h2{
+  text-align:center;
+  color:var(--accent);
+}
+
+.label{
+  text-align:center;
+  color:var(--muted);
+  margin-top:.5rem;
+}
+
+.hidden{display:none}
+
+.buttons{
+  display:flex;
+  justify-content:center;
+  gap:12px;
+  margin-top:1.2rem;
+  flex-wrap:wrap;
+}
+
+button{
+  border:none;
+  border-radius:10px;
+  padding:.7rem 1.4rem;
+  font-size:1rem;
+  cursor:pointer;
+}
+
+.choice{
+  background:white;
+  min-width:100px;
+}
+
+.start{
+  background:linear-gradient(90deg,var(--accent),#2fa3ff);
+  color:white;
+}
+
+.feedback-text{min-height:1rem;text-align:center;margin-top:1rem}
+.feedback-correct{color:green}
+.feedback-wrong{color:#bb0f55}
+.reward-host{position:relative;overflow:hidden;padding-top:3.3rem}
+.reward-burst{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.reward-badge{position:absolute;left:50%;top:.55rem;transform:translateX(-50%) scale(.7);padding:.45rem .95rem;border-radius:999px;background:#fff7b8;color:#7a5b00;font-weight:700;box-shadow:0 12px 24px rgba(122,91,0,.16);opacity:0}
+.reward-burst.active .reward-badge{animation:rewardPop .7s ease forwards}
+.spark{position:absolute;top:3rem;left:50%;font-size:1.2rem;opacity:0}
+.reward-burst.active .spark{animation:sparkFly .85s ease-out forwards}
+.spark.s1{--dx:-88px;--dy:-74px;animation-delay:.02s}.spark.s2{--dx:-34px;--dy:-102px;animation-delay:.08s}.spark.s3{--dx:32px;--dy:-94px;animation-delay:.14s}.spark.s4{--dx:84px;--dy:-66px;animation-delay:.2s}.spark.s5{--dx:-72px;--dy:16px;animation-delay:.1s}.spark.s6{--dx:74px;--dy:18px;animation-delay:.18s}
+@keyframes rewardPop{0%{opacity:0;transform:translateX(-50%) scale(.7)}30%{opacity:1;transform:translateX(-50%) scale(1.08)}100%{opacity:0;transform:translateX(-50%) translateY(-10px) scale(1)}}
+@keyframes sparkFly{0%{opacity:0;transform:translate(-50%,-50%) scale(.4) rotate(0deg)}20%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1.05) rotate(22deg)}}
+
+.question-number{
+  text-align:center;
+  font-weight:600;
+  color:var(--muted);
+  margin-bottom:.6rem;
+}
+
+.report-container{
+  max-height:45vh;
+  overflow-y:auto;
+  margin-top:1rem;
+  padding-right:4px;
+}
+
+.report-container::-webkit-scrollbar{
+  width:4px;
+}
+
+.report-container::-webkit-scrollbar-thumb{
+  background:rgba(0,0,0,0.15);
+  border-radius:10px;
+}
+
+.report-item{
+  background:white;
+  padding:.6rem;
+  border-radius:8px;
+  margin-bottom:.5rem;
+  font-size:.95rem;
+}
+
+.option-row{
+  margin-top:.4rem;
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+}
+
+.option-chip{
+  padding:4px 10px;
+  border-radius:20px;
+  background:#f1f3f5;
+  font-size:.85rem;
+}
+
+.option-correct{
+  background:#c8f7d2;
+  color:#146c2e;
+  font-weight:600;
+}
+
+.option-wrong{
+  background:#ffd0d0;
+  color:#a11;
+  font-weight:600;
+}
+
+#sentence{
+  text-align:center;
+  font-size:1.4rem;
+  margin-bottom:1rem;
+}
+
+/* INFO PANEL */
+
+.info-panel{
+  position:fixed;
+  top:60px;
+  left:0;
+  right:0;
+  background:rgba(255,255,255,.95);
+  padding:1rem;
+  text-align:center;
+  box-shadow:0 10px 20px rgba(0,0,0,.15);
+}
+
+/* MOBILE */
+
+@media(max-width:600px){
+
+  .panel{padding:1.4rem;}
+
+  h1{font-size:1.7rem}
+  h2{font-size:1.4rem}
+
+  button{
+    font-size:1.1rem;
+    padding:.9rem 1.4rem;
+  }
+
+  .choice{flex:1;}
+}
+
+</style>
+</head>
+
+<body>
+
+<header class="top-bar">
+  <a class="icon-btn" href="/" target="_top" aria-label="Home">&#127968;</a>
+  <button class="icon-btn" onclick="toggleInfo()" aria-label="Information">&#9432;</button>
+</header>
+
+<div id="infoPanel" class="info-panel hidden">
+  <h3>How this works</h3>
+  <p>Choose the correct word: <strong>has</strong> or <strong>have</strong>.<br>
+  Answer 10 questions and see your score.</p>
+</div>
+
+<div class="panel">
+
+<!-- START -->
+<div id="start">
+<h1>Verb "To Have"</h1>
+<p class="label">
+Choose the correct word: <strong>has</strong> or <strong>have</strong>.
+</p>
+<div class="buttons">
+<button class="start" onclick="startQuiz()">Start</button>
+</div>
+</div>
+
+<!-- QUIZ -->
+<div id="quiz" class="hidden reward-host">
+<div id="rewardBurst" class="reward-burst" aria-hidden="true">
+  <div class="reward-badge">Great job!</div>
+  <div class="spark s1">&#11088;</div><div class="spark s2">&#10024;</div><div class="spark s3">&#11088;</div><div class="spark s4">&#10024;</div><div class="spark s5">&#11088;</div><div class="spark s6">&#10024;</div>
+</div>
+<div class="question-number" id="qNumber"></div>
+<h2 id="sentence"></h2>
+<div class="buttons" id="buttons"></div>
+<p id="feedback"></p>
+</div>
+
+<!-- END -->
+<div id="end" class="hidden">
+<h1>Results</h1>
+<div id="finalScore"></div>
+<div id="reportList" class="report-container"></div>
+<div class="buttons">
+<button class="start" onclick="startQuiz()">Restart</button>
+<button class="start" onclick="goHome()">Home</button>
+</div>
+</div>
+
+</div>
+
+<script>
+
+const questionBank=[
+{t:"She ___ a new bag.",a:"has"},
+{t:"They ___ two dogs.",a:"have"},
+{t:"The boy ___ a bicycle.",a:"has"},
+{t:"We ___ homework.",a:"have"},
+{t:"My teacher ___ a car.",a:"has"},
+{t:"The children ___ toys.",a:"have"},
+{t:"He ___ a big house.",a:"has"},
+{t:"I ___ a pencil.",a:"have"},
+{t:"The girls ___ lunch.",a:"have"},
+{t:"It ___ a long tail.",a:"has"},
+{t:"My friend ___ a phone.",a:"has"},
+{t:"You ___ a book.",a:"have"},
+{t:"The dog ___ sharp teeth.",a:"has"},
+{t:"We ___ a test today.",a:"have"},
+{t:"She ___ many friends.",a:"has"}
+];
+
+let quiz=[];
+let index=0;
+let score=0;
+let results=[];
+let audioContext;
+
+const start=document.getElementById("start");
+const quizDiv=document.getElementById("quiz");
+const end=document.getElementById("end");
+const finalScore=document.getElementById("finalScore");
+const reportList=document.getElementById("reportList");
+const rewardBurst=document.getElementById("rewardBurst");
+
+function startQuiz(){
+
+quiz=[...questionBank]
+.sort(()=>Math.random()-0.5)
+.slice(0,10);
+
+index=0;
+score=0;
+results=[];
+
+start.classList.add("hidden");
+end.classList.add("hidden");
+quizDiv.classList.remove("hidden");
+
+loadQuestion();
+}
+
+function loadQuestion(){
+
+const q=quiz[index];
+
+qNumber.textContent=`Question ${index+1} of 10`;
+sentence.textContent=q.t;
+
+buttons.innerHTML="";
+
+["has","have"].forEach(ans=>{
+const btn=document.createElement("button");
+btn.className="choice";
+btn.textContent=ans;
+btn.onclick=()=>checkAnswer(ans);
+buttons.appendChild(btn);
+});
+
+feedback.textContent="";
+feedback.className="";
+rewardBurst.classList.remove("active");
+}
+
+function checkAnswer(choice){
+
+const correct=quiz[index].a;
+const isCorrect=choice===correct;
+
+results.push({
+question:quiz[index].t,
+chosen:choice,
+correct,
+options:["has","have"],
+right:isCorrect
+});
+
+if(isCorrect){
+score++;
+feedback.textContent="Correct";
+feedback.className="feedback-text feedback-correct";
+showReward();
+playRewardSound();
+}else{
+feedback.textContent="Wrong";
+feedback.className="feedback-text feedback-wrong";
+playWrongSound();
+}
+
+setTimeout(nextQuestion,600);
+}
+
+function nextQuestion(){
+index++;
+if(index>=quiz.length){finish();return;}
+loadQuestion();
+}
+
+function finish(){
+quizDiv.classList.add("hidden");
+end.classList.remove("hidden");
+finalScore.innerHTML=`<h2 style="text-align:center">Score: ${score} / 10</h2>`;
+reportList.innerHTML="";
+
+results.forEach((item, questionIndex)=>{
+const entry=document.createElement("div");
+entry.className="report-item";
+
+const optionsHTML=item.options
+.map(option=>{
+let cls="option-chip";
+if(option===item.correct) cls+=" option-correct";
+else if(option===item.chosen && !item.right) cls+=" option-wrong";
+return `<span class="${cls}">${option}</span>`;
+})
+.join("");
+
+entry.innerHTML=`<strong>Question ${questionIndex+1}:</strong> ${item.question}
+<div class="option-row">${optionsHTML}</div>`;
+
+reportList.appendChild(entry);
+});
+}
+
+function toggleInfo(){
+infoPanel.classList.toggle("hidden");
+}
+
+function showReward(){rewardBurst.classList.remove("active");void rewardBurst.offsetWidth;rewardBurst.classList.add("active")}
+function playRewardSound(){if(!ensureAudioContext()) return;const now=audioContext.currentTime;[523.25,659.25,783.99].forEach((frequency,noteIndex)=>{const oscillator=audioContext.createOscillator();const gain=audioContext.createGain();oscillator.type="sine";oscillator.frequency.setValueAtTime(frequency,now);gain.gain.setValueAtTime(0.0001,now);gain.gain.linearRampToValueAtTime(0.12,now + 0.03 + noteIndex * 0.08);gain.gain.exponentialRampToValueAtTime(0.0001,now + 0.18 + noteIndex * 0.08);oscillator.connect(gain);gain.connect(audioContext.destination);oscillator.start(now + noteIndex * 0.08);oscillator.stop(now + 0.2 + noteIndex * 0.08);})}
+function playWrongSound(){if(!ensureAudioContext()) return;const now=audioContext.currentTime;[440,329.63].forEach((frequency,noteIndex)=>{const oscillator=audioContext.createOscillator();const gain=audioContext.createGain();oscillator.type="square";oscillator.frequency.setValueAtTime(frequency,now);gain.gain.setValueAtTime(0.0001,now);gain.gain.linearRampToValueAtTime(0.14,now + 0.02 + noteIndex * 0.1);gain.gain.exponentialRampToValueAtTime(0.0001,now + 0.22 + noteIndex * 0.1);oscillator.connect(gain);gain.connect(audioContext.destination);oscillator.start(now + noteIndex * 0.1);oscillator.stop(now + 0.24 + noteIndex * 0.1);})}
+function ensureAudioContext(){const AudioCtx=window.AudioContext || window.webkitAudioContext;if(!AudioCtx) return false;if(!audioContext) audioContext=new AudioCtx();if(audioContext.state==="suspended") audioContext.resume();return true}
+
+function goHome(){
+location.href="/" target="_top";
+}
+
+</script>
+
+</body>
+</html>

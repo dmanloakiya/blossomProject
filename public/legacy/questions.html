@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blossom - Question Words</title>
+
+<style>
+:root{
+  --bg-1:#ff7a18;
+  --bg-2:#ffe0c3;
+  --accent:#ff7a18;
+  --text:#3a2c35;
+  --card-bg:rgba(255,255,255,.6);
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+  font-family:Poppins,system-ui,Arial;
+  min-height:100vh;
+  background:linear-gradient(180deg,var(--bg-1),var(--bg-2));
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:80px 12px 30px;
+  color:var(--text);
+}
+
+/* NAV */
+.top-bar{
+  position:fixed;
+  top:0;
+  left:0;
+  right:0;
+  display:flex;
+  justify-content:flex-end;
+  gap:10px;
+  padding:10px 16px;
+}
+
+.icon-btn{
+  width:44px;
+  height:44px;
+  aspect-ratio:1/1;
+  border-radius:50%;
+  border:1px solid rgba(0,0,0,.25);
+  background:white;
+  font-weight:700;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-shrink:0;
+  font-size:18px;
+  text-decoration:none;
+  color:inherit;
+}
+
+/* PANEL */
+.panel{
+  width:100%;
+  max-width:560px;
+  background:var(--card-bg);
+  border-radius:18px;
+  padding:2rem 1.5rem;
+  text-align:center;
+  box-shadow:0 18px 40px rgba(0,0,0,.15);
+}
+
+h1{color:var(--accent)}
+
+.label{
+  margin-top:.5rem;
+  color:#6b5c55;
+}
+
+.hidden{display:none}
+
+.buttons{
+  display:flex;
+  justify-content:center;
+  gap:10px;
+  margin-top:1rem;
+  flex-wrap:wrap;
+}
+
+button{
+  border:none;
+  border-radius:10px;
+  padding:.7rem 1.3rem;
+  font-size:1rem;
+  cursor:pointer;
+}
+
+.choice{
+  background:white;
+  min-width:100px;
+}
+
+.start{
+  background:linear-gradient(90deg,var(--accent),#ffb347);
+  color:white;
+}
+
+.feedback-text{min-height:1rem;text-align:center;margin-top:1rem}
+.feedback-correct{color:green}
+.feedback-wrong{color:#bb0f55}
+.reward-host{position:relative;overflow:hidden;padding-top:3.3rem}
+.reward-burst{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.reward-badge{position:absolute;left:50%;top:.55rem;transform:translateX(-50%) scale(.7);padding:.45rem .95rem;border-radius:999px;background:#fff7b8;color:#7a5b00;font-weight:700;box-shadow:0 12px 24px rgba(122,91,0,.16);opacity:0}
+.reward-burst.active .reward-badge{animation:rewardPop .7s ease forwards}
+.spark{position:absolute;top:3rem;left:50%;font-size:1.2rem;opacity:0}
+.reward-burst.active .spark{animation:sparkFly .85s ease-out forwards}
+.spark.s1{--dx:-88px;--dy:-74px;animation-delay:.02s}.spark.s2{--dx:-34px;--dy:-102px;animation-delay:.08s}.spark.s3{--dx:32px;--dy:-94px;animation-delay:.14s}.spark.s4{--dx:84px;--dy:-66px;animation-delay:.2s}.spark.s5{--dx:-72px;--dy:16px;animation-delay:.1s}.spark.s6{--dx:74px;--dy:18px;animation-delay:.18s}
+@keyframes rewardPop{0%{opacity:0;transform:translateX(-50%) scale(.7)}30%{opacity:1;transform:translateX(-50%) scale(1.08)}100%{opacity:0;transform:translateX(-50%) translateY(-10px) scale(1)}}
+@keyframes sparkFly{0%{opacity:0;transform:translate(-50%,-50%) scale(.4) rotate(0deg)}20%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1.05) rotate(22deg)}}
+
+.question-number{
+  font-weight:600;
+  margin-bottom:.5rem;
+  color:#6b5c55;
+}
+
+#sentence{
+  font-size:1.3rem;
+  margin-bottom:1rem;
+}
+</style>
+</head>
+
+<body>
+
+<header class="top-bar">
+  <a class="icon-btn" href="/" target="_top" aria-label="Home">&#127968;</a>
+  <button class="icon-btn" onclick="toggleInfo()" aria-label="Information">&#9432;</button>
+</header>
+
+<div class="panel">
+
+<!-- START -->
+<div id="startScreen">
+  <h1>Question Words</h1>
+
+  <p class="label">
+    Choose the correct word:<br>
+    Who - What - Where - When - Why
+  </p>
+
+  <div class="buttons">
+    <button class="start" onclick="startQuiz()">Start</button>
+  </div>
+</div>
+
+<!-- QUIZ -->
+<div id="quizScreen" class="hidden reward-host">
+  <div id="rewardBurst" class="reward-burst" aria-hidden="true">
+    <div class="reward-badge">Great job!</div>
+    <div class="spark s1">&#11088;</div><div class="spark s2">&#10024;</div><div class="spark s3">&#11088;</div><div class="spark s4">&#10024;</div><div class="spark s5">&#11088;</div><div class="spark s6">&#10024;</div>
+  </div>
+
+  <div class="question-number" id="progressText"></div>
+
+  <h2 id="sentence"></h2>
+
+  <div class="buttons" id="buttons"></div>
+
+  <p id="feedback"></p>
+
+</div>
+
+<!-- REPORT -->
+<div id="reportScreen" class="hidden">
+  <h1>Great Job &#127881;</h1>
+  <p id="score"></p>
+
+  <div class="buttons">
+    <button class="start" onclick="restart()">Play Again</button>
+    <button class="start" onclick="goHome()">Home</button>
+  </div>
+</div>
+
+</div>
+
+<script>
+
+/* DATA */
+const questions = [
+
+  // WHO (people only)
+  {t:"___ is your teacher?", a:"Who", options:["Who","What"]},
+  {t:"___ is knocking at the door?", a:"Who", options:["Who","Where"]},
+  {t:"___ is your best friend?", a:"Who", options:["Who","What"]},
+
+  // WHAT (things only)
+  {t:"___ is on the table?", a:"What", options:["What","Where"]},
+  {t:"___ is in your bag?", a:"What", options:["What","Who"]},
+  {t:"___ is that sound?", a:"What", options:["What","Where"]},
+
+  // WHERE (places only)
+  {t:"___ is your book?", a:"Where", options:["Where","What"]},
+  {t:"___ is the school?", a:"Where", options:["Where","Who"]},
+  {t:"___ are your shoes?", a:"Where", options:["Where","What"]},
+
+  // WHEN (time only - no WHY)
+  {t:"___ do you wake up?", a:"When", options:["When","Where"]},
+  {t:"___ do you eat dinner?", a:"When", options:["When","What"]},
+  {t:"___ do you go to school?", a:"When", options:["When","Who"]},
+
+  // WHY (reason only - no WHEN)
+  {t:"___ are you crying?", a:"Why", options:["Why","Who"]},
+  {t:"___ are you laughing?", a:"Why", options:["Why","What"]},
+  {t:"___ are you late?", a:"Why", options:["Why","Where"]}
+
+];
+
+const allOptions = ["Who","What","Where","When","Why"];
+
+let quiz = [];
+let index = 0;
+let score = 0;
+const TOTAL = 10;
+let audioContext;
+const rewardBurst=document.getElementById("rewardBurst");
+
+/* START */
+function startQuiz(){
+  quiz = [...questions].sort(()=>Math.random()-0.5).slice(0,TOTAL);
+  index = 0;
+  score = 0;
+
+  startScreen.classList.add("hidden");
+  quizScreen.classList.remove("hidden");
+
+  loadQuestion();
+}
+
+/* LOAD */
+function loadQuestion(){
+
+  progressText.textContent =
+    `Question ${index+1} of ${TOTAL}`;
+
+  const q = quiz[index];
+  sentence.textContent = q.t;
+  feedback.textContent = "";
+  feedback.className="";
+  rewardBurst.classList.remove("active");
+
+  buttons.innerHTML = "";
+
+  // shuffle ONLY the allowed options
+  const shuffled = [...q.options].sort(()=>Math.random()-0.5);
+
+  shuffled.forEach(opt=>{
+    const btn = document.createElement("button");
+    btn.className="choice";
+    btn.textContent = opt;
+    btn.onclick = ()=>checkAnswer(opt);
+    buttons.appendChild(btn);
+  });
+}
+
+/* CHECK */
+function checkAnswer(choice){
+  const correct = quiz[index].a;
+
+  if(choice === correct){
+    score++;
+    feedback.textContent="Correct";
+    feedback.className="feedback-text feedback-correct";
+    showReward();
+    playRewardSound();
+  } else {
+    feedback.textContent="Wrong";
+    feedback.className="feedback-text feedback-wrong";
+    playWrongSound();
+  }
+
+  setTimeout(()=>{
+    index++;
+
+    if(index >= TOTAL){
+      finish();
+    } else {
+      loadQuestion();
+    }
+
+  },500);
+}
+
+/* END */
+function finish(){
+  quizScreen.classList.add("hidden");
+  reportScreen.classList.remove("hidden");
+
+  document.getElementById("score").textContent =
+    `Score: ${score} / ${TOTAL}`;
+}
+
+/* NAV */
+function restart(){
+  reportScreen.classList.add("hidden");
+  startQuiz();
+}
+
+function goHome(){
+  location.href="/" target="_top";
+}
+
+function toggleInfo(){
+  alert("WHO = person, WHAT = thing, WHERE = place, WHEN = time, WHY = reason.");
+}
+
+function showReward(){rewardBurst.classList.remove("active");void rewardBurst.offsetWidth;rewardBurst.classList.add("active")}
+function playRewardSound(){if(!ensureAudioContext()) return;const now=audioContext.currentTime;[523.25,659.25,783.99].forEach((frequency,noteIndex)=>{const oscillator=audioContext.createOscillator();const gain=audioContext.createGain();oscillator.type="sine";oscillator.frequency.setValueAtTime(frequency,now);gain.gain.setValueAtTime(0.0001,now);gain.gain.linearRampToValueAtTime(0.12,now + 0.03 + noteIndex * 0.08);gain.gain.exponentialRampToValueAtTime(0.0001,now + 0.18 + noteIndex * 0.08);oscillator.connect(gain);gain.connect(audioContext.destination);oscillator.start(now + noteIndex * 0.08);oscillator.stop(now + 0.2 + noteIndex * 0.08);})}
+function playWrongSound(){if(!ensureAudioContext()) return;const now=audioContext.currentTime;[440,329.63].forEach((frequency,noteIndex)=>{const oscillator=audioContext.createOscillator();const gain=audioContext.createGain();oscillator.type="square";oscillator.frequency.setValueAtTime(frequency,now);gain.gain.setValueAtTime(0.0001,now);gain.gain.linearRampToValueAtTime(0.14,now + 0.02 + noteIndex * 0.1);gain.gain.exponentialRampToValueAtTime(0.0001,now + 0.22 + noteIndex * 0.1);oscillator.connect(gain);gain.connect(audioContext.destination);oscillator.start(now + noteIndex * 0.1);oscillator.stop(now + 0.24 + noteIndex * 0.1);})}
+function ensureAudioContext(){const AudioCtx=window.AudioContext || window.webkitAudioContext;if(!AudioCtx) return false;if(!audioContext) audioContext=new AudioCtx();if(audioContext.state==="suspended") audioContext.resume();return true}
+
+</script>
+</body>
+</html>

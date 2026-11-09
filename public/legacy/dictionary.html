@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kids Dictionary</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: #ffffff;
+      color: #333;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 700px;
+      padding: 30px;
+    }
+
+    .instruction {
+      font-size: 1.2rem;
+      color: #555;
+      margin-bottom: 10px;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 16px;
+      font-size: 1.4rem;
+      border-radius: 6px;
+      border: 2px solid #999;
+      outline: none;
+      border-radius: 120px;
+      color: #333;
+      align-items: center;
+    }
+
+    input[type="text"]:focus {
+      border-color: #777;
+    }
+
+    .dropdown {
+      margin-top: 10px;
+      border: 2px solid #ffffff;
+      border-radius: 6px;
+      max-height: 260px;
+      overflow-y: auto;
+    }
+
+    .word-item {
+      padding: 14px 16px;
+      font-size: 1.2rem;
+      cursor: pointer;
+      border-bottom: 1px solid #ddd;
+    }
+
+    .word-item:last-child {
+      border-bottom: none;
+    }
+
+    .word-item:hover {
+      background: #f4f4f4;
+    }
+
+    .definition-view {
+      display: none;
+      border: 2px solid #999;
+      border-radius: 8px;
+      padding: 30px;
+    }
+
+    .definition-word {
+      font-size: 2.2rem;
+      margin-bottom: 16px;
+    }
+
+    .definition-text {
+      font-size: 1.3rem;
+      line-height: 1.6;
+    }
+
+    .back-btn {
+      margin-top: 30px;
+      padding: 12px 20px;
+      font-size: 1rem;
+      border-radius: 6px;
+      border: 2px solid #777;
+      background: #777;
+      color: #fff;
+      cursor: pointer;
+      display: inline-block;
+    }
+
+    .back-btn:hover {
+      background: #666;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <div id="searchView">
+    <div class="instruction">Type a word to find its meaning</div>
+    <input type="text" id="searchInput" />
+    <div id="dropdown" class="dropdown"></div>
+  </div>
+
+  <div id="definitionView" class="definition-view">
+    <div class="definition-word" id="defWord"></div>
+    <div class="definition-text" id="defText"></div>
+    <div class="back-btn" id="backBtn">Back</div>
+  </div>
+
+</div>
+
+<script>
+  let dictionary = [];
+
+  dictionary = [{"word": "cat", "definition": "A small soft animal that says meow.", "example": "The cat is sleeping."}, {"word": "dog", "definition": "A friendly animal that says woof.", "example": "The dog runs fast."}, {"word": "bird", "definition": "An animal with wings that can fly.", "example": "The bird is in the tree."}, {"word": "fish", "definition": "An animal that lives in water.", "example": "The fish swims."}, {"word": "happy", "definition": "Feeling good and smiling.", "example": "I am happy today."}, {"word": "big", "definition": "Large in size.", "example": "The elephant is big."}, {"word": "small", "definition": "Little in size.", "example": "The ant is small."}, {"word": "run", "definition": "To move very fast with your legs.", "example": "I can run fast."}, {"word": "jump", "definition": "To push yourself up into the air.", "example": "The frog can jump."}, {"word": "eat", "definition": "To put food in your mouth and swallow it.", "example": "I eat an apple."}, {"word": "water", "definition": "The clear liquid we drink.", "example": "I drink water."}, {"word": "sun", "definition": "The bright star that gives us light and heat.", "example": "The sun is hot."}, {"word": "tree", "definition": "A tall plant with a trunk and leaves.", "example": "Birds live in the tree."}, {"word": "flower", "definition": "The pretty part of a plant.", "example": "The flower is red."}, {"word": "house", "definition": "A building where people live.", "example": "My house is big."}];
+
+  const searchInput = document.getElementById('searchInput');
+  const dropdown = document.getElementById('dropdown');
+  const searchView = document.getElementById('searchView');
+  const definitionView = document.getElementById('definitionView');
+  const defWord = document.getElementById('defWord');
+  const defText = document.getElementById('defText');
+  const backBtn = document.getElementById('backBtn');
+
+  searchInput.addEventListener('input', () => {
+    const value = searchInput.value.toLowerCase();
+    dropdown.innerHTML = '';
+
+    if (!value) return;
+
+    const matches = dictionary.filter(item =>
+      item.word.toLowerCase().startsWith(value)
+    );
+
+    matches.forEach(item => {
+      const div = document.createElement('div');
+      div.className = 'word-item';
+      div.textContent = item.word;
+      div.onclick = () => showDefinition(item);
+      dropdown.appendChild(div);
+    });
+  });
+
+  function showDefinition(item) {
+    searchView.style.display = 'none';
+    definitionView.style.display = 'block';
+    defWord.textContent = item.word;
+    defText.textContent = item.definition;
+  }
+
+  backBtn.onclick = () => {
+    definitionView.style.display = 'none';
+    searchView.style.display = 'block';
+    searchInput.value = '';
+    dropdown.innerHTML = '';
+    searchInput.focus();
+  };
+</script>
+
+</body>
+</html>

@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Blossom - Verb To Be</title>
+
+<style>
+
+:root{
+  --bg-1:#b3054f;
+  --bg-2:#dfd4c0;
+  --accent:#914aa7;
+  --text:#3a2c35;
+  --muted:#7d6b75;
+  --card-bg:rgba(255,255,255,0.55);
+  --card-border:rgba(17,18,22,0.06);
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+  font-family:'Poppins',system-ui,-apple-system,"Segoe UI",Roboto;
+  background:linear-gradient(180deg,#b3054f,#dfd4c0);
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:1rem;
+}
+
+/* ---------- TOP BAR ---------- */
+
+.top-bar{
+  position:fixed;
+  top:0;
+  left:0;
+  right:0;
+  display:flex;
+  justify-content:flex-end;
+  gap:10px;
+  padding:10px 16px;
+}
+
+/* ROUND ICON BUTTONS */
+
+.icon-btn{
+  width:44px;
+  height:44px;
+  aspect-ratio:1/1;
+  border-radius:50%;
+  border:1px solid rgba(0,0,0,.25);
+  background:white;
+  font-weight:700;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-shrink:0;
+  font-size:18px;
+  text-decoration:none;
+  color:inherit;
+}
+
+/* ---------- CARD ---------- */
+
+.panel{
+  width:100%;
+  background:var(--card-bg);
+  border:1px solid var(--card-border);
+  border-radius:18px;
+  backdrop-filter:blur(8px);
+  box-shadow:0 18px 40px rgba(0,0,0,0.08);
+  margin-top:60px;
+  transition:max-width .25s ease, padding .25s ease, min-height .25s ease;
+}
+
+.panel.start-mode{
+  width:min(100%, 360px);
+  max-width:360px;
+  height: 300px;
+  padding:1.1rem 1.4rem;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+
+#start{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  flex:1;
+  gap:.6rem;
+  width:100%;
+  margin:auto;
+  min-height:100%;
+  padding:0;
+  text-align:center;
+}
+
+#start.hidden{
+  display:none;
+}
+
+#quiz.hidden{
+  display:none;
+}
+
+#start h1{
+  margin:0;
+}
+
+#start .label{
+  margin:0;
+  max-width:20rem;
+  line-height:1.45;
+}
+
+#start .buttons{
+  margin:0;
+}
+
+.panel.quiz-mode{
+  width:100%;
+  min-height:250px;
+  max-width:460px;
+  padding:1.7rem;
+}
+
+.panel.report-mode{
+  width:100%;
+  max-width:460px;
+  padding:1.7rem;
+}
+
+#quiz{
+  position:relative;
+  overflow:hidden;
+  display:grid;
+  grid-template-rows:auto auto auto auto;
+  align-content:start;
+  row-gap:.65rem;
+  padding-top:3.3rem;
+}
+
+h1,h2{
+  text-align:center;
+  color:var(--accent);
+}
+
+.label{
+  text-align:center;
+  color:var(--muted);
+  margin-top:.5rem;
+}
+
+.hidden{display:none}
+
+.buttons{
+  display:flex;
+  justify-content:center;
+  gap:12px;
+  flex-wrap:wrap;
+}
+
+button{
+  border:none;
+  border-radius:10px;
+  padding:.7rem 1.4rem;
+  font-size:1rem;
+  cursor:pointer;
+}
+
+.choice{
+  background:white;
+  min-width:90px;
+}
+
+.start{
+  background:linear-gradient(90deg,var(--accent),#ff5a5a);
+  color:white;
+}
+
+.link-btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  border:none;
+  border-radius:10px;
+  padding:.7rem 1.4rem;
+  font-size:1rem;
+  background:white;
+  color:var(--text);
+  text-decoration:none;
+}
+
+.correct{color:green;text-align:center;margin-top:1rem}
+.wrong{color:#bb0f55;text-align:center;margin-top:1rem}
+
+.reward-burst{
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  overflow:hidden;
+}
+
+.reward-badge{
+  position:absolute;
+  left:50%;
+  top:.55rem;
+  transform:translateX(-50%) scale(.7);
+  padding:.45rem .95rem;
+  border-radius:999px;
+  background:#fff7b8;
+  color:#7a5b00;
+  font-weight:700;
+  box-shadow:0 12px 24px rgba(122,91,0,.16);
+  opacity:0;
+}
+
+.reward-burst.active .reward-badge{
+  animation:rewardPop .7s ease forwards;
+}
+
+.spark{
+  position:absolute;
+  top:3rem;
+  left:50%;
+  font-size:1.2rem;
+  opacity:0;
+}
+
+.reward-burst.active .spark{
+  animation:sparkFly .85s ease-out forwards;
+}
+
+.spark.s1{--dx:-88px;--dy:-74px;animation-delay:.02s;}
+.spark.s2{--dx:-34px;--dy:-102px;animation-delay:.08s;}
+.spark.s3{--dx:32px;--dy:-94px;animation-delay:.14s;}
+.spark.s4{--dx:84px;--dy:-66px;animation-delay:.2s;}
+.spark.s5{--dx:-72px;--dy:16px;animation-delay:.1s;}
+.spark.s6{--dx:74px;--dy:18px;animation-delay:.18s;}
+
+@keyframes rewardPop{
+  0%{opacity:0;transform:translateX(-50%) scale(.7);}
+  30%{opacity:1;transform:translateX(-50%) scale(1.08);}
+  100%{opacity:0;transform:translateX(-50%) translateY(-10px) scale(1);}
+}
+
+@keyframes sparkFly{
+  0%{opacity:0;transform:translate(-50%,-50%) scale(.4) rotate(0deg);}
+  20%{opacity:1;}
+  100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1.05) rotate(22deg);}
+}
+
+.report-container{
+  max-height:45vh;
+  overflow-y:auto;
+  margin-top:1rem;
+  padding-right:4px;
+}
+
+.report-container::-webkit-scrollbar{
+  width:4px;
+}
+
+.report-container::-webkit-scrollbar-thumb{
+  background:rgba(0,0,0,0.15);
+  border-radius:10px;
+}
+
+.report-item{
+  background:white;
+  padding:.6rem;
+  border-radius:8px;
+  margin-bottom:.5rem;
+  font-size:.95rem;
+}
+
+.option-row{
+  margin-top:.4rem;
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+}
+
+.option-chip{
+  padding:4px 10px;
+  border-radius:20px;
+  background:#f1f3f5;
+  font-size:.85rem;
+}
+
+.option-correct{
+  background:#c8f7d2;
+  color:#146c2e;
+  font-weight:600;
+}
+
+.option-wrong{
+  background:#ffd0d0;
+  color:#a11;
+  font-weight:600;
+}
+
+/* QUESTION AREA */
+
+.question-number{
+  text-align:center;
+  font-weight:600;
+  color:var(--muted);
+  min-height:1.2rem;
+}
+
+#sentence{
+  text-align:center;
+  font-size:1.4rem;
+  min-height:2.6rem;
+}
+
+#feedback{
+  min-height:1rem;
+  margin-top:0;
+}
+
+/* INFO PANEL */
+
+.info-panel{
+  position:fixed;
+  top:60px;
+  left:0;
+  right:0;
+  background:rgba(255,255,255,.95);
+  padding:1rem;
+  text-align:center;
+  box-shadow:0 10px 20px rgba(0,0,0,.15);
+}
+
+/* MOBILE */
+
+@media(max-width:600px){
+
+  .panel{
+    padding:1.3rem;
+  }
+
+  h1{font-size:1.7rem}
+  h2{font-size:1.4rem}
+
+  button,
+  .link-btn{
+    font-size:1.1rem;
+    padding:.9rem 1.4rem;
+  }
+
+  .choice{
+    flex:1;
+  }
+
+  .choice-row{
+    justify-content:flex-start;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- TOP NAV BUTTONS -->
+<header class="top-bar">
+  <a class="icon-btn" href="/" target="_top" aria-label="Home">&#127968;</a>
+  <button class="icon-btn" onclick="toggleInfo()" aria-label="Information">&#9432;</button>
+</header>
+
+<!-- INFO PANEL -->
+<div id="infoPanel" class="info-panel hidden">
+  <h3>How this works</h3>
+  <p>Answer 10 questions and see your score and full report at the end.</p>
+</div>
+
+<div class="panel">
+
+<!-- START -->
+<div id="start">
+<h1>Verb "To Be"</h1>
+
+<p class="label">
+Choose the correct word: <strong>is</strong> or <strong>are</strong>.
+</p>
+
+<div class="buttons">
+<button class="start" onclick="startQuiz()">Start</button>
+</div>
+</div>
+
+<!-- QUIZ -->
+<div id="quiz" class="hidden">
+
+<div id="rewardBurst" class="reward-burst" aria-hidden="true">
+  <div class="reward-badge">Great job!</div>
+  <div class="spark s1">⭐</div>
+  <div class="spark s2">✨</div>
+  <div class="spark s3">⭐</div>
+  <div class="spark s4">✨</div>
+  <div class="spark s5">⭐</div>
+  <div class="spark s6">✨</div>
+</div>
+
+<div class="question-number" id="qNumber"></div>
+<h2 id="sentence"></h2>
+
+<div class="buttons" id="buttons"></div>
+<p id="feedback"></p>
+
+</div>
+
+<!-- END -->
+<div id="end" class="hidden">
+<h1>Results</h1>
+<div id="finalScore"></div>
+<div id="reportList" class="report-container"></div>
+
+<div class="buttons">
+<button class="start" onclick="startQuiz()">Restart</button>
+<a class="link-btn" href="/" target="_top">Home</a>
+</div>
+</div>
+
+</div>
+
+<script>
+
+const questionBank=[
+{t:"The boy ___ happy.",a:"is"},
+{t:"The girls ___ singing.",a:"are"},
+{t:"My teacher ___ kind.",a:"is"},
+{t:"The dogs ___ barking.",a:"are"},
+{t:"She ___ my sister.",a:"is"},
+{t:"They ___ at school.",a:"are"},
+{t:"The cat ___ sleeping.",a:"is"},
+{t:"A group of boys ___ playing.",a:"is"},
+{t:"Two cats ___ on the roof.",a:"are"},
+{t:"Everyone ___ here.",a:"is"},
+{t:"The team ___ winning.",a:"is"},
+{t:"We ___ ready.",a:"are"},
+{t:"The baby ___ crying.",a:"is"},
+{t:"My friends ___ here.",a:"are"},
+{t:"The children ___ happy.",a:"are"},
+{t:"The sun ___ hot.",a:"is"},
+{t:"The books ___ on the table.",a:"are"},
+{t:"The car ___ fast.",a:"is"},
+{t:"Those students ___ late.",a:"are"}
+];
+
+let quiz=[];
+let index=0;
+let totalScore=0;
+let answers=[];
+let audioContext;
+
+const start=document.getElementById("start");
+const quizDiv=document.getElementById("quiz");
+const end=document.getElementById("end");
+const panel=document.querySelector(".panel");
+const qNumber=document.getElementById("qNumber");
+const sentence=document.getElementById("sentence");
+const buttons=document.getElementById("buttons");
+const feedback=document.getElementById("feedback");
+const infoPanel=document.getElementById("infoPanel");
+const finalScore=document.getElementById("finalScore");
+const reportList=document.getElementById("reportList");
+const rewardBurst=document.getElementById("rewardBurst");
+
+function startQuiz(){
+
+quiz=[...questionBank]
+.sort(()=>Math.random()-0.5)
+.slice(0,10);
+
+index=0;
+totalScore=0;
+answers=[];
+
+panel.classList.remove("start-mode");
+panel.classList.remove("report-mode");
+panel.classList.add("quiz-mode");
+start.classList.add("hidden");
+end.classList.add("hidden");
+quizDiv.classList.remove("hidden");
+
+loadQuestion();
+}
+
+function loadQuestion(){
+
+const q=quiz[index];
+
+qNumber.textContent=`Question ${index+1} of 10`;
+sentence.textContent=q.t;
+
+buttons.innerHTML="";
+
+["is","are"].forEach(ans=>{
+const btn=document.createElement("button");
+btn.className="choice";
+btn.textContent=ans;
+btn.onclick=()=>checkAnswer(ans);
+buttons.appendChild(btn);
+});
+
+feedback.textContent="";
+feedback.className="";
+rewardBurst.classList.remove("active");
+}
+
+function checkAnswer(choice){
+
+const currentQuestion=quiz[index];
+const correct=currentQuestion.a;
+const isCorrect=choice===correct;
+
+
+// tore record
+answers.push({
+question:currentQuestion.t,
+choice,
+correct,
+isCorrect,
+options:["is","are"]
+});
+
+if(isCorrect){
+totalScore++;
+feedback.textContent="Correct";
+feedback.className="correct";
+showReward();
+playRewardSound();
+}else{
+feedback.textContent="Wrong";
+feedback.className="wrong";
+playWrongSound();
+}
+
+setTimeout(nextQuestion,600);
+}
+
+function nextQuestion(){
+index++;
+if(index>=quiz.length){finish();return;}
+loadQuestion();
+}
+
+function finish(){
+qNumber.textContent="";
+sentence.textContent="";
+buttons.innerHTML="";
+feedback.textContent="";
+feedback.className="";
+rewardBurst.classList.remove("active");
+
+quizDiv.classList.add("hidden");
+panel.classList.remove("quiz-mode");
+panel.classList.add("report-mode");
+end.classList.remove("hidden");
+finalScore.innerHTML=`<h2 style="text-align:center">Score: ${totalScore} / 10</h2>`;
+reportList.innerHTML="";
+
+answers.forEach((item, questionIndex)=>{
+const entry=document.createElement("div");
+entry.className="report-item";
+
+const optionsHTML=item.options
+.map(option=>{
+let cls="option-chip";
+if(option===item.correct) cls+=" option-correct";
+else if(option===item.choice && !item.isCorrect) cls+=" option-wrong";
+return `<span class="${cls}">${option}</span>`;
+})
+.join("");
+
+entry.innerHTML=`<strong>Question ${questionIndex+1}:</strong> ${item.question}
+<div class="option-row">${optionsHTML}</div>`;
+
+reportList.appendChild(entry);
+});
+}
+
+function showReward(){
+rewardBurst.classList.remove("active");
+void rewardBurst.offsetWidth;
+rewardBurst.classList.add("active");
+}
+
+function playRewardSound(){
+if(!ensureAudioContext()) return;
+
+const now=audioContext.currentTime;
+const notes=[523.25,659.25,783.99];
+
+notes.forEach((frequency,noteIndex)=>{
+  const oscillator=audioContext.createOscillator();
+  const gain=audioContext.createGain();
+
+  oscillator.type="sine";
+  oscillator.frequency.setValueAtTime(frequency,now);
+
+  gain.gain.setValueAtTime(0.0001,now);
+  gain.gain.linearRampToValueAtTime(0.12,now + 0.03 + noteIndex * 0.08);
+  gain.gain.exponentialRampToValueAtTime(0.0001,now + 0.18 + noteIndex * 0.08);
+
+  oscillator.connect(gain);
+  gain.connect(audioContext.destination);
+
+  oscillator.start(now + noteIndex * 0.08);
+  oscillator.stop(now + 0.2 + noteIndex * 0.08);
+});
+}
+
+function playWrongSound(){
+if(!ensureAudioContext()) return;
+
+const now=audioContext.currentTime;
+const notes=[440,329.63];
+
+notes.forEach((frequency,noteIndex)=>{
+  const oscillator=audioContext.createOscillator();
+  const gain=audioContext.createGain();
+
+  oscillator.type="square";
+  oscillator.frequency.setValueAtTime(frequency,now);
+
+  gain.gain.setValueAtTime(0.0001,now);
+  gain.gain.linearRampToValueAtTime(0.14,now + 0.02 + noteIndex * 0.1);
+  gain.gain.exponentialRampToValueAtTime(0.0001,now + 0.22 + noteIndex * 0.1);
+
+  oscillator.connect(gain);
+  gain.connect(audioContext.destination);
+
+  oscillator.start(now + noteIndex * 0.1);
+  oscillator.stop(now + 0.24 + noteIndex * 0.1);
+});
+}
+
+function ensureAudioContext(){
+const AudioCtx=window.AudioContext || window.webkitAudioContext;
+if(!AudioCtx) return false;
+
+if(!audioContext){
+  audioContext=new AudioCtx();
+}
+
+if(audioContext.state==="suspended"){
+  audioContext.resume();
+}
+
+return true;
+}
+
+panel.classList.add("start-mode");
+
+function toggleInfo(){
+infoPanel.classList.toggle("hidden");
+}
+
+</script>
+
+</body>
+</html>

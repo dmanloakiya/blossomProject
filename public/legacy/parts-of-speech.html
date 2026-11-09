@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Blossom - Parts of Speech</title>
+
+<style>
+
+:root{
+  --bg-1:#1e6aa8;
+  --bg-2:#d6e7f5;
+  --accent:#1e6aa8;
+  --text:#1a2a3a;
+  --muted:#5f6c75;
+  --card-bg:rgba(255,255,255,0.65);
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+  font-family:'Poppins',system-ui,-apple-system,"Segoe UI",Roboto;
+  background:linear-gradient(180deg,var(--bg-1),var(--bg-2));
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:1rem;
+}
+
+.top-bar{
+  position:fixed;
+  top:0;
+  left:0;
+  right:0;
+  display:flex;
+  justify-content:flex-end;
+  gap:10px;
+  padding:10px 16px;
+  z-index:50;
+}
+
+.icon-btn{
+  width:44px;
+  height:44px;
+  aspect-ratio:1/1;
+  border-radius:50%;
+  border:1px solid rgba(0,0,0,.25);
+  background:white;
+  font-weight:700;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-shrink:0;
+  font-size:18px;
+  text-decoration:none;
+  color:inherit;
+}
+
+.panel{
+  width:100%;
+  max-width:560px;
+  background:var(--card-bg);
+  backdrop-filter:blur(8px);
+  border-radius:18px;
+  padding:2rem 1.5rem;
+  text-align:center;
+  box-shadow:0 18px 40px rgba(0,0,0,.12);
+  margin-top:50px;
+}
+
+.hidden{display:none}
+
+h1{color:var(--accent);margin-bottom:.3rem}
+h2{color:var(--accent);font-size:1.25rem;line-height:1.4}
+
+.label{
+  color:var(--muted);
+  margin-top:.4rem;
+  line-height:1.45;
+}
+
+.question-number{
+  color:var(--muted);
+  font-weight:600;
+  margin-bottom:.4rem;
+}
+
+#wordBox{
+  font-size:1.6rem;
+  font-weight:700;
+  color:var(--text);
+  margin:1rem 0 .6rem;
+  padding:.6rem 1rem;
+  background:rgba(255,255,255,.7);
+  border-radius:12px;
+  display:inline-block;
+  min-width:140px;
+}
+
+#hint{
+  font-size:.95rem;
+  color:var(--muted);
+  margin-bottom:1rem;
+  min-height:1.3rem;
+}
+
+.buttons{
+  display:flex;
+  justify-content:center;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-top:.5rem;
+}
+
+button{
+  border:none;
+  border-radius:12px;
+  padding:.7rem 1.2rem;
+  font-size:1rem;
+  cursor:pointer;
+}
+
+.choice{
+  background:white;
+  min-width:110px;
+}
+
+.start{
+  background:linear-gradient(90deg,var(--accent),#3a9ad9);
+  color:white;
+  padding:.75rem 1.6rem;
+}
+
+.correct{background:#c8f7d2 !important}
+.wrong{background:#ffd0d0 !important}
+
+.feedback-text{min-height:1.2rem;text-align:center;margin-top:1rem;font-weight:600}
+.feedback-correct{color:green}
+.feedback-wrong{color:#bb0f55}
+
+.reward-host{position:relative;overflow:hidden;padding-top:3.3rem}
+.reward-burst{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.reward-badge{
+  position:absolute;left:50%;top:.55rem;
+  transform:translateX(-50%) scale(.7);
+  padding:.45rem .95rem;border-radius:999px;
+  background:#fff7b8;color:#7a5b00;font-weight:700;
+  box-shadow:0 12px 24px rgba(122,91,0,.16);opacity:0;
+}
+.reward-burst.active .reward-badge{animation:rewardPop .7s ease forwards}
+.spark{position:absolute;top:3rem;left:50%;font-size:1.2rem;opacity:0}
+.reward-burst.active .spark{animation:sparkFly .85s ease-out forwards}
+.spark.s1{--dx:-88px;--dy:-74px;animation-delay:.02s}
+.spark.s2{--dx:-34px;--dy:-102px;animation-delay:.08s}
+.spark.s3{--dx:32px;--dy:-94px;animation-delay:.14s}
+.spark.s4{--dx:84px;--dy:-66px;animation-delay:.2s}
+.spark.s5{--dx:-72px;--dy:16px;animation-delay:.1s}
+.spark.s6{--dx:74px;--dy:18px;animation-delay:.18s}
+
+@keyframes rewardPop{
+  0%{opacity:0;transform:translateX(-50%) scale(.7)}
+  30%{opacity:1;transform:translateX(-50%) scale(1.08)}
+  100%{opacity:0;transform:translateX(-50%) translateY(-10px) scale(1)}
+}
+@keyframes sparkFly{
+  0%{opacity:0;transform:translate(-50%,-50%) scale(.4) rotate(0deg)}
+  20%{opacity:1}
+  100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1.05) rotate(22deg)}
+}
+
+.result-box{
+  max-height:260px;
+  overflow-y:auto;
+  margin-top:1rem;
+  text-align:left;
+}
+.result-item{
+  background:#fff;
+  padding:.75rem;
+  border-radius:10px;
+  margin-bottom:.7rem;
+  font-size:.95rem;
+}
+.choice-row{
+  display:flex;
+  gap:6px;
+  flex-wrap:wrap;
+  margin-top:6px;
+}
+.choice-pill{
+  padding:4px 10px;
+  border-radius:14px;
+  background:#eee;
+  font-size:.85rem;
+}
+.choice-pill.correct{background:#c8f7d2}
+.choice-pill.wrong{background:#ffd0d0}
+
+.big-score{
+  font-size:1.5rem;
+  font-weight:bold;
+  margin:.5rem 0 1rem;
+  color:var(--accent);
+}
+
+.info-panel{
+  position:fixed;
+  top:60px;
+  left:12px;
+  right:12px;
+  max-width:480px;
+  margin:0 auto;
+  background:rgba(255,255,255,.97);
+  padding:1.1rem 1.2rem;
+  border-radius:14px;
+  text-align:left;
+  box-shadow:0 12px 28px rgba(0,0,0,.18);
+  z-index:40;
+  line-height:1.5;
+  font-size:.95rem;
+}
+.info-panel h3{color:var(--accent);margin-bottom:.4rem;text-align:center}
+.info-panel p{margin-bottom:.5rem;color:#333}
+.info-panel ul{margin-left:1.2rem;margin-bottom:.5rem}
+.info-panel li{margin-bottom:.25rem}
+
+@media(max-width:600px){
+  .panel{padding:1.4rem 1.1rem}
+  h1{font-size:1.6rem}
+  #wordBox{font-size:1.4rem}
+  .choice{flex:1;min-width:90px}
+}
+</style>
+</head>
+
+<body>
+
+<header class="top-bar">
+  <a class="icon-btn" href="/" target="_top" aria-label="Home">&#127968;</a>
+  <button class="icon-btn" onclick="toggleInfo()" aria-label="Information">&#9432;</button>
+</header>
+
+<div id="infoPanel" class="info-panel hidden">
+  <h3>Parts of Speech – Quick Help</h3>
+  <p><b>Noun</b> = naming word (person, place, thing or idea)</p>
+  <ul>
+    <li><b>Concrete noun</b> – you can touch or see it (table, dog, water)</li>
+    <li><b>Abstract noun</b> – you cannot touch it (love, happiness, freedom, honesty)</li>
+  </ul>
+  <p><b>Pronoun</b> = takes the place of a noun (he, she, it, they, we)</p>
+  <p><b>Verb</b> = doing or being word (run, jump, is, write)</p>
+  <p><b>Adjective</b> = describes a noun (big, happy, red, kind)</p>
+  <p><b>Adverb</b> = describes a verb (quickly, slowly, carefully)</p>
+  <p style="margin-top:.6rem;font-size:.9rem;color:#555">Tip: Abstract nouns are feelings, ideas or qualities. You cannot hold them in your hand.</p>
+</div>
+
+<!-- START -->
+<div class="panel" id="startPanel">
+  <h1>Parts of Speech</h1>
+  <p class="label">
+    Look at the word and choose the correct type.<br>
+    Special focus: <strong>Abstract Nouns</strong>
+  </p>
+  <br>
+  <button class="start" onclick="start()">Start Activity</button>
+</div>
+
+<!-- GAME -->
+<div class="panel hidden reward-host" id="gamePanel">
+  <div id="rewardBurst" class="reward-burst" aria-hidden="true">
+    <div class="reward-badge">Great job!</div>
+    <div class="spark s1">&#11088;</div>
+    <div class="spark s2">&#10024;</div>
+    <div class="spark s3">&#11088;</div>
+    <div class="spark s4">&#10024;</div>
+    <div class="spark s5">&#11088;</div>
+    <div class="spark s6">&#10024;</div>
+  </div>
+
+  <div class="question-number" id="qNumber"></div>
+  <div id="wordBox"></div>
+  <div id="hint"></div>
+
+  <div class="buttons" id="choices"></div>
+  <div id="feedback"></div>
+</div>
+
+<!-- REPORT -->
+<div class="panel hidden" id="reportPanel">
+  <h1>Activity Report</h1>
+  <div class="big-score" id="score"></div>
+  <div class="result-box" id="results"></div>
+  <br>
+  <button class="start" onclick="start()">Restart</button>
+  <a class="choice" href="/" target="_top" style="display:inline-block;margin-left:8px;text-decoration:none;color:inherit;padding:.7rem 1.2rem">Home</a>
+</div>
+
+<script>
+
+const bank = [
+  // Abstract nouns (main focus)
+  {w:"happiness", a:"Abstract Noun", hint:"A feeling you cannot touch", o:["Concrete Noun","Verb","Adjective"]},
+  {w:"freedom", a:"Abstract Noun", hint:"An idea / quality", o:["Concrete Noun","Pronoun","Adverb"]},
+  {w:"honesty", a:"Abstract Noun", hint:"A quality of a person", o:["Concrete Noun","Verb","Adjective"]},
+  {w:"anger", a:"Abstract Noun", hint:"A feeling", o:["Concrete Noun","Adverb","Pronoun"]},
+  {w:"beauty", a:"Abstract Noun", hint:"A quality", o:["Concrete Noun","Verb","Adjective"]},
+  {w:"love", a:"Abstract Noun", hint:"A feeling / idea", o:["Concrete Noun","Verb","Adverb"]},
+  {w:"fear", a:"Abstract Noun", hint:"A feeling", o:["Concrete Noun","Pronoun","Adjective"]},
+  {w:"kindness", a:"Abstract Noun", hint:"A quality", o:["Concrete Noun","Verb","Adverb"]},
+  {w:"intelligence", a:"Abstract Noun", hint:"A quality of the mind", o:["Concrete Noun","Adjective","Pronoun"]},
+  {w:"courage", a:"Abstract Noun", hint:"A quality", o:["Concrete Noun","Verb","Adverb"]},
+  {w:"peace", a:"Abstract Noun", hint:"An idea / state", o:["Concrete Noun","Adjective","Pronoun"]},
+  {w:"joy", a:"Abstract Noun", hint:"A feeling", o:["Concrete Noun","Verb","Adverb"]},
+
+  // Concrete nouns
+  {w:"table", a:"Concrete Noun", hint:"You can touch and see it", o:["Abstract Noun","Verb","Adjective"]},
+  {w:"dog", a:"Concrete Noun", hint:"An animal you can see", o:["Abstract Noun","Pronoun","Adverb"]},
+  {w:"water", a:"Concrete Noun", hint:"A thing you can touch/see", o:["Abstract Noun","Verb","Adjective"]},
+  {w:"book", a:"Concrete Noun", hint:"An object", o:["Abstract Noun","Adverb","Pronoun"]},
+  {w:"school", a:"Concrete Noun", hint:"A place", o:["Abstract Noun","Verb","Adjective"]},
+
+  // Pronouns
+  {w:"she", a:"Pronoun", hint:"Takes the place of a noun", o:["Noun","Verb","Adjective"]},
+  {w:"they", a:"Pronoun", hint:"Takes the place of a noun", o:["Noun","Adverb","Adjective"]},
+  {w:"it", a:"Pronoun", hint:"Takes the place of a noun", o:["Noun","Verb","Abstract Noun"]},
+  {w:"we", a:"Pronoun", hint:"Takes the place of a noun", o:["Noun","Adjective","Adverb"]},
+
+  // Verbs
+  {w:"run", a:"Verb", hint:"A doing word", o:["Noun","Adjective","Adverb"]},
+  {w:"jump", a:"Verb", hint:"A doing word", o:["Noun","Pronoun","Adjective"]},
+  {w:"write", a:"Verb", hint:"A doing word", o:["Noun","Adverb","Abstract Noun"]},
+  {w:"sing", a:"Verb", hint:"A doing word", o:["Noun","Adjective","Pronoun"]},
+
+  // Adjectives
+  {w:"happy", a:"Adjective", hint:"Describes a noun", o:["Noun","Verb","Adverb"]},
+  {w:"big", a:"Adjective", hint:"Describes a noun", o:["Noun","Verb","Pronoun"]},
+  {w:"kind", a:"Adjective", hint:"Describes a noun", o:["Noun","Adverb","Verb"]},
+  {w:"beautiful", a:"Adjective", hint:"Describes a noun", o:["Noun","Verb","Abstract Noun"]},
+
+  // Adverbs
+  {w:"quickly", a:"Adverb", hint:"Describes a verb (how?)", o:["Adjective","Noun","Verb"]},
+  {w:"slowly", a:"Adverb", hint:"Describes a verb (how?)", o:["Adjective","Noun","Pronoun"]},
+  {w:"carefully", a:"Adverb", hint:"Describes a verb (how?)", o:["Adjective","Noun","Verb"]}
+];
+
+let quiz = [], index = 0, scoreValue = 0, history = [];
+let audioContext;
+const rewardBurst = document.getElementById("rewardBurst");
+
+function start(){
+  const abstracts = bank.filter(q => q.a === "Abstract Noun");
+  const others = bank.filter(q => q.a !== "Abstract Noun");
+
+  const absPick = [...abstracts].sort(() => Math.random() - 0.5).slice(0, 6);
+  const otherPick = [...others].sort(() => Math.random() - 0.5).slice(0, 4);
+  quiz = [...absPick, ...otherPick].sort(() => Math.random() - 0.5);
+
+  index = 0;
+  scoreValue = 0;
+  history = [];
+
+  startPanel.classList.add("hidden");
+  reportPanel.classList.add("hidden");
+  gamePanel.classList.remove("hidden");
+  infoPanel.classList.add("hidden");
+
+  load();
+}
+
+function load(){
+  const q = quiz[index];
+
+  qNumber.textContent = `Question ${index + 1} of ${quiz.length}`;
+  wordBox.textContent = q.w;
+  hint.textContent = q.hint || "";
+
+  const options = [q.a, ...q.o].sort(() => Math.random() - 0.5);
+
+  choices.innerHTML = "";
+  feedback.innerHTML = "";
+  rewardBurst.classList.remove("active");
+
+  options.forEach(opt => {
+    const btn = document.createElement("button");
+    btn.className = "choice";
+    btn.textContent = opt;
+    btn.onclick = () => answer(opt);
+    choices.appendChild(btn);
+  });
+}
+
+function answer(choice){
+  const correct = quiz[index].a;
+
+  document.querySelectorAll(".choice").forEach(b => {
+    b.disabled = true;
+    if (b.textContent === correct) b.classList.add("correct");
+    if (b.textContent === choice && choice !== correct) b.classList.add("wrong");
+  });
+
+  if (choice === correct) {
+    scoreValue++;
+    feedback.innerHTML = '<div class="feedback-text feedback-correct">Correct</div>';
+    showReward();
+    playRewardSound();
+  } else {
+    feedback.innerHTML = '<div class="feedback-text feedback-wrong">Wrong</div>';
+    playWrongSound();
+  }
+
+  history.push({
+    word: quiz[index].w,
+    correct,
+    selected: choice,
+    options: [correct, ...quiz[index].o]
+  });
+
+  setTimeout(() => {
+    index++;
+    if (index >= quiz.length) finish();
+    else load();
+  }, 950);
+}
+
+function finish(){
+  gamePanel.classList.add("hidden");
+  reportPanel.classList.remove("hidden");
+
+  score.textContent = `Score: ${scoreValue} / ${quiz.length}`;
+  results.innerHTML = "";
+
+  history.forEach((item, i) => {
+    const div = document.createElement("div");
+    div.className = "result-item";
+    div.innerHTML = `<div><strong>${i + 1}. ${item.word}</strong></div>`;
+
+    const row = document.createElement("div");
+    row.className = "choice-row";
+
+    const seen = new Set();
+    item.options.forEach(opt => {
+      if (seen.has(opt)) return;
+      seen.add(opt);
+      const pill = document.createElement("div");
+      pill.className = "choice-pill";
+      pill.textContent = opt;
+      if (opt === item.correct) pill.classList.add("correct");
+      if (opt === item.selected && opt !== item.correct) pill.classList.add("wrong");
+      row.appendChild(pill);
+    });
+
+    div.appendChild(row);
+    results.appendChild(div);
+  });
+}
+
+function toggleInfo(){
+  infoPanel.classList.toggle("hidden");
+}
+
+function showReward(){
+  rewardBurst.classList.remove("active");
+  void rewardBurst.offsetWidth;
+  rewardBurst.classList.add("active");
+}
+
+function playRewardSound(){
+  if (!ensureAudioContext()) return;
+  const now = audioContext.currentTime;
+  [523.25, 659.25, 783.99].forEach((freq, i) => {
+    const osc = audioContext.createOscillator();
+    const gain = audioContext.createGain();
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(freq, now);
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.linearRampToValueAtTime(0.12, now + 0.03 + i * 0.08);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.18 + i * 0.08);
+    osc.connect(gain);
+    gain.connect(audioContext.destination);
+    osc.start(now + i * 0.08);
+    osc.stop(now + 0.2 + i * 0.08);
+  });
+}
+
+function playWrongSound(){
+  if (!ensureAudioContext()) return;
+  const now = audioContext.currentTime;
+  [440, 329.63].forEach((freq, i) => {
+    const osc = audioContext.createOscillator();
+    const gain = audioContext.createGain();
+    osc.type = "square";
+    osc.frequency.setValueAtTime(freq, now);
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.linearRampToValueAtTime(0.14, now + 0.02 + i * 0.1);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.22 + i * 0.1);
+    osc.connect(gain);
+    gain.connect(audioContext.destination);
+    osc.start(now + i * 0.1);
+    osc.stop(now + 0.24 + i * 0.1);
+  });
+}
+
+function ensureAudioContext(){
+  const AudioCtx = window.AudioContext || window.webkitAudioContext;
+  if (!AudioCtx) return false;
+  if (!audioContext) audioContext = new AudioCtx();
+  if (audioContext.state === "suspended") audioContext.resume();
+  return true;
+}
+
+</script>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

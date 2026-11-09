@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Know / No Activity</title>
+
+<style>
+
+:root{
+  --bg-1:#1e6aa8;
+  --bg-2:#d6e7f5;
+  --accent:#1e6aa8;
+  --muted:#5f6c75;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+  font-family:'Poppins',system-ui;
+  background:linear-gradient(180deg,var(--bg-1),var(--bg-2));
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:1rem;
+}
+
+/* TOP BAR */
+
+.top-bar{
+  position:fixed;
+  top:0;
+  left:0;
+  right:0;
+  display:flex;
+  justify-content:flex-end;
+  gap:10px;
+  padding:10px 16px;
+}
+
+.icon-btn{
+  width:44px;
+  height:44px;
+  aspect-ratio:1/1;
+  border-radius:50%;
+  border:1px solid rgba(0,0,0,.25);
+  background:white;
+  font-weight:700;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-shrink:0;
+  font-size:18px;
+  text-decoration:none;
+  color:inherit;
+}
+
+/* INFO PANEL */
+
+.info-panel{
+  position:fixed;
+  top:70px;
+  left:50%;
+  transform:translateX(-50%);
+  background:white;
+  padding:12px 16px;
+  border-radius:12px;
+  box-shadow:0 10px 25px rgba(0,0,0,.15);
+  text-align:center;
+}
+
+.hidden{display:none}
+
+/* CARD */
+
+.panel{
+  width:100%;
+  max-width:560px;
+  background:rgba(255,255,255,0.7);
+  border-radius:18px;
+  padding:2rem;
+  backdrop-filter:blur(8px);
+  margin-top:60px;
+}
+
+h1,h2{text-align:center;color:var(--accent)}
+
+.label{text-align:center;color:var(--muted);margin-top:.5rem}
+
+.buttons{
+  display:flex;
+  justify-content:center;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-top:1rem;
+}
+
+button{
+  border:none;
+  border-radius:10px;
+  padding:.7rem 1.4rem;
+  cursor:pointer;
+}
+
+.choice{background:white;min-width:120px}
+
+.start{
+  background:linear-gradient(90deg,var(--accent),#2fa3ff);
+  color:white;
+}
+
+.correct{color:green;text-align:center;margin-top:1rem}
+.wrong{color:#bb0f55;text-align:center;margin-top:1rem}
+.reward-host{position:relative;overflow:hidden;padding-top:3.3rem}
+.reward-burst{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.reward-badge{position:absolute;left:50%;top:.55rem;transform:translateX(-50%) scale(.7);padding:.45rem .95rem;border-radius:999px;background:#fff7b8;color:#7a5b00;font-weight:700;box-shadow:0 12px 24px rgba(122,91,0,.16);opacity:0}
+.reward-burst.active .reward-badge{animation:rewardPop .7s ease forwards}
+.spark{position:absolute;top:3rem;left:50%;font-size:1.2rem;opacity:0}
+.reward-burst.active .spark{animation:sparkFly .85s ease-out forwards}
+.spark.s1{--dx:-88px;--dy:-74px;animation-delay:.02s}.spark.s2{--dx:-34px;--dy:-102px;animation-delay:.08s}.spark.s3{--dx:32px;--dy:-94px;animation-delay:.14s}.spark.s4{--dx:84px;--dy:-66px;animation-delay:.2s}.spark.s5{--dx:-72px;--dy:16px;animation-delay:.1s}.spark.s6{--dx:74px;--dy:18px;animation-delay:.18s}
+@keyframes rewardPop{0%{opacity:0;transform:translateX(-50%) scale(.7)}30%{opacity:1;transform:translateX(-50%) scale(1.08)}100%{opacity:0;transform:translateX(-50%) translateY(-10px) scale(1)}}
+@keyframes sparkFly{0%{opacity:0;transform:translate(-50%,-50%) scale(.4) rotate(0deg)}20%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1.05) rotate(22deg)}}
+
+.question-number{
+  text-align:center;
+  color:var(--muted);
+  margin-bottom:.5rem;
+}
+
+#sentence{
+  text-align:center;
+  font-size:1.4rem;
+  margin-bottom:1rem;
+}
+
+/* REPORT */
+
+.report-box{
+  max-height:260px;
+  overflow-y:auto;
+  margin-top:1rem;
+  padding-right:4px;
+}
+
+.report-item{
+  background:white;
+  border-radius:10px;
+  padding:.6rem;
+  margin-bottom:.6rem;
+  font-size:.95rem;
+}
+
+.option-row{
+  margin-top:.4rem;
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+}
+
+.option-chip{
+  padding:4px 10px;
+  border-radius:20px;
+  background:#f1f3f5;
+  font-size:.85rem;
+}
+
+.option-correct{
+  background:#c8f7d2;
+  color:#146c2e;
+  font-weight:600;
+}
+
+.option-wrong{
+  background:#ffd0d0;
+  color:#a11;
+  font-weight:600;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- TOP BAR -->
+<header class="top-bar">
+  <a class="icon-btn" href="/" target="_top" aria-label="Home">&#127968;</a>
+  <button class="icon-btn" onclick="toggleInfo()" aria-label="Information">&#9432;</button>
+</header>
+</div>
+
+<div id="info" class="info-panel hidden">
+KNOW -> understand or be familiar with something<br>
+NO -> means none or not any
+</div>
+
+<div class="panel">
+
+<!-- START -->
+<div id="startPanel">
+  <h1>Know or No</h1>
+  <p class="label">Choose the correct word.</p>
+  <div class="buttons">
+    <button class="start" onclick="startGame()">Start</button>
+  </div>
+</div>
+
+<!-- ACTIVITY -->
+<div id="activityPanel" class="hidden reward-host">
+  <div id="rewardBurst" class="reward-burst" aria-hidden="true">
+    <div class="reward-badge">Great job!</div>
+    <div class="spark s1">&#11088;</div><div class="spark s2">&#10024;</div><div class="spark s3">&#11088;</div><div class="spark s4">&#10024;</div><div class="spark s5">&#11088;</div><div class="spark s6">&#10024;</div>
+  </div>
+  <div id="qNumber" class="question-number"></div>
+  <div id="sentence"></div>
+  <div id="choices" class="buttons"></div>
+  <div id="feedback"></div>
+</div>
+
+<!-- REPORT -->
+<div id="reportPanel" class="hidden">
+  <h2>Activity Report</h2>
+  <div id="finalScore"></div>
+  <div class="report-box" id="reportList"></div>
+
+  <div class="buttons">
+    <button class="start" onclick="startGame()">Restart</button>
+    <button class="start" onclick="goHome()">Home</button>
+  </div>
+</div>
+
+</div>
+
+<script>
+
+/* QUESTION BANK */
+
+const bank=[
+
+{t:"I ___ the answer.",a:"know",o:["no"]},
+{t:"She says ___ to sweets.",a:"no",o:["know"]},
+{t:"Do you ___ his name?",a:"know",o:["no"]},
+{t:"There is ___ milk left.",a:"no",o:["know"]},
+{t:"We ___ our teacher well.",a:"know",o:["no"]},
+{t:"He has ___ time to play.",a:"no",o:["know"]},
+{t:"They ___ the way home.",a:"know",o:["no"]},
+{t:"I have ___ money today.",a:"no",o:["know"]},
+{t:"You ___ the rules already.",a:"know",o:["no"]},
+{t:"There is ___ noise here.",a:"no",o:["know"]}
+
+];
+
+let quiz=[];
+let index=0;
+let score=0;
+let results=[];
+let audioContext;
+const rewardBurst=document.getElementById("rewardBurst");
+
+/* START */
+
+function startGame(){
+  startPanel.classList.add("hidden");
+  reportPanel.classList.add("hidden");
+  activityPanel.classList.remove("hidden");
+
+  quiz=[...bank].sort(()=>Math.random()-0.5).slice(0,10);
+  index=0;
+  score=0;
+  results=[];
+  loadQuestion();
+}
+
+/* LOAD */
+
+function loadQuestion(){
+  const q=quiz[index];
+
+  qNumber.textContent=`Question ${index+1} of 10`;
+  sentence.textContent=q.t;
+  feedback.textContent="";
+  feedback.className="";
+  rewardBurst.classList.remove("active");
+
+  const options=[q.a,...q.o].sort(()=>Math.random()-0.5);
+
+  choices.innerHTML="";
+
+  options.forEach(word=>{
+    const btn=document.createElement("button");
+    btn.className="choice";
+    btn.textContent=word;
+    btn.onclick=()=>select(word);
+    choices.appendChild(btn);
+  });
+}
+
+/* ANSWER */
+
+function select(choice){
+
+  const correct=quiz[index].a;
+  const isCorrect=choice===correct;
+
+  document.querySelectorAll(".choice").forEach(b=>{
+    b.disabled=true;
+    if(b.textContent===correct) b.style.background="#c8f7d2";
+    if(b.textContent===choice && !isCorrect)
+      b.style.background="#ffd0d0";
+  });
+
+  if(isCorrect){
+    score++;
+    feedback.className="correct";
+    feedback.textContent="Correct";
+    showReward();
+    playRewardSound();
+  }else{
+    feedback.className="wrong";
+    feedback.textContent="Wrong";
+    playWrongSound();
+  }
+
+  results.push({
+    question:quiz[index].t,
+    chosen:choice,
+    correct:correct,
+    options:[quiz[index].a,...quiz[index].o],
+    right:isCorrect
+  });
+
+  setTimeout(()=>{
+    index++;
+    index>=quiz.length ? finish() : loadQuestion();
+  },900);
+}
+
+/* FINISH */
+
+function finish(){
+
+  activityPanel.classList.add("hidden");
+  reportPanel.classList.remove("hidden");
+
+  finalScore.innerHTML=
+    `<h2>Score: ${score} / 10</h2>`;
+
+  reportList.innerHTML="";
+
+  results.forEach(r=>{
+
+    const div=document.createElement("div");
+    div.className="report-item";
+
+    const optionsHTML=r.options.map(opt=>{
+      let cls="option-chip";
+
+      if(opt===r.correct)
+        cls+=" option-correct";
+      else if(opt===r.chosen && !r.right)
+        cls+=" option-wrong";
+
+      return `<span class="${cls}">${opt}</span>`;
+    }).join("");
+
+    div.innerHTML=`
+      ${r.question}
+      <div class="option-row">${optionsHTML}</div>
+    `;
+
+    reportList.appendChild(div);
+  });
+}
+
+/* UI */
+
+function toggleInfo(){
+  info.classList.toggle("hidden");
+}
+
+function goHome(){
+  location.href="/" target="_top";
+}
+
+function showReward(){rewardBurst.classList.remove("active");void rewardBurst.offsetWidth;rewardBurst.classList.add("active")}
+function playRewardSound(){if(!ensureAudioContext()) return;const now=audioContext.currentTime;[523.25,659.25,783.99].forEach((frequency,noteIndex)=>{const oscillator=audioContext.createOscillator();const gain=audioContext.createGain();oscillator.type="sine";oscillator.frequency.setValueAtTime(frequency,now);gain.gain.setValueAtTime(0.0001,now);gain.gain.linearRampToValueAtTime(0.12,now + 0.03 + noteIndex * 0.08);gain.gain.exponentialRampToValueAtTime(0.0001,now + 0.18 + noteIndex * 0.08);oscillator.connect(gain);gain.connect(audioContext.destination);oscillator.start(now + noteIndex * 0.08);oscillator.stop(now + 0.2 + noteIndex * 0.08);})}
+function playWrongSound(){if(!ensureAudioContext()) return;const now=audioContext.currentTime;[440,329.63].forEach((frequency,noteIndex)=>{const oscillator=audioContext.createOscillator();const gain=audioContext.createGain();oscillator.type="square";oscillator.frequency.setValueAtTime(frequency,now);gain.gain.setValueAtTime(0.0001,now);gain.gain.linearRampToValueAtTime(0.14,now + 0.02 + noteIndex * 0.1);gain.gain.exponentialRampToValueAtTime(0.0001,now + 0.22 + noteIndex * 0.1);oscillator.connect(gain);gain.connect(audioContext.destination);oscillator.start(now + noteIndex * 0.1);oscillator.stop(now + 0.24 + noteIndex * 0.1);})}
+function ensureAudioContext(){const AudioCtx=window.AudioContext || window.webkitAudioContext;if(!AudioCtx) return false;if(!audioContext) audioContext=new AudioCtx();if(audioContext.state==="suspended") audioContext.resume();return true}
+
+</script>
+
+</body>
+</html>
+
+
