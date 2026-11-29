@@ -1,0 +1,24 @@
+{
+  "id": "know-no",
+  "type": "word-choice",
+  "title": "Know or No?",
+  "description": "Pick the word that fits the sentence.",
+  "content": {
+    "words": [
+      { "word": "know", "meaning": "to understand something, or to have met someone" },
+      { "word": "no", "meaning": "not any, or the opposite of yes" }
+    ],
+    "questions": [
+      { "sentence": "I ___ the answer.", "answer": "know" },
+      { "sentence": "She says ___ to sweets.", "answer": "no" },
+      { "sentence": "Do you ___ his name?", "answer": "know" },
+      { "sentence": "There is ___ milk left.", "answer": "no" },
+      { "sentence": "We ___ our teacher well.", "answer": "know" },
+      { "sentence": "He has ___ time to play.", "answer": "no" },
+      { "sentence": "They ___ the way home.", "answer": "know" },
+      { "sentence": "I have ___ money today.", "answer": "no" },
+      { "sentence": "You ___ the rules already.", "answer": "know" },
+      { "sentence": "There is ___ noise here.", "answer": "no" }
+    ]
+  }
+}

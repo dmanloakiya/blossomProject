@@ -1,12 +1,15 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import animalsData from "@/content/english/animals.json";
+import knowNoData from "@/content/english/know-no.json";
+import WordChoiceActivity from "@/components/activity/WordChoiceActivity";
 import FlashcardActivity from "@/components/activity/FlashcardActivity";
 import LegacyActivityFrame from "@/components/activity/LegacyActivityFrame";
 import type { Activity } from "@/types";
 
 const activities: Record<string, Activity> = {
   "animals-flashcards": animalsData as Activity,
+  "know-no": knowNoData as Activity,
 };
 
 const legacyActivities: Record<string, { title: string; fileName: string }> = {
@@ -19,7 +22,6 @@ const legacyActivities: Record<string, { title: string; fileName: string }> = {
     title: "Adjectives vs Adverbs",
     fileName: "adverbsvsadjectives.html",
   },
-  "know-no": { title: "Know or No?", fileName: "know-no.html" },
   "then-than": { title: "Then or Than?", fileName: "then-than.html" },
   "describing-stuff": { title: "Adjectives", fileName: "adjectives.html" },
   "character-traits": {
@@ -70,6 +72,17 @@ async function ActivityContent({ params }: Props) {
           </Link>
         </div>
       </main>
+    );
+  }
+
+  if (activity.type === "word-choice") {
+    return (
+      <WordChoiceActivity
+        key={activity.id}
+        title={activity.title}
+        instructions={activity.description}
+        {...activity.content}
+      />
     );
   }
 

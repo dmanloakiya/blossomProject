@@ -51,7 +51,7 @@ export interface DictionaryService extends BlossomService {
 }
 
 /** All activity types we support (we will add more later) */
-export type ActivityType = "flashcard" | "presentation" | "quiz" | "sentence-builder";
+export type ActivityType = "flashcard" | "word-choice" | "presentation" | "quiz" | "sentence-builder";
 
 /** One flashcard */
 export interface Flashcard {
@@ -68,14 +68,33 @@ export interface FlashcardActivityContent {
   cards: Flashcard[];
 }
 
+/** One "fill the blank" question. Use ___ to mark the blank in the sentence. */
+export interface WordChoiceQuestion {
+  sentence: string;
+  answer: string;          // must match one of the words below
+}
+
+/** A "choose the word" activity, e.g. Know or No? */
+export interface WordChoiceActivityContent {
+  words: { word: string; meaning: string }[];
+  questions: WordChoiceQuestion[];
+}
+
 /** Generic activity definition */
-export interface Activity {
+interface BaseActivity {
   id: string;
-  type: ActivityType;
   title: string;
   description?: string;
-  content: FlashcardActivityContent; // we will make this a union later
 }
+
+export type Activity = BaseActivity &
+  (
+    | { type: "word-choice"; content: WordChoiceActivityContent }
+    | {
+        type: Exclude<ActivityType, "word-choice">;
+        content: FlashcardActivityContent;
+      }
+  );
 
 export type ReactionType = "celebrate" | "encourage" | "gentleError";
 
