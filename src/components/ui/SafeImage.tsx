@@ -1,27 +1,33 @@
 "use client";
 
+import Image from "next/image";
+import { useEffect } from "react";
 import { registry } from "@/services";
 import type { PictureService } from "@/types";
 
 interface Props {
-  src: string;          // e.g. "/images/animals/cat.png"
+  src: string;
   alt: string;
   className?: string;
-  label?: string;       // optional human name for the missing list
+  label?: string;
 }
 
 export default function SafeImage({ src, alt, className = "", label }: Props) {
   const picture = registry.get<PictureService>("picture");
 
-  // Tell the engine this image is needed
-  picture?.require(src, label || alt);
+  useEffect(() => {
+    picture?.require(src, label || alt);
+  }, [picture, src, label, alt]);
 
   const finalSrc = picture?.getSrc(src) ?? src;
 
   return (
-    <img
+    <Image
       src={finalSrc}
       alt={alt}
+      width={400}
+      height={300}
+      unoptimized
       className={`object-cover rounded-xl ${className}`}
     />
   );

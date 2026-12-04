@@ -34,19 +34,22 @@ export const pictureService: PictureService = {
   },
 
   require(path: string, label?: string) {
-    if (!requiredImages.has(path)) {
-      requiredImages.set(path, {
-        path,
-        label,
-        missing: true, // we assume missing until we can check real files later
-      });
+    const existing = requiredImages.get(path);
+    if (existing) {
+      if (label && !existing.label) existing.label = label;
+      return;
     }
+
+    requiredImages.set(path, {
+      path,
+      label,
+      missing: true, // we assume missing until we can check real files later
+    });
   },
 
-  getSrc(path: string): string {
+  getSrc(_path: string): string {
     // For now we always return the placeholder.
     // Later this will check if the real file exists.
-    this.require(path);
     return PLACEHOLDER;
   },
 

@@ -1,13 +1,9 @@
 "use client";
 
-const speech = registry.get<SpeechService>("speech");
-const reaction = registry.get<ReactionService>("reaction");
-
 import { useState } from "react";
-import type { Flashcard } from "@/types";
+import type { Flashcard, ReactionService, SpeechService } from "@/types";
 import TappableText from "./TappableText";
 import { registry } from "@/services";
-import type { SpeechService, ReactionService } from "@/types";
 
 interface Props {
   cards: Flashcard[];
@@ -19,16 +15,16 @@ export default function FlashcardActivity({ cards, title }: Props) {
   const [isFlipped, setIsFlipped] = useState(false);
   const [showQuestion, setShowQuestion] = useState(false);
 
+  const speech = registry.get<SpeechService>("speech");
+  const reaction = registry.get<ReactionService>("reaction");
   const card = cards[currentIndex];
   const isLast = currentIndex === cards.length - 1;
 
-  const speech = registry.get<SpeechService>("speech");
-
-const handleFlip = () => {
-  setIsFlipped(true);
-  speech?.speak(card.back);
-  reaction?.celebrate("Nice!");
-};
+  const handleFlip = () => {
+    setIsFlipped(true);
+    speech?.speak(card.back);
+    reaction?.celebrate("Nice!");
+  };
 
   const handleNext = () => {
     if (isLast) return;
@@ -57,13 +53,11 @@ const handleFlip = () => {
         onClick={!isFlipped ? handleFlip : undefined}
       >
         {!isFlipped ? (
-          // FRONT
           <div>
             <p className="text-4xl font-bold text-green-700 mb-4">{card.front}</p>
             <p className="text-sm text-gray-400">Tap the card to reveal</p>
           </div>
         ) : (
-          // BACK
           <div className="space-y-4">
             <TappableText
               text={card.back}
@@ -113,9 +107,6 @@ const handleFlip = () => {
           >
             Next card →
           </button>
-        
-          
-        
         )}
 
         {isFlipped && isLast && (
