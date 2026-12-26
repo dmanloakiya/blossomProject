@@ -1,0 +1,86 @@
+{
+  "id": "character-traits",
+  "type": "multiple-choice",
+  "area": "grammar",
+  "title": "Character Traits",
+  "card": {
+    "title": "Character Traits",
+    "description": "Learn words for what people are like: read about someone and pick the trait that fits."
+  },
+  "instructions": "Choose the best positive trait for each person.",
+  "questionsPerRound": 8,
+  "questions": [
+    {
+      "id": "q01",
+      "prompt": "Ama shared her food with a hungry friend.",
+      "answer": "Kind",
+      "choices": [
+        "Helpful",
+        "Kind"
+      ]
+    },
+    {
+      "id": "q02",
+      "prompt": "Kojo studied every evening and finished all his homework.",
+      "answer": "Hardworking",
+      "choices": [
+        "Hardworking",
+        "Responsible"
+      ]
+    },
+    {
+      "id": "q03",
+      "prompt": "Mina waited quietly for her turn without complaining.",
+      "answer": "Patient",
+      "choices": [
+        "Calm",
+        "Patient"
+      ]
+    },
+    {
+      "id": "q04",
+      "prompt": "Kwesi told the truth after breaking the cup.",
+      "answer": "Honest",
+      "choices": [
+        "Brave",
+        "Honest"
+      ]
+    },
+    {
+      "id": "q05",
+      "prompt": "Abena greets her teachers politely every morning.",
+      "answer": "Respectful",
+      "choices": [
+        "Friendly",
+        "Respectful"
+      ]
+    },
+    {
+      "id": "q06",
+      "prompt": "Kofi welcomed the new pupil and played with him.",
+      "answer": "Friendly",
+      "choices": [
+        "Friendly",
+        "Kind"
+      ]
+    },
+    {
+      "id": "q07",
+      "prompt": "Yaw spoke up when another child was being bullied.",
+      "answer": "Brave",
+      "choices": [
+        "Brave",
+        "Caring"
+      ]
+    },
+    {
+      "id": "q08",
+      "prompt": "Kwame helped the teacher carry books to the classroom.",
+      "answer": "Helpful",
+      "choices": [
+        "Hardworking",
+        "Helpful"
+      ]
+    }
+  ]
+}

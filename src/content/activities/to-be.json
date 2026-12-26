@@ -1,0 +1,113 @@
+{
+  "id": "to-be",
+  "type": "multiple-choice",
+  "area": "grammar",
+  "title": "Verb \"To Be\"",
+  "card": {
+    "title": "Verb: To Be",
+    "description": "Practise am, is, are, was and were: pick the right one to finish each sentence."
+  },
+  "instructions": "Choose the correct word: is or are.",
+  "choices": [
+    "is",
+    "are"
+  ],
+  "questionsPerRound": 10,
+  "questions": [
+    {
+      "id": "q01",
+      "prompt": "The boy ___ happy.",
+      "answer": "is"
+    },
+    {
+      "id": "q02",
+      "prompt": "The girls ___ singing.",
+      "answer": "are"
+    },
+    {
+      "id": "q03",
+      "prompt": "My teacher ___ kind.",
+      "answer": "is"
+    },
+    {
+      "id": "q04",
+      "prompt": "The dogs ___ barking.",
+      "answer": "are"
+    },
+    {
+      "id": "q05",
+      "prompt": "She ___ my sister.",
+      "answer": "is"
+    },
+    {
+      "id": "q06",
+      "prompt": "They ___ at school.",
+      "answer": "are"
+    },
+    {
+      "id": "q07",
+      "prompt": "The cat ___ sleeping.",
+      "answer": "is"
+    },
+    {
+      "id": "q08",
+      "prompt": "A group of boys ___ playing.",
+      "answer": "is"
+    },
+    {
+      "id": "q09",
+      "prompt": "Two cats ___ on the roof.",
+      "answer": "are"
+    },
+    {
+      "id": "q10",
+      "prompt": "Everyone ___ here.",
+      "answer": "is"
+    },
+    {
+      "id": "q11",
+      "prompt": "The team ___ winning.",
+      "answer": "is"
+    },
+    {
+      "id": "q12",
+      "prompt": "We ___ ready.",
+      "answer": "are"
+    },
+    {
+      "id": "q13",
+      "prompt": "The baby ___ crying.",
+      "answer": "is"
+    },
+    {
+      "id": "q14",
+      "prompt": "My friends ___ here.",
+      "answer": "are"
+    },
+    {
+      "id": "q15",
+      "prompt": "The children ___ happy.",
+      "answer": "are"
+    },
+    {
+      "id": "q16",
+      "prompt": "The sun ___ hot.",
+      "answer": "is"
+    },
+    {
+      "id": "q17",
+      "prompt": "The books ___ on the table.",
+      "answer": "are"
+    },
+    {
+      "id": "q18",
+      "prompt": "The car ___ fast.",
+      "answer": "is"
+    },
+    {
+      "id": "q19",
+      "prompt": "Those students ___ late.",
+      "answer": "are"
+    }
+  ]
+}

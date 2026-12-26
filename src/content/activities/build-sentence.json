@@ -1,0 +1,104 @@
+{
+  "id": "build-sentence",
+  "type": "sentence-builder",
+  "area": "grammar",
+  "title": "Build the Sentence",
+  "card": {
+    "title": "Unscramble",
+    "description": "Put mixed-up words in the right order to make a sentence."
+  },
+  "instructions": "Arrange the words to form a correct sentence.",
+  "questionsPerRound": 10,
+  "levels": [
+    {
+      "level": 1,
+      "sentences": [
+        "Children play outside",
+        "I eat rice",
+        "We go to school",
+        "The dog runs",
+        "Mother cooks food",
+        "They read books",
+        "You drink water",
+        "The sun shines",
+        "Father works hard",
+        "Birds fly high"
+      ]
+    },
+    {
+      "level": 2,
+      "sentences": [
+        "In the morning I wake",
+        "She goes to the market",
+        "Children play in the park",
+        "We eat dinner at night",
+        "The teacher enters the class",
+        "My bag is on the table",
+        "They watch TV in the evening",
+        "My brother walks to school",
+        "The baby drinks milk",
+        "It is raining today"
+      ]
+    },
+    {
+      "level": 3,
+      "sentences": [
+        "Because the bus was late I was late",
+        "Please clean your room",
+        "The children feel happy today",
+        "A small shop is on the street",
+        "You must drink enough water",
+        "The teacher explains the lesson clearly",
+        "She wakes up early every morning",
+        "Take an umbrella it is raining",
+        "Can you help me please",
+        "We finished our work early"
+      ]
+    },
+    {
+      "level": 4,
+      "sentences": [
+        "Because he was very tired he slept early",
+        "If it rains we will stay home",
+        "Before you leave please lock the door",
+        "Although she arrived late she attended the meeting",
+        "After he finished work he went home",
+        "When the phone rang I was cooking",
+        "Unless you hurry you will miss the bus",
+        "While the children were playing outside mother cooked",
+        "Since the chair is broken we cannot sit",
+        "As soon as the rain started the game stopped"
+      ]
+    },
+    {
+      "level": 5,
+      "sentences": [
+        "Not only did he forget his keys but his wallet",
+        "What I need right now is a break",
+        "The longer you wait the harder it becomes",
+        "No sooner had we arrived than the rain began",
+        "Little did she know the truth",
+        "No matter how hard he tries he never gives up",
+        "Not until he finished homework did he sleep",
+        "The more you practice the better you become",
+        "What makes this job difficult is the pressure",
+        "The reason I left early was tired"
+      ]
+    },
+    {
+      "level": 6,
+      "sentences": [
+        "Had I known I would have acted differently",
+        "Barely had the meeting started when the lights went out",
+        "The idea sounds good on paper but fails in reality",
+        "What matters most is not what you say but what you do",
+        "Despite being warned repeatedly he continued",
+        "Sooner or later the truth will come out",
+        "Only after leaving did I understand its value",
+        "The way he spoke suggested he was lying",
+        "All it takes is one mistake to change everything",
+        "Learning never truly ends"
+      ]
+    }
+  ]
+}

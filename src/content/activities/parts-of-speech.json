@@ -1,0 +1,411 @@
+{
+  "id": "parts-of-speech",
+  "type": "multiple-choice",
+  "area": "grammar",
+  "title": "Parts of Speech",
+  "card": {
+    "title": "Parts of Speech",
+    "description": "Sort words into nouns, verbs, adjectives, adverbs and pronouns."
+  },
+  "instructions": "Look at the word and choose the correct type.",
+  "mix": {
+    "answer": "Abstract Noun",
+    "count": 6
+  },
+  "note": [
+    "Noun: naming word (person, place, thing or idea).",
+    "Concrete noun: you can touch or see it (table, dog, water).",
+    "Abstract noun: you cannot touch it (love, happiness, freedom, honesty).",
+    "Pronoun: takes the place of a noun (he, she, it, they, we).",
+    "Verb: doing or being word (run, jump, is, write).",
+    "Adjective: describes a noun (big, happy, red, kind).",
+    "Adverb: describes a verb (quickly, slowly, carefully)."
+  ],
+  "questionsPerRound": 10,
+  "questions": [
+    {
+      "id": "q01",
+      "prompt": "happiness",
+      "answer": "Abstract Noun",
+      "choices": [
+        "Abstract Noun",
+        "Adjective",
+        "Concrete Noun",
+        "Verb"
+      ],
+      "hint": "A feeling you cannot touch"
+    },
+    {
+      "id": "q02",
+      "prompt": "freedom",
+      "answer": "Abstract Noun",
+      "choices": [
+        "Abstract Noun",
+        "Adverb",
+        "Concrete Noun",
+        "Pronoun"
+      ],
+      "hint": "An idea / quality"
+    },
+    {
+      "id": "q03",
+      "prompt": "honesty",
+      "answer": "Abstract Noun",
+      "choices": [
+        "Abstract Noun",
+        "Adjective",
+        "Concrete Noun",
+        "Verb"
+      ],
+      "hint": "A quality of a person"
+    },
+    {
+      "id": "q04",
+      "prompt": "anger",
+      "answer": "Abstract Noun",
+      "choices": [
+        "Abstract Noun",
+        "Adverb",
+        "Concrete Noun",
+        "Pronoun"
+      ],
+      "hint": "A feeling"
+    },
+    {
+      "id": "q05",
+      "prompt": "beauty",
+      "answer": "Abstract Noun",
+      "choices": [
+        "Abstract Noun",
+        "Adjective",
+        "Concrete Noun",
+        "Verb"
+      ],
+      "hint": "A quality"
+    },
+    {
+      "id": "q06",
+      "prompt": "love",
+      "answer": "Abstract Noun",
+      "choices": [
+        "Abstract Noun",
+        "Adverb",
+        "Concrete Noun",
+        "Verb"
+      ],
+      "hint": "A feeling / idea"
+    },
+    {
+      "id": "q07",
+      "prompt": "fear",
+      "answer": "Abstract Noun",
+      "choices": [
+        "Abstract Noun",
+        "Adjective",
+        "Concrete Noun",
+        "Pronoun"
+      ],
+      "hint": "A feeling"
+    },
+    {
+      "id": "q08",
+      "prompt": "kindness",
+      "answer": "Abstract Noun",
+      "choices": [
+        "Abstract Noun",
+        "Adverb",
+        "Concrete Noun",
+        "Verb"
+      ],
+      "hint": "A quality"
+    },
+    {
+      "id": "q09",
+      "prompt": "intelligence",
+      "answer": "Abstract Noun",
+      "choices": [
+        "Abstract Noun",
+        "Adjective",
+        "Concrete Noun",
+        "Pronoun"
+      ],
+      "hint": "A quality of the mind"
+    },
+    {
+      "id": "q10",
+      "prompt": "courage",
+      "answer": "Abstract Noun",
+      "choices": [
+        "Abstract Noun",
+        "Adverb",
+        "Concrete Noun",
+        "Verb"
+      ],
+      "hint": "A quality"
+    },
+    {
+      "id": "q11",
+      "prompt": "peace",
+      "answer": "Abstract Noun",
+      "choices": [
+        "Abstract Noun",
+        "Adjective",
+        "Concrete Noun",
+        "Pronoun"
+      ],
+      "hint": "An idea / state"
+    },
+    {
+      "id": "q12",
+      "prompt": "joy",
+      "answer": "Abstract Noun",
+      "choices": [
+        "Abstract Noun",
+        "Adverb",
+        "Concrete Noun",
+        "Verb"
+      ],
+      "hint": "A feeling"
+    },
+    {
+      "id": "q13",
+      "prompt": "table",
+      "answer": "Concrete Noun",
+      "choices": [
+        "Abstract Noun",
+        "Adjective",
+        "Concrete Noun",
+        "Verb"
+      ],
+      "hint": "You can touch and see it"
+    },
+    {
+      "id": "q14",
+      "prompt": "dog",
+      "answer": "Concrete Noun",
+      "choices": [
+        "Abstract Noun",
+        "Adverb",
+        "Concrete Noun",
+        "Pronoun"
+      ],
+      "hint": "An animal you can see"
+    },
+    {
+      "id": "q15",
+      "prompt": "water",
+      "answer": "Concrete Noun",
+      "choices": [
+        "Abstract Noun",
+        "Adjective",
+        "Concrete Noun",
+        "Verb"
+      ],
+      "hint": "A thing you can touch/see"
+    },
+    {
+      "id": "q16",
+      "prompt": "book",
+      "answer": "Concrete Noun",
+      "choices": [
+        "Abstract Noun",
+        "Adverb",
+        "Concrete Noun",
+        "Pronoun"
+      ],
+      "hint": "An object"
+    },
+    {
+      "id": "q17",
+      "prompt": "school",
+      "answer": "Concrete Noun",
+      "choices": [
+        "Abstract Noun",
+        "Adjective",
+        "Concrete Noun",
+        "Verb"
+      ],
+      "hint": "A place"
+    },
+    {
+      "id": "q18",
+      "prompt": "she",
+      "answer": "Pronoun",
+      "choices": [
+        "Adjective",
+        "Noun",
+        "Pronoun",
+        "Verb"
+      ],
+      "hint": "Takes the place of a noun"
+    },
+    {
+      "id": "q19",
+      "prompt": "they",
+      "answer": "Pronoun",
+      "choices": [
+        "Adjective",
+        "Adverb",
+        "Noun",
+        "Pronoun"
+      ],
+      "hint": "Takes the place of a noun"
+    },
+    {
+      "id": "q20",
+      "prompt": "it",
+      "answer": "Pronoun",
+      "choices": [
+        "Abstract Noun",
+        "Noun",
+        "Pronoun",
+        "Verb"
+      ],
+      "hint": "Takes the place of a noun"
+    },
+    {
+      "id": "q21",
+      "prompt": "we",
+      "answer": "Pronoun",
+      "choices": [
+        "Adjective",
+        "Adverb",
+        "Noun",
+        "Pronoun"
+      ],
+      "hint": "Takes the place of a noun"
+    },
+    {
+      "id": "q22",
+      "prompt": "run",
+      "answer": "Verb",
+      "choices": [
+        "Adjective",
+        "Adverb",
+        "Noun",
+        "Verb"
+      ],
+      "hint": "A doing word"
+    },
+    {
+      "id": "q23",
+      "prompt": "jump",
+      "answer": "Verb",
+      "choices": [
+        "Adjective",
+        "Noun",
+        "Pronoun",
+        "Verb"
+      ],
+      "hint": "A doing word"
+    },
+    {
+      "id": "q24",
+      "prompt": "write",
+      "answer": "Verb",
+      "choices": [
+        "Abstract Noun",
+        "Adverb",
+        "Noun",
+        "Verb"
+      ],
+      "hint": "A doing word"
+    },
+    {
+      "id": "q25",
+      "prompt": "sing",
+      "answer": "Verb",
+      "choices": [
+        "Adjective",
+        "Noun",
+        "Pronoun",
+        "Verb"
+      ],
+      "hint": "A doing word"
+    },
+    {
+      "id": "q26",
+      "prompt": "happy",
+      "answer": "Adjective",
+      "choices": [
+        "Adjective",
+        "Adverb",
+        "Noun",
+        "Verb"
+      ],
+      "hint": "Describes a noun"
+    },
+    {
+      "id": "q27",
+      "prompt": "big",
+      "answer": "Adjective",
+      "choices": [
+        "Adjective",
+        "Noun",
+        "Pronoun",
+        "Verb"
+      ],
+      "hint": "Describes a noun"
+    },
+    {
+      "id": "q28",
+      "prompt": "kind",
+      "answer": "Adjective",
+      "choices": [
+        "Adjective",
+        "Adverb",
+        "Noun",
+        "Verb"
+      ],
+      "hint": "Describes a noun"
+    },
+    {
+      "id": "q29",
+      "prompt": "beautiful",
+      "answer": "Adjective",
+      "choices": [
+        "Abstract Noun",
+        "Adjective",
+        "Noun",
+        "Verb"
+      ],
+      "hint": "Describes a noun"
+    },
+    {
+      "id": "q30",
+      "prompt": "quickly",
+      "answer": "Adverb",
+      "choices": [
+        "Adjective",
+        "Adverb",
+        "Noun",
+        "Verb"
+      ],
+      "hint": "Describes a verb (how?)"
+    },
+    {
+      "id": "q31",
+      "prompt": "slowly",
+      "answer": "Adverb",
+      "choices": [
+        "Adjective",
+        "Adverb",
+        "Noun",
+        "Pronoun"
+      ],
+      "hint": "Describes a verb (how?)"
+    },
+    {
+      "id": "q32",
+      "prompt": "carefully",
+      "answer": "Adverb",
+      "choices": [
+        "Adjective",
+        "Adverb",
+        "Noun",
+        "Verb"
+      ],
+      "hint": "Describes a verb (how?)"
+    }
+  ]
+}

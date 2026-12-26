@@ -1,0 +1,88 @@
+{
+  "id": "then-than",
+  "type": "multiple-choice",
+  "area": "grammar",
+  "title": "Then or Than",
+  "card": {
+    "title": "Then / Than",
+    "description": "Learn to use then for time and than for comparing."
+  },
+  "instructions": "Choose the correct word used in everyday conversations.",
+  "choices": [
+    "then",
+    "than"
+  ],
+  "help": [
+    {
+      "term": "then",
+      "meaning": "happens next (time order)"
+    },
+    {
+      "term": "than",
+      "meaning": "used when comparing"
+    }
+  ],
+  "questionsPerRound": 10,
+  "questions": [
+    {
+      "id": "q01",
+      "prompt": "Finish your food, ___ you can play.",
+      "answer": "then"
+    },
+    {
+      "id": "q02",
+      "prompt": "I am taller ___ my brother.",
+      "answer": "than"
+    },
+    {
+      "id": "q03",
+      "prompt": "We went home and ___ watched TV.",
+      "answer": "then"
+    },
+    {
+      "id": "q04",
+      "prompt": "This bag is heavier ___ that one.",
+      "answer": "than"
+    },
+    {
+      "id": "q05",
+      "prompt": "Do your homework, ___ go outside.",
+      "answer": "then"
+    },
+    {
+      "id": "q06",
+      "prompt": "She runs faster ___ me.",
+      "answer": "than"
+    },
+    {
+      "id": "q07",
+      "prompt": "Brush your teeth, ___ go to bed.",
+      "answer": "then"
+    },
+    {
+      "id": "q08",
+      "prompt": "This game is more fun ___ the last one.",
+      "answer": "than"
+    },
+    {
+      "id": "q09",
+      "prompt": "We ate dinner and ___ talked.",
+      "answer": "then"
+    },
+    {
+      "id": "q10",
+      "prompt": "My shoes are bigger ___ yours.",
+      "answer": "than"
+    },
+    {
+      "id": "q11",
+      "prompt": "Clean your room, ___ call me.",
+      "answer": "then"
+    },
+    {
+      "id": "q12",
+      "prompt": "He is older ___ his sister.",
+      "answer": "than"
+    }
+  ]
+}

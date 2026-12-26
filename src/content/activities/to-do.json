@@ -1,0 +1,143 @@
+{
+  "id": "to-do",
+  "type": "multiple-choice",
+  "area": "grammar",
+  "title": "Verb: To Do",
+  "card": {
+    "title": "Verb: To Do",
+    "description": "Practise do, does, did and done: pick the right one to finish each sentence."
+  },
+  "instructions": "Choose the correct word.",
+  "choicesShown": 3,
+  "help": [
+    {
+      "term": "do",
+      "meaning": "use with I, you, we and they"
+    },
+    {
+      "term": "does",
+      "meaning": "use with he, she and it"
+    },
+    {
+      "term": "did",
+      "meaning": "past tense"
+    },
+    {
+      "term": "done",
+      "meaning": "use with has, have or had"
+    }
+  ],
+  "questionsPerRound": 10,
+  "questions": [
+    {
+      "id": "q01",
+      "prompt": "I ___ my homework every day.",
+      "answer": "do",
+      "choices": [
+        "did",
+        "do",
+        "does",
+        "done"
+      ]
+    },
+    {
+      "id": "q02",
+      "prompt": "They ___ their chores every morning.",
+      "answer": "do",
+      "choices": [
+        "did",
+        "do",
+        "does",
+        "done"
+      ]
+    },
+    {
+      "id": "q03",
+      "prompt": "We ___ our best every day.",
+      "answer": "do",
+      "choices": [
+        "did",
+        "do",
+        "does",
+        "done"
+      ]
+    },
+    {
+      "id": "q04",
+      "prompt": "She ___ her homework every evening.",
+      "answer": "does",
+      "choices": [
+        "did",
+        "do",
+        "does",
+        "done"
+      ]
+    },
+    {
+      "id": "q05",
+      "prompt": "He ___ the cleaning every Saturday.",
+      "answer": "does",
+      "choices": [
+        "did",
+        "do",
+        "does",
+        "done"
+      ]
+    },
+    {
+      "id": "q06",
+      "prompt": "Yesterday I ___ my homework.",
+      "answer": "did",
+      "choices": [
+        "did",
+        "do",
+        "does",
+        "done"
+      ]
+    },
+    {
+      "id": "q07",
+      "prompt": "We ___ the work last night.",
+      "answer": "did",
+      "choices": [
+        "did",
+        "do",
+        "does",
+        "done"
+      ]
+    },
+    {
+      "id": "q08",
+      "prompt": "They ___ their chores yesterday.",
+      "answer": "did",
+      "choices": [
+        "did",
+        "do",
+        "does",
+        "done"
+      ]
+    },
+    {
+      "id": "q09",
+      "prompt": "I have ___ my homework already.",
+      "answer": "done",
+      "choices": [
+        "did",
+        "do",
+        "does",
+        "done"
+      ]
+    },
+    {
+      "id": "q10",
+      "prompt": "She has ___ the washing already.",
+      "answer": "done",
+      "choices": [
+        "did",
+        "do",
+        "does",
+        "done"
+      ]
+    }
+  ]
+}

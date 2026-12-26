@@ -1,0 +1,104 @@
+{
+  "id": "so-because",
+  "type": "multiple-choice",
+  "area": "grammar",
+  "title": "So or Because",
+  "card": {
+    "title": "So / Because",
+    "description": "Practise because for giving a reason and so for saying what happened next."
+  },
+  "instructions": "Choose the correct word: so or because.",
+  "questionsPerRound": 10,
+  "questions": [
+    {
+      "id": "q01",
+      "prompt": "I stayed home ___ I was sick.",
+      "answer": "because",
+      "choices": [
+        "because",
+        "so"
+      ]
+    },
+    {
+      "id": "q02",
+      "prompt": "She is happy ___ she won.",
+      "answer": "because",
+      "choices": [
+        "because",
+        "so"
+      ]
+    },
+    {
+      "id": "q03",
+      "prompt": "He is tired ___ he worked hard.",
+      "answer": "because",
+      "choices": [
+        "because",
+        "so"
+      ]
+    },
+    {
+      "id": "q04",
+      "prompt": "We are late ___ the bus was slow.",
+      "answer": "because",
+      "choices": [
+        "because",
+        "so"
+      ]
+    },
+    {
+      "id": "q05",
+      "prompt": "I am hungry ___ I did not eat.",
+      "answer": "because",
+      "choices": [
+        "because",
+        "so"
+      ]
+    },
+    {
+      "id": "q06",
+      "prompt": "I was sick ___ I stayed home.",
+      "answer": "so",
+      "choices": [
+        "because",
+        "so"
+      ]
+    },
+    {
+      "id": "q07",
+      "prompt": "She won ___ she is happy.",
+      "answer": "so",
+      "choices": [
+        "because",
+        "so"
+      ]
+    },
+    {
+      "id": "q08",
+      "prompt": "He worked hard ___ he is tired.",
+      "answer": "so",
+      "choices": [
+        "because",
+        "so"
+      ]
+    },
+    {
+      "id": "q09",
+      "prompt": "The bus was slow ___ we are late.",
+      "answer": "so",
+      "choices": [
+        "because",
+        "so"
+      ]
+    },
+    {
+      "id": "q10",
+      "prompt": "I did not eat ___ I am hungry.",
+      "answer": "so",
+      "choices": [
+        "because",
+        "so"
+      ]
+    }
+  ]
+}

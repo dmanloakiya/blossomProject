@@ -1,0 +1,13 @@
+{
+  "id": "letter-sounds",
+  "type": "letter-sounds",
+  "area": "speaking",
+  "title": "Letter Sounds",
+  "card": {
+    "title": "Letter Sounds",
+    "description": "Check your child knows each letter's sound. Show a letter, they say it, you tap ✓ or ✗.",
+    "theme": "speaking",
+    "badge": "Level 1 · Sounds"
+  },
+  "instructions": "Choose which letters to show. Your child says the sound of each letter, and you tap ✓ or ✗."
+}

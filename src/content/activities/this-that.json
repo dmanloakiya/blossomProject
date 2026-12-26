@@ -1,0 +1,88 @@
+{
+  "id": "this-that",
+  "type": "multiple-choice",
+  "area": "grammar",
+  "title": "This or That",
+  "card": {
+    "title": "This / That",
+    "description": "Practise this for things near and that for things far away."
+  },
+  "instructions": "Choose the correct word.",
+  "choices": [
+    "This",
+    "That"
+  ],
+  "help": [
+    {
+      "term": "This",
+      "meaning": "something near you (one thing)"
+    },
+    {
+      "term": "That",
+      "meaning": "something far from you (one thing)"
+    }
+  ],
+  "questionsPerRound": 10,
+  "questions": [
+    {
+      "id": "q01",
+      "prompt": "___ is my book here.",
+      "answer": "This"
+    },
+    {
+      "id": "q02",
+      "prompt": "___ is your bag over there.",
+      "answer": "That"
+    },
+    {
+      "id": "q03",
+      "prompt": "Look at ___ chair near me.",
+      "answer": "This"
+    },
+    {
+      "id": "q04",
+      "prompt": "Can you see ___ house far away?",
+      "answer": "That"
+    },
+    {
+      "id": "q05",
+      "prompt": "___ is my pencil in my hand.",
+      "answer": "This"
+    },
+    {
+      "id": "q06",
+      "prompt": "___ mountain in the distance is tall.",
+      "answer": "That"
+    },
+    {
+      "id": "q07",
+      "prompt": "___ apple here is sweet.",
+      "answer": "This"
+    },
+    {
+      "id": "q08",
+      "prompt": "___ dog across the road is barking.",
+      "answer": "That"
+    },
+    {
+      "id": "q09",
+      "prompt": "___ toy beside me is new.",
+      "answer": "This"
+    },
+    {
+      "id": "q10",
+      "prompt": "___ car far away is red.",
+      "answer": "That"
+    },
+    {
+      "id": "q11",
+      "prompt": "___ flower here smells nice.",
+      "answer": "This"
+    },
+    {
+      "id": "q12",
+      "prompt": "___ building over there is big.",
+      "answer": "That"
+    }
+  ]
+}

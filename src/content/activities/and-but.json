@@ -1,0 +1,113 @@
+{
+  "id": "and-but",
+  "type": "multiple-choice",
+  "area": "grammar",
+  "title": "And or But",
+  "card": {
+    "title": "And / But",
+    "description": "Practise and for joining ideas, and but for showing a difference."
+  },
+  "instructions": "Choose the correct word.",
+  "questionsPerRound": 10,
+  "questions": [
+    {
+      "id": "q01",
+      "prompt": "I have a pen ___ a book.",
+      "answer": "and",
+      "choices": [
+        "and",
+        "but"
+      ]
+    },
+    {
+      "id": "q02",
+      "prompt": "She is kind ___ friendly.",
+      "answer": "and",
+      "choices": [
+        "and",
+        "but"
+      ]
+    },
+    {
+      "id": "q03",
+      "prompt": "We played ___ laughed.",
+      "answer": "and",
+      "choices": [
+        "and",
+        "but"
+      ]
+    },
+    {
+      "id": "q04",
+      "prompt": "He has a car ___ a bike.",
+      "answer": "and",
+      "choices": [
+        "and",
+        "but"
+      ]
+    },
+    {
+      "id": "q05",
+      "prompt": "I like apples ___ oranges.",
+      "answer": "and",
+      "choices": [
+        "and",
+        "but"
+      ]
+    },
+    {
+      "id": "q06",
+      "prompt": "I am tired ___ I am happy.",
+      "answer": "but",
+      "choices": [
+        "and",
+        "but"
+      ]
+    },
+    {
+      "id": "q07",
+      "prompt": "It is raining ___ we will play.",
+      "answer": "but",
+      "choices": [
+        "and",
+        "but"
+      ]
+    },
+    {
+      "id": "q08",
+      "prompt": "I wanted to go ___ I stayed home.",
+      "answer": "but",
+      "choices": [
+        "and",
+        "but"
+      ]
+    },
+    {
+      "id": "q09",
+      "prompt": "He fell ___ he kept running.",
+      "answer": "but",
+      "choices": [
+        "and",
+        "but"
+      ]
+    },
+    {
+      "id": "q10",
+      "prompt": "She was sick ___ she went to school.",
+      "answer": "but",
+      "choices": [
+        "and",
+        "but"
+      ]
+    },
+    {
+      "id": "q11",
+      "prompt": "The food was hot ___ I ate it.",
+      "answer": "but",
+      "choices": [
+        "and",
+        "but"
+      ]
+    }
+  ]
+}

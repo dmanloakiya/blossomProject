@@ -1,0 +1,149 @@
+{
+  "id": "question-words",
+  "type": "multiple-choice",
+  "area": "grammar",
+  "title": "Question Words",
+  "card": {
+    "title": "Question Words",
+    "description": "Practise who, what, where, when and why: pick the right word to ask each question."
+  },
+  "instructions": "Choose the correct word.",
+  "questionsPerRound": 10,
+  "questions": [
+    {
+      "id": "q01",
+      "prompt": "___ is your teacher?",
+      "answer": "Who",
+      "choices": [
+        "What",
+        "Who"
+      ]
+    },
+    {
+      "id": "q02",
+      "prompt": "___ is knocking at the door?",
+      "answer": "Who",
+      "choices": [
+        "Where",
+        "Who"
+      ]
+    },
+    {
+      "id": "q03",
+      "prompt": "___ is your best friend?",
+      "answer": "Who",
+      "choices": [
+        "What",
+        "Who"
+      ]
+    },
+    {
+      "id": "q04",
+      "prompt": "___ is on the table?",
+      "answer": "What",
+      "choices": [
+        "What",
+        "Where"
+      ]
+    },
+    {
+      "id": "q05",
+      "prompt": "___ is in your bag?",
+      "answer": "What",
+      "choices": [
+        "What",
+        "Who"
+      ]
+    },
+    {
+      "id": "q06",
+      "prompt": "___ is that sound?",
+      "answer": "What",
+      "choices": [
+        "What",
+        "Where"
+      ]
+    },
+    {
+      "id": "q07",
+      "prompt": "___ is your book?",
+      "answer": "Where",
+      "choices": [
+        "What",
+        "Where"
+      ]
+    },
+    {
+      "id": "q08",
+      "prompt": "___ is the school?",
+      "answer": "Where",
+      "choices": [
+        "Where",
+        "Who"
+      ]
+    },
+    {
+      "id": "q09",
+      "prompt": "___ are your shoes?",
+      "answer": "Where",
+      "choices": [
+        "What",
+        "Where"
+      ]
+    },
+    {
+      "id": "q10",
+      "prompt": "___ do you wake up?",
+      "answer": "When",
+      "choices": [
+        "When",
+        "Where"
+      ]
+    },
+    {
+      "id": "q11",
+      "prompt": "___ do you eat dinner?",
+      "answer": "When",
+      "choices": [
+        "What",
+        "When"
+      ]
+    },
+    {
+      "id": "q12",
+      "prompt": "___ do you go to school?",
+      "answer": "When",
+      "choices": [
+        "When",
+        "Who"
+      ]
+    },
+    {
+      "id": "q13",
+      "prompt": "___ are you crying?",
+      "answer": "Why",
+      "choices": [
+        "Who",
+        "Why"
+      ]
+    },
+    {
+      "id": "q14",
+      "prompt": "___ are you laughing?",
+      "answer": "Why",
+      "choices": [
+        "What",
+        "Why"
+      ]
+    },
+    {
+      "id": "q15",
+      "prompt": "___ are you late?",
+      "answer": "Why",
+      "choices": [
+        "Where",
+        "Why"
+      ]
+    }
+  ]
+}

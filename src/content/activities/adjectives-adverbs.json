@@ -1,0 +1,122 @@
+{
+  "id": "adjectives-adverbs",
+  "type": "multiple-choice",
+  "area": "grammar",
+  "title": "Adjectives vs Adverbs",
+  "card": {
+    "title": "Adjectives vs Adverbs",
+    "description": "Tell apart words that describe a thing (quick) and words that describe an action (quickly)."
+  },
+  "instructions": "Choose the correct word.",
+  "questionsPerRound": 10,
+  "questions": [
+    {
+      "id": "q01",
+      "prompt": "The girl sings ___.",
+      "answer": "beautifully",
+      "choices": [
+        "beautiful",
+        "beautifully"
+      ]
+    },
+    {
+      "id": "q02",
+      "prompt": "He is a ___ runner.",
+      "answer": "quick",
+      "choices": [
+        "quick",
+        "quickly"
+      ]
+    },
+    {
+      "id": "q03",
+      "prompt": "The dog barked ___.",
+      "answer": "loudly",
+      "choices": [
+        "loud",
+        "loudly"
+      ]
+    },
+    {
+      "id": "q04",
+      "prompt": "She has a ___ voice.",
+      "answer": "sweet",
+      "choices": [
+        "sweet",
+        "sweetly"
+      ]
+    },
+    {
+      "id": "q05",
+      "prompt": "They worked ___.",
+      "answer": "hard",
+      "choices": [
+        "hard",
+        "hardly"
+      ]
+    },
+    {
+      "id": "q06",
+      "prompt": "The baby slept ___.",
+      "answer": "peacefully",
+      "choices": [
+        "peaceful",
+        "peacefully"
+      ]
+    },
+    {
+      "id": "q07",
+      "prompt": "It was a ___ day.",
+      "answer": "happy",
+      "choices": [
+        "happily",
+        "happy"
+      ]
+    },
+    {
+      "id": "q08",
+      "prompt": "He spoke ___.",
+      "answer": "softly",
+      "choices": [
+        "soft",
+        "softly"
+      ]
+    },
+    {
+      "id": "q09",
+      "prompt": "She danced ___.",
+      "answer": "gracefully",
+      "choices": [
+        "graceful",
+        "gracefully"
+      ]
+    },
+    {
+      "id": "q10",
+      "prompt": "The test was ___.",
+      "answer": "easy",
+      "choices": [
+        "easily",
+        "easy"
+      ]
+    },
+    {
+      "id": "q11",
+      "prompt": "He drives ___.",
+      "answer": "carefully",
+      "choices": [
+        "careful",
+        "carefully"
+      ]
+    },
+    {
+      "id": "q12",
+      "prompt": "They are ___ players.",
+      "answer": "skillful",
+      "choices": [
+        "skillful",
+        "skillfully"
+      ]
+    }
+  ]
+}

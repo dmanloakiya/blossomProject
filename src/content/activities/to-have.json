@@ -1,0 +1,93 @@
+{
+  "id": "to-have",
+  "type": "multiple-choice",
+  "area": "grammar",
+  "title": "Verb \"To Have\"",
+  "card": {
+    "title": "Verb: To Have",
+    "description": "Practise has and have: pick the right one to finish each sentence."
+  },
+  "instructions": "Choose the correct word: has or have.",
+  "choices": [
+    "has",
+    "have"
+  ],
+  "questionsPerRound": 10,
+  "questions": [
+    {
+      "id": "q01",
+      "prompt": "She ___ a new bag.",
+      "answer": "has"
+    },
+    {
+      "id": "q02",
+      "prompt": "They ___ two dogs.",
+      "answer": "have"
+    },
+    {
+      "id": "q03",
+      "prompt": "The boy ___ a bicycle.",
+      "answer": "has"
+    },
+    {
+      "id": "q04",
+      "prompt": "We ___ homework.",
+      "answer": "have"
+    },
+    {
+      "id": "q05",
+      "prompt": "My teacher ___ a car.",
+      "answer": "has"
+    },
+    {
+      "id": "q06",
+      "prompt": "The children ___ toys.",
+      "answer": "have"
+    },
+    {
+      "id": "q07",
+      "prompt": "He ___ a big house.",
+      "answer": "has"
+    },
+    {
+      "id": "q08",
+      "prompt": "I ___ a pencil.",
+      "answer": "have"
+    },
+    {
+      "id": "q09",
+      "prompt": "The girls ___ lunch.",
+      "answer": "have"
+    },
+    {
+      "id": "q10",
+      "prompt": "It ___ a long tail.",
+      "answer": "has"
+    },
+    {
+      "id": "q11",
+      "prompt": "My friend ___ a phone.",
+      "answer": "has"
+    },
+    {
+      "id": "q12",
+      "prompt": "You ___ a book.",
+      "answer": "have"
+    },
+    {
+      "id": "q13",
+      "prompt": "The dog ___ sharp teeth.",
+      "answer": "has"
+    },
+    {
+      "id": "q14",
+      "prompt": "We ___ a test today.",
+      "answer": "have"
+    },
+    {
+      "id": "q15",
+      "prompt": "She ___ many friends.",
+      "answer": "has"
+    }
+  ]
+}

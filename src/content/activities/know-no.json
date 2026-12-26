@@ -1,0 +1,114 @@
+{
+  "id": "know-no",
+  "type": "multiple-choice",
+  "area": "grammar",
+  "title": "Know or No",
+  "card": {
+    "title": "Know / No",
+    "description": "Learn when to write know and when to write no."
+  },
+  "instructions": "Choose the correct word.",
+  "help": [
+    {
+      "term": "know",
+      "meaning": "understand or be familiar with something"
+    },
+    {
+      "term": "no",
+      "meaning": "means none or not any"
+    }
+  ],
+  "questionsPerRound": 10,
+  "questions": [
+    {
+      "id": "q01",
+      "prompt": "I ___ the answer.",
+      "answer": "know",
+      "choices": [
+        "know",
+        "no"
+      ]
+    },
+    {
+      "id": "q02",
+      "prompt": "She says ___ to sweets.",
+      "answer": "no",
+      "choices": [
+        "know",
+        "no"
+      ]
+    },
+    {
+      "id": "q03",
+      "prompt": "Do you ___ his name?",
+      "answer": "know",
+      "choices": [
+        "know",
+        "no"
+      ]
+    },
+    {
+      "id": "q04",
+      "prompt": "There is ___ milk left.",
+      "answer": "no",
+      "choices": [
+        "know",
+        "no"
+      ]
+    },
+    {
+      "id": "q05",
+      "prompt": "We ___ our teacher well.",
+      "answer": "know",
+      "choices": [
+        "know",
+        "no"
+      ]
+    },
+    {
+      "id": "q06",
+      "prompt": "He has ___ time to play.",
+      "answer": "no",
+      "choices": [
+        "know",
+        "no"
+      ]
+    },
+    {
+      "id": "q07",
+      "prompt": "They ___ the way home.",
+      "answer": "know",
+      "choices": [
+        "know",
+        "no"
+      ]
+    },
+    {
+      "id": "q08",
+      "prompt": "I have ___ money today.",
+      "answer": "no",
+      "choices": [
+        "know",
+        "no"
+      ]
+    },
+    {
+      "id": "q09",
+      "prompt": "You ___ the rules already.",
+      "answer": "know",
+      "choices": [
+        "know",
+        "no"
+      ]
+    },
+    {
+      "id": "q10",
+      "prompt": "There is ___ noise here.",
+      "answer": "no",
+      "choices": [
+        "know",
+        "no"
+      ]
+    }
+  ]
+}

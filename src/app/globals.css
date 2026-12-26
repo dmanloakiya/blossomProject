@@ -1,121 +1,85 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* Blossom's colours, fonts and animations. Each one becomes a Tailwind class:
+   --color-brand → bg-brand, text-brand, border-brand …   --animate-pop → animate-pop */
+@theme {
+  --font-sans: Poppins, system-ui, sans-serif;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --color-brand: #bb0f55; /* headings, main buttons */
+  --color-brand-dark: #8f123f; /* text on light buttons */
+  --color-ink: #5f2b40; /* body text */
+  --color-ink-soft: #8f3854;
+  --color-line: #f0cddb; /* card and button borders */
+  --color-line-strong: #d990ae;
+  --color-blush: #fff4f8; /* light round buttons */
+  --color-paper: #fffcf8; /* activity card */
+  --color-page-top: #b3054f;
+  --color-page-bottom: #dfd4c0;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  --color-ok: #146c43;
+  --color-ok-soft: #d9f5e4;
+  --color-no: #9a3412;
+  --color-no-soft: #ffe9d6;
+  --color-reading: #ffe066; /* the word being read aloud */
+  --color-reading-edge: #8a5a00;
+  --color-speaking: #48d7d1;
+
+  /* The speaking theme (Level 1) has its own card colour on the home page. */
+  --color-say: #2e6b1e; /* leaf green: badge and text */
+  --color-say-soft: #e4f8d2; /* fresh-leaf light green: card */
+  --color-say-edge: #9bd46f;
+
+  /* Sound colours. A letter that can make more than one sound is coloured by the sound it makes in that word. */
+  --color-sound-1: #1d5fc4; /* its usual sound */
+  --color-sound-1-soft: #e6effd;
+  --color-sound-2: #c2410c; /* its second sound */
+  --color-sound-2-soft: #ffeedf;
+  --color-sound-3: #7e3bd0; /* its third sound */
+  --color-sound-3-soft: #f2eaff;
+  --color-silent: #8a847e; /* a letter that makes no sound */
+  --color-silent-soft: #f3f2f0;
+
+  --animate-countdown: countdown linear forwards;
+  --animate-fly: fly 1s ease-out forwards;
+  --animate-pop: pop 0.5s ease-out;
+  --animate-shake: shake 0.5s ease-in-out;
+  --animate-pulse-ring: pulse-ring 1.5s infinite;
+
+  @keyframes countdown {
+    from { transform: scaleX(1); }
+    to { transform: scaleX(0); }
+  }
+  /* Each star flies out along its own --angle. */
+  @keyframes fly {
+    0% { opacity: 1; transform: translate(-50%, -50%) rotate(var(--angle)) translateY(0) scale(0.4); }
+    70% { opacity: 1; }
+    100% { opacity: 0; transform: translate(-50%, -50%) rotate(var(--angle)) translateY(-140px) scale(1.3); }
+  }
+  @keyframes pop {
+    40% { transform: scale(1.12); }
+  }
+  @keyframes shake {
+    20%, 60% { transform: translateX(-7px); }
+    40%, 80% { transform: translateX(7px); }
+  }
+  @keyframes pulse-ring {
+    0% { box-shadow: 0 0 0 0 rgb(72 215 209 / 0.4); }
+    70% { box-shadow: 0 0 0 12px rgb(72 215 209 / 0); }
+    100% { box-shadow: 0 0 0 0 rgb(72 215 209 / 0); }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
-}
-
-@keyframes bounce-in {
-  0% {
-    opacity: 0;
-    transform: scale(0.6);
+@layer base {
+  body {
+    @apply min-h-dvh bg-linear-to-b from-page-top to-page-bottom font-sans text-ink;
   }
-  60% {
-    opacity: 1;
-    transform: scale(1.08);
+  button:not(:disabled) {
+    @apply cursor-pointer;
   }
-  100% {
-    opacity: 1;
-    transform: scale(1);
+  button {
+    touch-action: manipulation;
   }
-}
-
-.animate-bounce-in {
-  animation: bounce-in 0.45s ease-out;
-}
-
-
-.blossom-home {
-  background: linear-gradient(
-    180deg,
-    #c00062 0%,
-    #cf176e 24%,
-    #df568b 56%,
-    #f0a8b6 78%,
-    #ffe5dc 100%
-  );
-}
-
-.smoke-cloud {
-  position: absolute;
-  display: block;
-  width: 52vw;
-  height: 24vh;
-  min-height: 150px;
-  border-radius: 50%;
-  filter: blur(35px);
-  opacity: 0.72;
-  background: radial-gradient(ellipse, rgba(255, 245, 247, 0.9) 0%, rgba(255, 230, 239, 0.62) 38%, rgba(255, 230, 239, 0) 72%);
-  animation: blossom-smoke-drift 17s ease-in-out infinite alternate;
-}
-
-.smoke-cloud-one {
-  left: -12%;
-  bottom: -12%;
-}
-
-.smoke-cloud-two {
-  right: -14%;
-  bottom: -9%;
-  width: 58vw;
-  animation-delay: -6s;
-  animation-duration: 21s;
-}
-
-.smoke-cloud-three {
-  left: 25%;
-  bottom: -18%;
-  width: 48vw;
-  opacity: 0.56;
-  animation-delay: -10s;
-  animation-duration: 24s;
-}
-
-.smoke-cloud-four {
-  left: -5%;
-  bottom: 16%;
-  width: 36vw;
-  height: 14vh;
-  opacity: 0.28;
-  filter: blur(48px);
-  animation-delay: -3s;
-  animation-duration: 19s;
-}
-
-@keyframes blossom-smoke-drift {
-  0% {
-    transform: translate3d(-3%, 8%, 0) scale(0.92) rotate(-3deg);
-  }
-  50% {
-    transform: translate3d(2%, -5%, 0) scale(1.08) rotate(2deg);
-  }
-  100% {
-    transform: translate3d(7%, 4%, 0) scale(1.02) rotate(-1deg);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .smoke-cloud {
-    animation: none;
+  :focus-visible {
+    @apply outline-4 outline-offset-2 outline-blue-700;
   }
 }

@@ -1,36 +1,27 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Blossom
 
-## Getting Started
-
-First, run the development server:
+Grammar practice activities for children, built with Next.js and Tailwind CSS.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm run dev     # http://localhost:3000
+npm run build   # also checks every activity file for mistakes
+npm run lint
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Where things are
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Path | What it is |
+|---|---|
+| `src/content/activities/*.json` | One file per activity: its questions and its home-page card |
+| `src/content/activities/index.ts` | The list of activities, in home-page order |
+| `src/lib/activity.ts` | The shape of an activity file, and the checks run on it |
+| `src/components/activity/` | The games (multiple choice, sentence builder) and their shared parts |
+| `src/components/home/HomeScreen.tsx` | The home page |
+| `src/app/globals.css` | Blossom's colours and animations as Tailwind theme values |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Add an activity
 
-## Learn More
+1. Copy an existing JSON file in `src/content/activities/` and change its `id`, `title`, `card`, `instructions` and questions. Write `___` for the blank in a question.
+2. In `src/content/activities/index.ts`, import the file and add it to `files` where its card should appear.
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The activity then opens at `/activity/<id>` and has a card on the home page.

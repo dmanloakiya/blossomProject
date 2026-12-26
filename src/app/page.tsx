@@ -1,5 +1,6 @@
-import HomeExperience from "@/components/home/HomeExperience";
+import HomeScreen from "@/components/home/HomeScreen";
+import { catalogue } from "@/content/activities";
 
 export default function HomePage() {
-  return <HomeExperience />;
+  return <HomeScreen activities={catalogue} />;
 }

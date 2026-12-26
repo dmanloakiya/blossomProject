@@ -1,0 +1,149 @@
+{
+  "id": "describing-stuff",
+  "type": "multiple-choice",
+  "area": "grammar",
+  "title": "Adjectives",
+  "card": {
+    "title": "Adjectives",
+    "description": "Learn describing words: read a description and pick the word that matches it."
+  },
+  "instructions": "Read the description and choose the word that matches it.",
+  "note": [
+    "An adjective describes a person, place, or thing."
+  ],
+  "questionsPerRound": 10,
+  "questions": [
+    {
+      "id": "q01",
+      "prompt": "A child is smiling and laughing all day.",
+      "answer": "happy",
+      "choices": [
+        "angry",
+        "happy",
+        "sad",
+        "tired"
+      ]
+    },
+    {
+      "id": "q02",
+      "prompt": "Someone is crying and feels bad.",
+      "answer": "sad",
+      "choices": [
+        "fast",
+        "happy",
+        "loud",
+        "sad"
+      ]
+    },
+    {
+      "id": "q03",
+      "prompt": "An elephant is this size.",
+      "answer": "big",
+      "choices": [
+        "big",
+        "short",
+        "slow",
+        "small"
+      ]
+    },
+    {
+      "id": "q04",
+      "prompt": "A mouse is this size.",
+      "answer": "small",
+      "choices": [
+        "big",
+        "hot",
+        "loud",
+        "small"
+      ]
+    },
+    {
+      "id": "q05",
+      "prompt": "A car moving very quickly.",
+      "answer": "fast",
+      "choices": [
+        "cold",
+        "fast",
+        "quiet",
+        "slow"
+      ]
+    },
+    {
+      "id": "q06",
+      "prompt": "A turtle moving very gently.",
+      "answer": "slow",
+      "choices": [
+        "big",
+        "fast",
+        "hot",
+        "slow"
+      ]
+    },
+    {
+      "id": "q07",
+      "prompt": "Tea just came from the fire.",
+      "answer": "hot",
+      "choices": [
+        "cold",
+        "dirty",
+        "hot",
+        "small"
+      ]
+    },
+    {
+      "id": "q08",
+      "prompt": "Ice from the freezer.",
+      "answer": "cold",
+      "choices": [
+        "cold",
+        "fast",
+        "hot",
+        "loud"
+      ]
+    },
+    {
+      "id": "q09",
+      "prompt": "A room with no noise.",
+      "answer": "quiet",
+      "choices": [
+        "big",
+        "dirty",
+        "loud",
+        "quiet"
+      ]
+    },
+    {
+      "id": "q10",
+      "prompt": "Music playing very strongly.",
+      "answer": "loud",
+      "choices": [
+        "loud",
+        "quiet",
+        "slow",
+        "small"
+      ]
+    },
+    {
+      "id": "q11",
+      "prompt": "Clothes washed with soap.",
+      "answer": "clean",
+      "choices": [
+        "clean",
+        "dirty",
+        "hot",
+        "sad"
+      ]
+    },
+    {
+      "id": "q12",
+      "prompt": "Shoes covered in mud.",
+      "answer": "dirty",
+      "choices": [
+        "clean",
+        "cold",
+        "dirty",
+        "happy"
+      ]
+    }
+  ]
+}
