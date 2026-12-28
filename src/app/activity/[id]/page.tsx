@@ -12,6 +12,11 @@ interface Props {
   params: Promise<{ id: string }>;
 }
 
+// Every activity is built ahead of time as a plain page, so the service worker can save them all for offline use.
+export function generateStaticParams() {
+  return Object.keys(gameActivities).map((id) => ({ id }));
+}
+
 async function ActivityContent({ params }: Props) {
   const { id } = await params;
 
