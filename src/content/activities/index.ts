@@ -14,6 +14,7 @@ import soBecause from "./so-because.json";
 import andBut from "./and-but.json";
 import characterTraits from "./character-traits.json";
 import partsOfSpeech from "./parts-of-speech.json";
+import typing from "./typing.json";
 import { checkActivity, type GameActivity } from "@/lib/activity";
 
 // To add an activity: add its JSON file, import it above and add it to this list.
@@ -36,6 +37,8 @@ const files = [
   andBut,
   characterTraits,
   partsOfSpeech,
+  // Typing has its own theme too, and comes last.
+  typing,
 ];
 
 const list = files.map((file) => checkActivity(file as GameActivity));

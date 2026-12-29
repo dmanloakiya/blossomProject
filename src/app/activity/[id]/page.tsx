@@ -7,6 +7,7 @@ import MultipleChoiceGame from "@/components/activity/MultipleChoiceGame";
 import SentenceBuilderGame from "@/components/activity/SentenceBuilderGame";
 import LetterSoundsGame from "@/components/activity/LetterSoundsGame";
 import SaySpellGame from "@/components/activity/SaySpellGame";
+import TypingGame from "@/components/activity/TypingGame";
 
 interface Props {
   params: Promise<{ id: string }>;
@@ -48,6 +49,8 @@ function Game({ activity }: { activity: GameActivity }) {
       return <LetterSoundsGame key={activity.id} activity={activity} />;
     case "say-spell":
       return <SaySpellGame key={activity.id} activity={activity} />;
+    case "typing":
+      return <TypingGame key={activity.id} activity={activity} />;
     default:
       return <MultipleChoiceGame key={activity.id} activity={activity} />;
   }
