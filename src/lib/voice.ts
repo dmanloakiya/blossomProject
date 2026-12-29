@@ -1,7 +1,7 @@
 // Chooses the device voice Blossom reads with, and makes the things for it to say.
 
 let chosen: SpeechSynthesisVoice | undefined;
-let chosenFrom = 0; // how many voices there were when one was chosen; the list can fill in later
+let chosenFrom = ""; // the voice count and connection when one was chosen; the list can fill in later
 
 // Best first: British English, then any English; natural-sounding voices before robotic ones.
 function score(v: SpeechSynthesisVoice): number {
@@ -12,11 +12,17 @@ function score(v: SpeechSynthesisVoice): number {
   return s;
 }
 
+// Some voices, like Chrome's "Google" ones, are read out by a server. With no connection they stay silent,
+// so offline only the voices stored on the device are used.
 export function englishVoice(): SpeechSynthesisVoice | undefined {
   const all = window.speechSynthesis?.getVoices() ?? [];
-  if (all.length !== chosenFrom) {
-    chosenFrom = all.length;
-    chosen = all.filter((v) => /^en([-_]|$)/i.test(v.lang)).sort((a, b) => score(b) - score(a))[0];
+  const online = navigator.onLine;
+  const key = `${all.length}:${online}`;
+  if (key !== chosenFrom) {
+    chosenFrom = key;
+    const english = all.filter((v) => /^en([-_]|$)/i.test(v.lang));
+    const usable = online ? english : english.filter((v) => v.localService);
+    chosen = (usable.length ? usable : english).sort((a, b) => score(b) - score(a))[0];
   }
   return chosen;
 }

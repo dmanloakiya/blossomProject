@@ -9,6 +9,7 @@ import { Countdown, IconButton, pickButton, RoundEnd, SoundToggle, Stars } from 
 import SoundBlocks, { ToneKey, toneLook } from "./SoundBlocks";
 import SoundPicker from "./SoundPicker";
 import { heardWord, useListen } from "./useListen";
+import { useOnline } from "@/lib/online";
 import { useSequence, type Step } from "./useSequence";
 import { buttonRow, feedback, heading, listBox, progressText } from "./ui";
 
@@ -84,6 +85,7 @@ export default function SaySpellGame({ activity }: { activity: SaySpellActivity 
   const [level, setLevel] = useState(1);
   const [round, setRound] = useState<Round | null>(null);
   const [soundOn, setSoundOn] = useState(true);
+  const online = useOnline();
 
   // Only words made entirely of sounds that are in the game.
   const pool = activity.words.filter((w) => w.blocks.every((b) => chosen.has(soundKey(b))));
@@ -135,7 +137,11 @@ export default function SaySpellGame({ activity }: { activity: SaySpellActivity 
             <IconButton look="soft" className={pickButton} icon="alone" label="On my own, with the microphone" aria-pressed={mode === "alone"} onClick={() => setMode("alone")} />
           </div>
           <p className="mt-2 text-sm text-ink-soft md:text-base">
-            {mode === "together" ? "A grown-up taps ✓ when the word is said well." : "Tap the microphone and say the word. It only listens after you tap it."}
+            {mode === "together"
+              ? "A grown-up taps ✓ when the word is said well."
+              : online
+                ? "Tap the microphone and say the word. It only listens after you tap it."
+                : "The microphone needs the internet. Until you're back online, a grown-up taps ✓ instead."}
           </p>
         </>
       )}
@@ -364,7 +370,9 @@ function SayRound({ round, mode, corner, ...rest }: RoundProps & { mode: Mode })
           </div>
         )}
         {mode === "alone" && mic.unavailable && !result && (
-          <p className="mt-4 text-sm text-ink-soft md:text-base">The microphone isn&apos;t available here. Ask a grown-up to tap ✓ when you say the word.</p>
+          <p className="mt-4 text-sm text-ink-soft md:text-base">
+            {mic.offline ? "The microphone needs the internet." : "The microphone isn't available here."} Ask a grown-up to tap ✓ when you say the word.
+          </p>
         )}
       </div>
       <div className="mt-3 flex min-h-16 justify-center gap-4 md:min-h-20 md:gap-6">

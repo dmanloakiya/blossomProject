@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { useOnline } from "@/lib/online";
 
 // The browser's speech recognition. Chrome, Edge and Safari have it, under different names.
 // TypeScript's own types don't include it yet, so only the parts used here are described.
@@ -24,9 +25,11 @@ function recognitionClass(): RecognitionClass | undefined {
 }
 
 // Listens for one word. Calls back with everything the browser thinks it heard, or an empty list.
+// Browsers send the sound to a server to be recognised, so the microphone can't be used offline.
 export function useListen() {
   const [listening, setListening] = useState(false);
-  const [unavailable, setUnavailable] = useState(false);
+  const [broken, setBroken] = useState(false);
+  const online = useOnline();
   const current = useRef<Recognition>(null);
 
   const stop = useCallback(() => {
@@ -46,7 +49,7 @@ export function useListen() {
       stop();
       const Klass = recognitionClass();
       if (!Klass) {
-        setUnavailable(true);
+        setBroken(true);
         return;
       }
       const r = new Klass();
@@ -60,7 +63,7 @@ export function useListen() {
       };
       r.onerror = (event) => {
         // "no-speech" and "aborted" just mean nothing was said; anything else means the microphone can't be used.
-        if (event.error !== "no-speech" && event.error !== "aborted") setUnavailable(true);
+        if (event.error !== "no-speech" && event.error !== "aborted") setBroken(true);
       };
       r.onend = () => {
         if (current.current !== r) return;
@@ -75,13 +78,13 @@ export function useListen() {
       } catch {
         current.current = null;
         setListening(false);
-        setUnavailable(true);
+        setBroken(true);
       }
     },
     [stop],
   );
 
-  return { listening, unavailable, listen, stop };
+  return { listening, unavailable: broken || !online, offline: !online, listen, stop };
 }
 
 const wordsIn = (text: string) => text.toLowerCase().replace(/[^a-z' ]/g, " ").split(/\s+/).filter(Boolean);
