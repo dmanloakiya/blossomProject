@@ -1,0 +1,16 @@
+// Cloudflare Workers settings. Blossom is served as static files: `npm run build` writes them to out/,
+// and `npx wrangler deploy` uploads them. There is no Worker code yet; add a "main" script here later
+// for things that need a server, such as saving progress to a database.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Must match the Worker's name in the Cloudflare dashboard, or Workers Builds stops with an error.
+  "name": "blossom",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./out",
+    // /activity/to-be serves out/activity/to-be.html
+    "html_handling": "auto-trailing-slash",
+    // Unknown pages show Next.js's 404 page with a 404 status
+    "not_found_handling": "404-page"
+  }
+}

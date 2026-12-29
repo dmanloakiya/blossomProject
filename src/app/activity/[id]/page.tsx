@@ -12,7 +12,10 @@ interface Props {
   params: Promise<{ id: string }>;
 }
 
-// Every activity is built ahead of time as a plain page, so the service worker can save them all for offline use.
+// Every activity is built ahead of time as a plain page, so it can be served as a file and saved for offline use.
+// Any other id is a 404.
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return Object.keys(gameActivities).map((id) => ({ id }));
 }

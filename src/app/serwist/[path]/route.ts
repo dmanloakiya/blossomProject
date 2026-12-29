@@ -27,10 +27,11 @@ function sourceRevision(): string {
 const revision = sourceRevision();
 const pages = ["/", "/~offline", ...Object.keys(gameActivities).map((id) => `/activity/${id}`)];
 
-// Cache Components doesn't allow the `dynamic` and `revalidate` exports Serwist also returns, so only these two are
-// exported. The route still builds as static files, because the worker's names come from generateStaticParams.
-export const { generateStaticParams, GET } = createSerwistRoute({
+// Built once, as static files (out/serwist/sw.js), by the static export.
+export const { dynamic, dynamicParams, revalidate, generateStaticParams, GET } = createSerwistRoute({
   swSrc: "src/app/sw.ts",
   useNativeEsbuild: true,
+  // Cloudflare reads public/_headers itself and never serves it, so saving it would fail and stop the worker installing.
+  globIgnores: ["**/node_modules/**/*", "public/_headers"],
   additionalPrecacheEntries: pages.map((url) => ({ url, revision })),
 });

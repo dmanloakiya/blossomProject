@@ -2,9 +2,10 @@ import type { NextConfig } from "next";
 import { withSerwist } from "@serwist/turbopack";
 
 const nextConfig: NextConfig = {
-  /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
+  // Build every page as a plain file in out/, which Cloudflare serves as static assets (see wrangler.jsonc).
+  // Blossom needs no server: activities, words and sounds are all built into the pages.
+  // cacheComponents and partialPrefetching are left off because static builds don't support them yet.
+  output: "export",
   experimental: {
     agentUpgrade: "security", // set by the Next.js security upgrade
   },

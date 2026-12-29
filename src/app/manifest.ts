@@ -1,5 +1,8 @@
 import type { MetadataRoute } from "next";
 
+// Built once as a file (out/manifest.webmanifest) by the static export.
+export const dynamic = "force-static";
+
 // Lets Blossom be installed to a phone's home screen or a computer, and opened like an app.
 export default function manifest(): MetadataRoute.Manifest {
   return {
