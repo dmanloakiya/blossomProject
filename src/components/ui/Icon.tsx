@@ -14,6 +14,9 @@ const paths = {
   noteOff: ["M9 18V5l12-2v13", "M6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6z", "M18 19a3 3 0 1 0 0-6 3 3 0 0 0 0 6z", "M3 3l18 18"],
   info: ["M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z", "M12 16v-5", "M12 8h.01"],
   close: ["M6 6l12 12", "M18 6 6 18"],
+  lock: ["M6 11h12v9H6z", "M8.5 11V8a3.5 3.5 0 0 1 7 0v3"],
+  keyboard: ["M3 6h18v12H3z", "M7 10h.01", "M11 10h.01", "M15 10h.01", "M7 14h10"],
+  star: ["M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"],
   plus: ["M12 5v14", "M5 12h14"],
   minus: ["M5 12h14"],
   check: ["M4 12.5l5 5L20 6.5"],
@@ -26,7 +29,7 @@ const paths = {
 
 export type IconName = keyof typeof paths;
 
-const filled: IconName[] = ["play"];
+const filled: IconName[] = ["play", "star"];
 
 export default function Icon({ name, size = 26 }: { name: IconName; size?: number }) {
   const solid = filled.includes(name);

@@ -29,6 +29,18 @@
   --color-say-soft: #e4f8d2; /* fresh-leaf light green: card */
   --color-say-edge: #9bd46f;
 
+  /* The typing theme has its own card colour too: a calm keyboard blue. */
+  --color-key: #1e4f91; /* badge and text */
+  --color-key-soft: #e3efff; /* card */
+  --color-key-edge: #8db7ee;
+
+  /* Typing: one colour per finger, the same on both hands. */
+  --color-finger-pinky: #c084fc;
+  --color-finger-ring: #60a5fa;
+  --color-finger-middle: #4ade80;
+  --color-finger-index: #fb923c;
+  --color-finger-thumb: #f9a8d4;
+
   /* Sound colours. A letter that can make more than one sound is coloured by the sound it makes in that word. */
   --color-sound-1: #1d5fc4; /* its usual sound */
   --color-sound-1-soft: #e6effd;
@@ -44,6 +56,7 @@
   --animate-pop: pop 0.5s ease-out;
   --animate-shake: shake 0.5s ease-in-out;
   --animate-pulse-ring: pulse-ring 1.5s infinite;
+  --animate-bob: bob 1.2s ease-in-out infinite;
 
   @keyframes countdown {
     from { transform: scaleX(1); }
@@ -61,6 +74,10 @@
   @keyframes shake {
     20%, 60% { transform: translateX(-7px); }
     40%, 80% { transform: translateX(7px); }
+  }
+  /* The sphere waiting for its key floats gently up and down. */
+  @keyframes bob {
+    50% { translate: 0 -5px; }
   }
   @keyframes pulse-ring {
     0% { box-shadow: 0 0 0 0 rgb(72 215 209 / 0.4); }

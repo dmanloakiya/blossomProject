@@ -8,6 +8,24 @@ import Icon from "@/components/ui/Icon";
 
 const pillButton = "rounded-[20px] px-3.5 py-2 font-semibold";
 
+// Cards that open a different theme get their own colours.
+const themes = {
+  speaking: {
+    card: "bg-say-soft shadow-[0_10px_24px_rgb(46_107_30/0.18)]",
+    edge: "border-say-edge",
+    badge: "bg-say",
+    title: "text-say",
+    text: "text-say/80",
+  },
+  typing: {
+    card: "bg-key-soft shadow-[0_10px_24px_rgb(30_79_145/0.2)]",
+    edge: "border-key-edge",
+    badge: "bg-key",
+    title: "text-key",
+    text: "text-key/80",
+  },
+};
+
 export default function HomeScreen({ activities }: { activities: CatalogueEntry[] }) {
   const [speaking, setSpeaking] = useState<string | null>(null);
   const [expanded, setExpanded] = useState(false);
@@ -24,20 +42,20 @@ export default function HomeScreen({ activities }: { activities: CatalogueEntry[
       <h1 className="sr-only">Blossom grammar practice</h1>
       <ul className="grid w-full max-w-250 grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-6 md:grid-cols-[repeat(auto-fill,minmax(260px,1fr))]">
         {activities.map((a) => {
-          const themed = a.theme === "speaking";
+          const theme = a.theme ? themes[a.theme] : null;
           return (
           <li
             key={a.id}
             className={`relative rounded-[14px] border-2 backdrop-blur-sm transition-transform hover:-translate-y-1.25 motion-reduce:transition-none ${
-              themed ? "bg-say-soft shadow-[0_10px_24px_rgb(46_107_30/0.18)]" : "bg-white/60"
+              theme ? theme.card : "bg-white/60"
             } ${
-              speaking === a.id ? "animate-pulse-ring border-speaking motion-reduce:animate-none" : themed ? "border-say-edge" : "border-transparent"
+              speaking === a.id ? "animate-pulse-ring border-speaking motion-reduce:animate-none" : theme ? theme.edge : "border-transparent"
             }`}
           >
             <Link href={`/activity/${a.id}`} prefetch={false} className="block h-full rounded-xl p-6 md:p-7">
-              {a.badge && <p className="mb-2 inline-block rounded-full bg-say px-2.5 py-0.5 text-xs font-bold tracking-wide text-white uppercase">{a.badge}</p>}
-              <h2 className={`pr-6.5 text-[1.17rem] font-bold ${themed ? "text-say" : "text-brand"}`}>{a.title}</h2>
-              <p className={`text-[.95rem] ${themed ? "text-say/80" : "text-ink-soft"}`}>{a.description}</p>
+              {a.badge && <p className={`mb-2 inline-block rounded-full px-2.5 py-0.5 text-xs font-bold tracking-wide text-white uppercase ${theme?.badge ?? "bg-brand"}`}>{a.badge}</p>}
+              <h2 className={`pr-6.5 text-[1.17rem] font-bold ${theme ? theme.title : "text-brand"}`}>{a.title}</h2>
+              <p className={`text-[.95rem] ${theme ? theme.text : "text-ink-soft"}`}>{a.description}</p>
             </Link>
             <button
               type="button"

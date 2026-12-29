@@ -15,7 +15,7 @@ export interface Question {
 export interface Card {
   title: string;
   description: string;
-  theme?: "speaking"; // a card in its own colour that opens a different theme
+  theme?: "speaking" | "typing"; // a card in its own colour that opens a different theme
   badge?: string; // a short label on a theme card, e.g. "Level 1 · Speaking"
 }
 
@@ -77,7 +77,21 @@ export interface SaySpellActivity {
   words: WordItem[];
 }
 
-export type GameActivity = MultipleChoice | SentenceBuilderActivity | LetterSoundsActivity | SaySpellActivity;
+// Touch typing. Each level adds keys; drills use only the keys unlocked so far (see src/lib/typing.ts).
+export interface TypingActivity {
+  id: string;
+  type: "typing";
+  area: string;
+  title: string;
+  card: Card;
+  instructions: string;
+  passAccuracy: number; // the % of keys right first time needed to pass a level and unlock the next
+  levels: string[][]; // the keys each level adds, e.g. [" ", "f", "j"], then ["d", "k"]
+  words: string[]; // for word drills; a word comes up once all its letters are unlocked
+  sentences: string[]; // for sentence drills, the same way
+}
+
+export type GameActivity = MultipleChoice | SentenceBuilderActivity | LetterSoundsActivity | SaySpellActivity | TypingActivity;
 
 export function checkActivity(activity: GameActivity): GameActivity {
   const fail = (message: string): never => {
@@ -96,6 +110,20 @@ export function checkActivity(activity: GameActivity): GameActivity {
   }
 
   if (activity.type === "letter-sounds") return activity;
+
+  if (activity.type === "typing") {
+    if (!activity.levels.length) fail("has no levels");
+    const keys = activity.levels.flat();
+    if (keys.some((k) => k.length !== 1)) fail("every key must be a single character");
+    const repeated = keys.find((k, i) => keys.indexOf(k) !== i);
+    if (repeated !== undefined) fail(`the key "${repeated}" is in more than one level`);
+    const unlocked = new Set(keys);
+    for (const text of [...activity.words, ...activity.sentences]) {
+      const missing = [...text].find((c) => !unlocked.has(c));
+      if (missing !== undefined) fail(`"${text}" uses "${missing}", which no level unlocks, so it could never come up`);
+    }
+    return activity;
+  }
 
   if (activity.type === "say-spell") {
     if (!activity.groups.some((g) => g.start)) fail("has no starting group of sounds");
