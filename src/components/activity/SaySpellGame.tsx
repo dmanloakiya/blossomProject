@@ -253,11 +253,15 @@ function SayRound({ round, mode, corner, ...rest }: RoundProps & { mode: Mode })
     voice.play(modelSteps(w, yourTurn));
   };
 
-  const onStart = useEffectEvent(() => model(words[0], true));
-  useEffect(() => {
-    onStart();
-    return () => clearTimeout(timer.current);
-  }, []);
+  // Says just the word, all at once: what the speaker button does.
+  const hearWord = (w: WordItem) => {
+    mic.stop();
+    voice.play([{ text: w.word, mark: "all" }]);
+  };
+
+  // A new word is shown in silence, so the child tries to read it first. They can tap a block to hear its sound,
+  // or the speaker to hear the whole word.
+  useEffect(() => () => clearTimeout(timer.current), []);
 
   const later = (then: () => void, ms: number) => {
     clearTimeout(timer.current);
@@ -269,7 +273,8 @@ function SayRound({ round, mode, corner, ...rest }: RoundProps & { mode: Mode })
     setTries(0);
     setResult(null);
     setHeard(null);
-    if (inPhase === "learn") model(words[i], true);
+    mic.stop();
+    if (inPhase === "learn") voice.stop();
     else voice.say("Read this word.");
   };
 
@@ -345,10 +350,10 @@ function SayRound({ round, mode, corner, ...rest }: RoundProps & { mode: Mode })
         <IconButton
           look="corner"
           icon={voice.unavailable ? "mute" : "speaker"}
-          label={voice.unavailable ? "Listening isn't available" : "Listen again"}
+          label={voice.unavailable ? "Listening isn't available" : "Hear the word"}
           aria-pressed={voice.speaking}
           disabled={voice.unavailable}
-          onClick={() => model(w, true)}
+          onClick={() => hearWord(w)}
         />
       )}
       <div className={`mt-4 grid min-h-24 place-items-center md:min-h-28 ${result === "yes" ? "animate-pop motion-reduce:animate-none" : ""}`} aria-live="polite">

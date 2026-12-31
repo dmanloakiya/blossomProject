@@ -25,6 +25,7 @@ const paths = {
   menu: ["M4 6h16", "M4 12h16", "M4 18h16"],
   spell: ["M4 20h4L19 9l-4-4L4 16z", "M13.5 6.5l4 4"],
   alone: ["M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z", "M5 21v-1a7 7 0 0 1 14 0v1"],
+  flag: ["M5 21V4", "M5 4h12l-2.5 4.5L17 13H5"],
 } as const;
 
 export type IconName = keyof typeof paths;

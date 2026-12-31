@@ -16,6 +16,13 @@ const sounds: Record<string, Sound[]> = Object.fromEntries(
   Object.entries(table).filter(([key]) => !key.startsWith("_")),
 ) as Record<string, Sound[]>;
 
+// Voices spell out letters that have no vowel ("sss" is read as "S S S"), so every sound needs one. Checked when the
+// app is built, so a sound written the wrong way stops the build instead of being spelled out to a child.
+for (const [letters, options] of Object.entries(sounds)) {
+  const bad = options.find((o) => !/[aeiouy]/i.test(o.say) || /^(.)\1+$/.test(o.say));
+  if (bad) throw new Error(`sounds.json: "${letters}" says "${bad.say}". Write it with a vowel, like "buh", so voices don't spell it out.`);
+}
+
 export function soundsOf(letters: string): Sound[] {
   return sounds[letters.toLowerCase()] ?? [];
 }
