@@ -20,7 +20,7 @@ export function useSpeak(rate = 0.85) {
   useEffect(() => () => void stop(), [stop]);
 
   const speak = useCallback(
-    (text: string, onDone?: () => void) => {
+    (text: string, onDone?: () => void, onStart?: () => void) => {
       const wasSpeaking = stop();
       const synth = window.speechSynthesis;
       if (!synth || !window.SpeechSynthesisUtterance) {
@@ -32,6 +32,9 @@ export function useSpeak(rate = 0.85) {
       const start = () => {
         if (turn.current !== id) return;
         const u = utterance(text, rate);
+        u.onstart = () => {
+          if (turn.current === id) onStart?.();
+        };
         u.onend = () => {
           if (turn.current === id) onDone?.();
         };

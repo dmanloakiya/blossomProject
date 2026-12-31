@@ -1,7 +1,7 @@
 // Chooses the device voice Blossom reads with, and makes the things for it to say.
 
 let chosen: SpeechSynthesisVoice | undefined;
-let chosenFrom = ""; // the voice count and connection when one was chosen; the list can fill in later
+let chosenFrom = ""; // the voice count when one was chosen; the list can fill in later
 
 // Best first: British English, then any English; natural-sounding voices before robotic ones.
 function score(v: SpeechSynthesisVoice): number {
@@ -12,17 +12,16 @@ function score(v: SpeechSynthesisVoice): number {
   return s;
 }
 
-// Some voices, like Chrome's "Google" ones, are read out by a server. With no connection they stay silent,
-// so offline only the voices stored on the device are used.
+// Voices stored on the device are used whenever there are any. Online voices, like Edge's "Natural" ones or
+// Chrome's "Google" ones, are read out by a server: every tap waits for it, and with no connection they stay silent.
 export function englishVoice(): SpeechSynthesisVoice | undefined {
   const all = window.speechSynthesis?.getVoices() ?? [];
-  const online = navigator.onLine;
-  const key = `${all.length}:${online}`;
+  const key = `${all.length}`;
   if (key !== chosenFrom) {
     chosenFrom = key;
     const english = all.filter((v) => /^en([-_]|$)/i.test(v.lang));
-    const usable = online ? english : english.filter((v) => v.localService);
-    chosen = (usable.length ? usable : english).sort((a, b) => score(b) - score(a))[0];
+    const onDevice = english.filter((v) => v.localService);
+    chosen = (onDevice.length ? onDevice : english).sort((a, b) => score(b) - score(a))[0];
   }
   return chosen;
 }
@@ -46,3 +45,23 @@ export function silence(): boolean {
 }
 
 export const AFTER_SILENCE_MS = 80;
+
+// Computer voices load the first time they speak, which can take a few seconds. So on a computer, the first click
+// anywhere says nothing, very quietly, to load the voice before it is needed. Not on phones and tablets: an iPhone
+// only lets speech start straight from a tap, and a sound still warming up would make the real one wait.
+if (typeof window !== "undefined" && window.matchMedia?.("(pointer: fine)").matches) {
+  const synth = window.speechSynthesis;
+  synth?.getVoices(); // starts loading the list of voices
+  const warmUp = () => {
+    if (!synth || synth.speaking || synth.pending) return;
+    // Warm up the voice Blossom will use, so wait for the list of voices if it isn't ready yet.
+    if (!synth.getVoices().length) {
+      synth.addEventListener("voiceschanged", warmUp, { once: true });
+      return;
+    }
+    const u = utterance(" ", 1);
+    u.volume = 0;
+    synth.speak(u);
+  };
+  window.addEventListener("pointerdown", warmUp, { once: true, capture: true });
+}

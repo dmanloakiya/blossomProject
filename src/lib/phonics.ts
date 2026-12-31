@@ -16,11 +16,13 @@ const sounds: Record<string, Sound[]> = Object.fromEntries(
   Object.entries(table).filter(([key]) => !key.startsWith("_")),
 ) as Record<string, Sound[]>;
 
-// Voices spell out letters that have no vowel ("sss" is read as "S S S"), so every sound needs one. Checked when the
-// app is built, so a sound written the wrong way stops the build instead of being spelled out to a child.
+// Phone voices read made-up words letter by letter: "sss" as "S S S", "puh" as "P U H". So every sound needs a vowel,
+// and only real sound words (below) may end in h. Checked when the app is built, so a sound written the wrong way
+// stops the build instead of being spelled out to a child.
+const SOUND_WORDS = new Set(["ah", "eh", "uh", "oh", "ooh"]);
 for (const [letters, options] of Object.entries(sounds)) {
-  const bad = options.find((o) => !/[aeiouy]/i.test(o.say) || /^(.)\1+$/.test(o.say));
-  if (bad) throw new Error(`sounds.json: "${letters}" says "${bad.say}". Write it with a vowel, like "buh", so voices don't spell it out.`);
+  const bad = options.find((o) => !/[aeiouy]/i.test(o.say) || /^(.)\1+$/.test(o.say) || (/h$/i.test(o.say) && !SOUND_WORDS.has(o.say)));
+  if (bad) throw new Error(`sounds.json: "${letters}" says "${bad.say}". Phone voices spell that out: write it like a word, such as "bur" or "per".`);
 }
 
 export function soundsOf(letters: string): Sound[] {
