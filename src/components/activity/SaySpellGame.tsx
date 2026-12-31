@@ -358,9 +358,9 @@ function SayRound({ round, mode, corner, ...rest }: RoundProps & { mode: Mode })
       )}
       <div className={`mt-4 grid min-h-24 place-items-center md:min-h-28 ${result === "yes" ? "animate-pop motion-reduce:animate-none" : ""}`} aria-live="polite">
         {learning || finished ? (
-          <SoundBlocks blocks={blocks} size={wordSize(blocks)} mark={voice.mark} onTap={(i) => voice.say(blocks[i].sound!.say)} />
+          <SoundBlocks blocks={blocks} size={wordSize(blocks)} fit mark={voice.mark} onTap={(i) => voice.say(blocks[i].sound!.say)} />
         ) : (
-          <SoundBlocks blocks={blocks} size={wordSize(blocks)} plain />
+          <SoundBlocks blocks={blocks} size={wordSize(blocks)} fit plain />
         )}
       </div>
       {(learning || finished) && <ToneKey blocks={blocks} />}

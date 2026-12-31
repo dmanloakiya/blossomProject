@@ -1,5 +1,8 @@
+"use client";
+
 // Words shown as blocks, one block per sound, coloured when a letter can make more than one sound.
 
+import { useLayoutEffect, useRef, useState } from "react";
 import type { Block, Tone } from "@/lib/phonics";
 
 export const toneLook: Record<Tone, string> = {
@@ -24,22 +27,66 @@ const sizes = {
   huge: "min-w-20 px-4 py-2 text-6xl md:min-w-22 md:text-7xl",
 };
 
+// Fitted blocks are sized in em, so the whole block grows and shrinks with its letters.
+const fitted = "min-w-[1.35em] px-[0.28em] py-[0.12em]";
+// Letter sizes in px. The smallest still makes a block about 45px tall: big enough for a small finger to tap.
+const FIT_MAX = { big: 40, huge: 72 };
+const FIT_MIN = 26;
+
+// Finds the letter size that puts every block on one line in the space there is, from FIT_MAX down to FIT_MIN.
+// Below that the blocks would be too small to tap, so they wrap onto a second line instead.
+function useFitSize(on: boolean, max: number, words: string) {
+  const row = useRef<HTMLSpanElement>(null);
+  const [px, setPx] = useState(max);
+
+  useLayoutEffect(() => {
+    const el = row.current;
+    const space = el?.parentElement;
+    if (!on || !el || !space) return;
+    const fit = () => {
+      const kids = [...el.children] as HTMLElement[];
+      if (!kids.length) return;
+      const gap = parseFloat(getComputedStyle(el).columnGap) || 0;
+      const fixed = gap * (kids.length - 1) + 6 * kids.length; // gaps and borders don't grow with the letters
+      const room = space.clientWidth - parseFloat(getComputedStyle(space).paddingLeft) - parseFloat(getComputedStyle(space).paddingRight);
+      const used = kids.reduce((sum, k) => sum + k.offsetWidth, 0) + gap * (kids.length - 1);
+      const scale = (room - fixed) / Math.max(1, used - fixed);
+      // Scale the size asked for, not the size drawn: phones can enlarge text, and the measuring already includes that.
+      // Shrink as soon as the word spills over; grow only when there is clearly room, so the size settles.
+      setPx((asked) => {
+        const ideal = Math.max(FIT_MIN, Math.min(max, Math.floor(asked * scale * 0.97)));
+        if (used > room) return ideal < asked ? ideal : asked;
+        return ideal > asked + 2 ? ideal : asked;
+      });
+    };
+    fit();
+    const watch = new ResizeObserver(fit);
+    watch.observe(space);
+    document.fonts?.ready.then(fit);
+    return () => watch.disconnect();
+  }, [on, max, words, px]);
+
+  return { row, px };
+}
+
 interface Props {
   blocks: Block[];
   mark?: string | null; // "all" lights every block, "b2" lights the third
   size?: keyof typeof sizes;
+  fit?: boolean; // shrink the blocks (down to a size still easy to tap) so the word stays on one line
   capitals?: boolean; // show a single letter as Aa
   plain?: boolean; // hide the colours, e.g. before a check is answered
   onTap?: (index: number) => void; // tap a block to hear its sound
 }
 
-export default function SoundBlocks({ blocks, mark, size = "big", capitals, plain, onTap }: Props) {
+export default function SoundBlocks({ blocks, mark, size = "big", fit, capitals, plain, onTap }: Props) {
+  const { row, px } = useFitSize(!!fit, FIT_MAX[size], blocks.map((b) => b.text).join(" "));
   return (
-    <span className="inline-flex flex-wrap justify-center gap-2 md:gap-3">
+    <span ref={row} className="inline-flex flex-wrap justify-center gap-2 md:gap-3" style={fit ? { fontSize: px } : undefined}>
       {blocks.map((b, i) => {
         const text = capitals && blocks.length === 1 ? b.text.toUpperCase() + b.text.toLowerCase() : b.text;
         const on = mark === "all" || mark === `b${i}`;
-        const look = `inline-grid place-items-center rounded-2xl border-3 font-extrabold leading-tight transition motion-reduce:transition-none ${sizes[size]} ${toneLook[plain ? "plain" : b.tone]} ${on ? lit : ""}`;
+        const look = `inline-grid place-items-center rounded-2xl border-3 font-extrabold leading-tight transition motion-reduce:transition-none ${fit ? fitted : sizes[size]} ${toneLook[plain ? "plain" : b.tone]} ${on ? lit : ""}`;
         return onTap && b.sound ? (
           <button key={i} type="button" className={`${look} enabled:hover:-translate-y-0.5`} aria-label={`${b.text}: hear its sound`} title="Hear this sound" onClick={() => onTap(i)}>
             {text}
